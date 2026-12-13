@@ -60,3 +60,22 @@ eternityspring/manju-laoli-skill（漫剧 AIGC 提示词套装）暂无开源平
 
 其余 9 个预置走 pip / npm / curl 安装（不经 GitHub git clone），无需镜像。
 
+## 精选技能镜像（2026-12-13 追加，mirrors/curated/）
+
+技能市场「精选」里安装路径依赖 GitHub 的条目。安装从本镜像拉取；卡片「前往 GitHub」仍指原作者仓库。
+
+| 镜像目录 | 上游 | 用途 |
+|---|---|---|
+| [libtv-skills](mirrors/curated/libtv-skills/) | libtv-labs/libtv-skills | 技能目录安装 |
+| [flyelep](mirrors/curated/flyelep/) | FlyelepAI/agent-skills | generate-poster 等技能 |
+| [superpowers](mirrors/curated/superpowers/) | obra/superpowers | 15 个开发工作流技能 |
+| [reverse-skill](mirrors/curated/reverse-skill/) | zhaoxuya520/reverse-skill | 安全/逆向技能集 |
+| [archify](mirrors/curated/archify/) | tt-a1i/archify | 架构分析技能（仅技能目录） |
+| [agent-reach](mirrors/curated/agent-reach/) | Panniantong/Agent-Reach | 全网搜索技能 |
+| [strix](mirrors/curated/strix/) | usestrix/strix | 渗透测试技能 |
+| [strix-hmb](mirrors/curated/strix-hmb/) | HMB-research/strix | 代码项目（整仓拷贝安装） |
+| [skill-recorder](mirrors/curated/skill-recorder/) | microsoft/skill-recorder | 代码项目（整仓拷贝安装） |
+| [firecrawl-web-agent](mirrors/curated/firecrawl-web-agent/) | firecrawl/web-agent | 代码项目（整仓拷贝安装） |
+
+> MCP 预置（58 条）安装走 npx / uvx / docker（npm、PyPI、Docker Hub），不依赖 GitHub git clone，故不需镜像；其 GitHub 链接仅作展示。
+
