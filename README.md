@@ -20,4 +20,14 @@
 | [agency-agents](mirrors/agency-agents/) | msitarzewski/agency-agents | dca2ec4 |
 | [openopc](mirrors/openopc/) | HKUDS/OpenOPC | f8f0352 |
 | [gamedev-skills](mirrors/gamedev-skills/) | gamedev-skills/awesome-gamedev-agent-skills | 38c4a02 |
+| [screen-creative-skills](mirrors/screen-creative-skills/) | GongLingRui/screen-creative-skills | 2af6492e |
+| [human-writing](mirrors/human-writing/) | KKKKhazix/human-writing | 288297b6 |
+
+## 替代收录（2026-12-13 追加）
+
+上游已删除的 eternityspring/drama-skills（短剧专项包）由以下两个替代技能补位：
+- **screen-creative-skills**（31 技能：drama-creator / drama-planner / drama-evaluator 等创作-策划-评估全链路）
+- **human-writing**（活人感写作：剧本/对白/口播去 AI 味）
+
+eternityspring/manju-laoli-skill（漫剧 AIGC 提示词套装）暂无开源平替，客户端内标记「源已失效」。
 
