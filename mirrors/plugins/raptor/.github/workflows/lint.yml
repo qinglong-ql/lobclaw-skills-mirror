@@ -1,0 +1,333 @@
+name: Lint
+
+on:
+  pull_request:
+    branches: [ main ]
+  push:
+    branches: [ main ]
+  merge_group:
+  schedule:
+    # Weekly full-tree audit catches lint regressions sneaked in via
+    # cherry-picks, ruff-version drifts, or cross-file refactors the
+    # PR diff-only gate cannot see (the gate inspects only files the
+    # PR touches — see ``ruff-pr`` job below).
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'push' }}
+
+env:
+  PYTHON_VERSION: '3.14'
+  VENV_PATH: .venv
+
+permissions:
+  contents: read
+
+jobs:
+  # PR diff gate (blocking). Lints changed Python, stub and notebook files;
+  # configuration, deletions and uncertain inputs retain full-tree coverage.
+  # Known changes with no Ruff inputs skip this job. A
+  # Ordinary source edits stay bounded to their changed files; configuration
+  # and uncertain inputs run the full audit before merging.
+  #
+  # Runs on ``pull_request`` and ``merge_group`` so the same job name
+  # satisfies branch-protection's "required status check" both at PR
+  # review time and at merge-queue commit time.
+  ruff-pr:
+    needs: [command-metadata]
+    if: >-
+      !cancelled() && needs.command-metadata.outputs.ruff_run == 'true' &&
+      (github.event_name == 'pull_request' || github.event_name == 'merge_group')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          # Belt-and-braces: no step in this job needs git credentials.
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2  # v10.3.3
+        with:
+          enable-cache: true
+          cache-dependency-glob: |
+            uv.lock
+            pyproject.toml
+            uv.toml
+
+      - name: Install ruff
+        run: |
+          # Install only ruff (not the full dev set) to keep this job
+          # fast. The pin lives in pyproject.toml — grep keeps a single
+          # source of truth.
+          uv venv $VENV_PATH
+          source $VENV_PATH/bin/activate
+          uv pip install "$(grep -oE 'ruff==[0-9.]+' pyproject.toml)"
+
+      - name: Select Ruff inputs
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }}
+        run: python3 .github/scripts/ruff_scope.py --files-out "$RUNNER_TEMP/ruff-files.nul"
+
+      - name: Run ruff (selected inputs)
+        run: |
+          source $VENV_PATH/bin/activate
+          xargs -0 -r ruff check --output-format=github -- < "$RUNNER_TEMP/ruff-files.nul"
+
+  # Full-tree audit (informational). Runs on ``push: main``,
+  # ``schedule`` (weekly), and ``workflow_dispatch``. Catches drift the
+  # PR-diff gate cannot see — cross-file impact (PR-A removes a symbol,
+  # PR-B uses it in a file PR-A didn't touch), ruff-version pin bumps
+  # surfacing new categories, hand-merged cherry-picks bypassing the
+  # PR gate, etc.
+  #
+  # NOT a required status check — failure here means "drift, fix when
+  # convenient" rather than "this PR is broken." Branch protection
+  # gates on ``ruff-pr`` only.
+  #
+  # Full-tree auditing owns main pushes affecting Ruff inputs and deliberate full runs.
+  # A successful PR diff-only lint run cannot replace this coverage.
+  ruff-tree:
+    needs: [command-metadata]
+    if: >-
+      !cancelled() && needs.command-metadata.outputs.ruff_run == 'true' &&
+      (github.event_name == 'push' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          # Belt-and-braces: no step in this job needs git credentials.
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2  # v10.3.3
+        with:
+          enable-cache: true
+          cache-dependency-glob: |
+            uv.lock
+            pyproject.toml
+            uv.toml
+
+      - name: Install ruff
+        run: |
+          uv venv $VENV_PATH
+          source $VENV_PATH/bin/activate
+          uv pip install "$(grep -oE 'ruff==[0-9.]+' pyproject.toml)"
+
+      - name: Run ruff (full tree)
+        run: |
+          source $VENV_PATH/bin/activate
+          # Rule selection lives in root pyproject.toml.
+          ruff check --output-format=github \
+            .
+
+  # Slash-command metadata: enforces every .claude/commands/*.md has a
+  # parseable ``dispatch:`` frontmatter (target exists on disk) and that
+  # commands.md's hardcoded exclusion list matches the frontmatter
+  # ``exclude_from_listing: true`` flags. Catches renamed libexec paths,
+  # missing dispatch fields on new commands, and alias-list drift at PR
+  # time — see CLAUDE.md SLASH-COMMAND DISPATCH for the design.
+  #
+  # Pure stdlib Python; no setup beyond checkout.
+  command-metadata:
+    outputs:
+      ruff_run: ${{ steps.ruff_scope.outputs.ruff_run }}
+    permissions:
+      contents: read
+      actions: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          # Belt-and-braces: no step in this job needs git credentials.
+          persist-credentials: false
+
+      - name: Resolve verified push base
+        id: push_base
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/ci_push_base.py --workflow lint.yml
+
+      - name: Select Ruff work before allocating lint runners
+        id: ruff_scope
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event_name != 'push' && (github.event.pull_request.base.sha || github.event.merge_group.base_sha) || steps.push_base.outputs.base }}
+        run: python3 .github/scripts/ruff_scope.py
+
+      - name: Lint slash-command metadata
+        run: python3 .github/scripts/check_command_metadata.py
+
+      - name: Record verified push scope v1
+        if: github.event_name == 'push'
+        run: echo 'Cumulative push scope completed.'
+
+  # Repo-invariant detectors as a PR gate. Every detector below also
+  # runs in the daily scheduled sweep (miswiring-scan.yml, kept as
+  # belt-and-braces + the stale-baseline triage surface; the two step
+  # lists are parity-pinned by test_ci_controls_docs — hand-counted
+  # copies of this set had already drifted), but schedule-only
+  # coverage means a change that
+  # introduces a NEW finding merges green and turns main red at the
+  # next morning's scan — a delayed failure attributed to the scan,
+  # not to the change that caused it. Running them here closes that
+  # gap at review time.
+  #
+  # Keep the workflow and all other invariant detectors global. Only
+  # env-docs and the ReDoS rider use reviewed input-family gates from the
+  # same job; unknown history and scheduled/manual runs retain
+  # both. Documentation references still matter to the miswiring detector.
+  #
+  # Pure stdlib Python plus pytest for the ReDoS rider. Allow ten minutes
+  # for the global checks; each selected detector reports its own failure.
+  repo-invariants:
+    permissions:
+      contents: read
+      actions: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Resolve verified push base
+        id: push_base
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/ci_push_base.py --workflow lint.yml
+
+      - name: Select invariant steps from complete changes
+        id: invariant_scope
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event_name != 'push' && (github.event.pull_request.base.sha || github.event.merge_group.base_sha) || steps.push_base.outputs.base }}
+        run: python3 .github/scripts/repo_invariant_scope.py
+
+      # Invocations are verbatim (no flags, pipes, or wrappers) so a
+      # failure surfaces each detector's own report unfiltered, and
+      # local reproduction is exactly the command shown in the log.
+      - name: Run miswiring detector against baseline
+        run: python3 .github/scripts/check_miswiring.py
+
+      - name: Run env-var documentation drift check
+        if: ${{ steps.invariant_scope.outputs.env_docs_run != 'false' }}
+        run: python3 .github/scripts/check_env_docs.py
+
+      - name: Run vocabulary-list guardrail against baseline
+        run: python3 .github/scripts/check_vocab_lists.py
+
+      - name: Run canonical-JSON guardrail against baseline
+        run: python3 .github/scripts/check_canonical_json.py
+
+      - name: Run optional-dep import lint against baseline
+        run: python3 .github/scripts/check_optional_dep_imports.py
+
+      - name: Run report-writer closure gate against baseline
+        run: python3 .github/scripts/check_report_writer_closure.py
+
+      - name: Run console-chokepoint closure gate
+        run: python3 .github/scripts/check_console_chokepoint.py
+
+      - name: Run workflow pipefail lint against baseline
+        run: python3 .github/scripts/check_workflow_pipefail.py
+
+      - name: Run tracked-file census over the rule-pack subsystems
+        # --require-git: CI runs post-checkout, so the exported-tree
+        # notice arm must never be reachable here.
+        run: python3 .github/scripts/check_tracked_file_census.py --require-git
+
+      - name: Run run-dir read census against baseline
+        run: python3 .github/scripts/check_run_dir_reads.py
+
+      - name: Run launch-contract closure gate against the catalogue
+        run: python3 .github/scripts/check_launch_contracts.py
+
+      - name: Run dead-public-export ratchet over core/
+        run: python3 .github/scripts/check_dead_public_exports.py
+      - name: Run scripts-dir isolation closure against baseline
+        run: python3 .github/scripts/check_scripts_isolation.py
+
+      - name: Run reporting-flag closure against baseline
+        run: python3 .github/scripts/check_reporting_commands.py
+
+      # The ReDoS idiom census rides this job rather than keeping its
+      # own single-step job in tests.yml: same whole-repo-invariant
+      # shape (its universe is the runtime tree), same checkout, and
+      # this job's no-paths-filter trigger is a superset of the old
+      # import-graph gate — every runtime-source PR still runs it.
+      # It is a pytest suite, not a check_*.py detector, so it sits
+      # outside the daily-sweep parity set above.
+      - name: Install pytest
+        if: ${{ steps.invariant_scope.outputs.redos_run != 'false' }}
+        # grep + pip install keeps pyproject.toml the single source
+        # of truth for the pytest pin (the ruff idiom above).
+        run: pip install "$(grep -oE 'pytest==[0-9.]+' pyproject.toml)"
+
+      - name: Run ReDoS idiom census
+        id: redos_census
+        if: ${{ steps.invariant_scope.outputs.redos_run != 'false' }}
+        env:
+          RAPTOR_MAX_SESSION_SECONDS: '120'
+        run: |
+          python -m pytest .github/tests/test_redos_idiom_census.py -q \
+            --junitxml="$RUNNER_TEMP/redos-census.xml"
+
+      - name: Require complete ReDoS census execution
+        if: ${{ !cancelled() && (steps.redos_census.outcome == 'success' || steps.redos_census.outcome == 'failure') }}
+        run: |
+          python3 .github/scripts/check_skip_budget.py --lane redos-census --full \
+            --junit-xml "$RUNNER_TEMP/redos-census.xml"
+
+  # Aggregate gate — gives GitHub a single job name to anchor the
+  # workflow result on. Without this, a run where all real jobs are
+  # legitimately skipped by event/path filters has no successful job and GitHub
+  # reports the workflow as failed/skipped, firing notification emails.
+  lint-passed:
+    name: lint-passed
+    if: always()
+    needs: [ruff-pr, ruff-tree, command-metadata, repo-invariants]
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Verify all jobs passed
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          set -euo pipefail
+          echo "Job results: ${RESULTS}"
+          ok=1
+          for r in ${RESULTS}; do
+            case "$r" in
+              success|skipped) ;;
+              *) echo "::error::A lint job reported '${r}'"; ok=0 ;;
+            esac
+          done
+          [ "$ok" -eq 1 ] || exit 1
+          echo "Lint passed or was legitimately skipped."

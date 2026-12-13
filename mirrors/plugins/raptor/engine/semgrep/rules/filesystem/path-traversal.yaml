@@ -1,0 +1,63 @@
+rules:
+  # NOTE: the former raptor.files.path_traversal.java rule (every
+  # non-literal `new File($X)` at HIGH, no taint requirement) was
+  # removed: raptor.java.path-traversal (java/java-security.yaml)
+  # covers new File / FileInputStream / Paths.get as taint sinks with
+  # real sources, so the untainted variant only added a finding for
+  # every dynamically-built path in the codebase.
+
+  - id: raptor.files.path_traversal.python
+    message: Path construction reaches Python open(); review input origin, allowed roots and effective path before claiming traversal.
+    languages: [python]
+    severity: HIGH
+    patterns:
+      - pattern-either:
+          - pattern: open($USERINPUT + "/" + $REST)
+          - pattern: open(os.path.join($USERINPUT, $REST))
+      - pattern-not: open("..." + "/" + $REST)
+      - pattern-not: open(os.path.join("...", $REST))
+    metadata:
+      cwe: ["CWE-22"]
+
+  - id: raptor.files.path_traversal.js
+    message: Path construction reaches a JavaScript filesystem API; review input origin, allowed roots and effective path before claiming traversal.
+    languages: [javascript, typescript]
+    severity: HIGH
+    patterns:
+      - pattern-either:
+          - pattern: fs.openSync($USERINPUT + "/" + $REST, ...)
+          - pattern: fs.readFileSync(path.join($USERINPUT, $REST), ...)
+      - pattern-not: fs.openSync("..." + "/" + $REST, ...)
+      - pattern-not: fs.readFileSync(path.join("...", $REST), ...)
+    metadata:
+      cwe: ["CWE-22"]
+
+  - id: raptor.files.path_traversal.taint.python
+    message: Untrusted data reaches filesystem path operations. Validate or canonicalise the path.
+    languages: [python]
+    severity: CRITICAL
+    mode: taint
+    pattern-sources:
+      - pattern-either:
+          - pattern: request.GET[$_]
+          - pattern: request.POST[$_]
+          - pattern: flask.request.args[$_]
+          - pattern: flask.request.form[$_]
+          - pattern: input(...)
+    pattern-sinks:
+      # os.path.join is deliberately not a sink here —
+      # raptor.python.path-join-traversal owns that shape with the
+      # correct focus on the joined component.
+      - pattern-either:
+          - pattern: open($PATH, ...)
+          - pattern: os.open($PATH, ...)
+          - pattern: Path($PATH)
+    # No abspath/resolve sanitizers: both NORMALISE the path — they
+    # resolve "../" so the escape takes effect, they do not confine
+    # it. basename strips directory components, but dot-parent names and
+    # filesystem links still require a separate confinement check.
+    pattern-sanitizers:
+      - pattern: os.path.basename(...)
+        exact: true
+    metadata:
+      cwe: ["CWE-22"]

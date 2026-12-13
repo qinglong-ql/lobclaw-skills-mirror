@@ -1,0 +1,826 @@
+{
+  "_source": {
+    "fetched_at": "2026-12-02T01:30:26Z",
+    "git_ref": "4.2.7",
+    "license": "MIT (RAPTOR-generated fields only; upstream advisory data retains its own terms)",
+    "name": "RAPTOR SCA scan of django",
+    "project_license": "BSD-3-Clause",
+    "provenance": "Scan output produced by RAPTOR's SCA pipeline against https://github.com/django/django.git@4.2.7. Project source not redistributed.",
+    "url": "https://github.com/django/django.git"
+  },
+  "findings": [
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-114134"
+        ],
+        "id": "GHSA-cg8m-r9f2-5wm2"
+      },
+      "cvss_score": 8.7,
+      "dep_name": "black",
+      "dep_version": "23.3.0",
+      "direct": true,
+      "ecosystem": "PyPI",
+      "epss": 0.00404,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:PyPI:black:23.3.0:GHSA-cg8m-r9f2-5wm2",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:pypi/black@23.3.0",
+      "raptor_risk_estimate": 9.560637614930346,
+      "reachability": {
+        "confidence": {
+          "level": "low",
+          "numeric": 0.3
+        },
+        "verdict": "not_evaluated"
+      },
+      "risk_components": {
+        "final": 9.560637614930346
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2024-21503",
+          "PYSEC-2024-48"
+        ],
+        "id": "GHSA-fj7x-q9j7-g6q6"
+      },
+      "cvss_score": 5.3,
+      "dep_name": "black",
+      "dep_version": "23.3.0",
+      "direct": true,
+      "ecosystem": "PyPI",
+      "epss": 0.00979,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:PyPI:black:23.3.0:GHSA-fj7x-q9j7-g6q6",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:pypi/black@23.3.0",
+      "raptor_risk_estimate": 16.919987324642804,
+      "reachability": {
+        "confidence": {
+          "level": "low",
+          "numeric": 0.3
+        },
+        "verdict": "not_evaluated"
+      },
+      "risk_components": {
+        "final": 16.919987324642804
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-31900",
+          "GHSA-v53h-f6m7-xcgm"
+        ],
+        "id": "PYSEC-2026-2120"
+      },
+      "cvss_score": 9.8,
+      "dep_name": "black",
+      "dep_version": "23.3.0",
+      "direct": true,
+      "ecosystem": "PyPI",
+      "epss": 0.00522,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:PyPI:black:23.3.0:PYSEC-2026-2120",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:pypi/black@23.3.0",
+      "raptor_risk_estimate": 10.782687489969417,
+      "reachability": {
+        "confidence": {
+          "level": "low",
+          "numeric": 0.3
+        },
+        "verdict": "not_evaluated"
+      },
+      "risk_components": {
+        "final": 10.782687489969417
+      },
+      "severity": "critical",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-32274",
+          "GHSA-3936-cmfr-pm3m"
+        ],
+        "id": "PYSEC-2026-2121"
+      },
+      "cvss_score": 7.5,
+      "dep_name": "black",
+      "dep_version": "23.3.0",
+      "direct": true,
+      "ecosystem": "PyPI",
+      "epss": 0.00691,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:PyPI:black:23.3.0:PYSEC-2026-2121",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:pypi/black@23.3.0",
+      "raptor_risk_estimate": 8.266561784981478,
+      "reachability": {
+        "confidence": {
+          "level": "low",
+          "numeric": 0.3
+        },
+        "verdict": "not_evaluated"
+      },
+      "risk_components": {
+        "final": 8.266561784981478
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "BIT-setuptools-2025-47273",
+          "CVE-2025-47273",
+          "PYSEC-2025-49"
+        ],
+        "id": "GHSA-5rjg-fvgr-3xxf"
+      },
+      "cvss_score": 7.7,
+      "dep_name": "setuptools",
+      "dep_version": "40.8.0",
+      "direct": true,
+      "ecosystem": "PyPI",
+      "epss": 0.0162,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:PyPI:setuptools:40.8.0:GHSA-5rjg-fvgr-3xxf",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:pypi/setuptools@40.8.0",
+      "raptor_risk_estimate": 27.7624426229051,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 27.7624426229051
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "BIT-setuptools-2024-6345",
+          "CVE-2024-6345",
+          "PYSEC-2026-1918"
+        ],
+        "id": "GHSA-cx63-2mw6-8hw5"
+      },
+      "cvss_score": 8.8,
+      "dep_name": "setuptools",
+      "dep_version": "40.8.0",
+      "direct": true,
+      "ecosystem": "PyPI",
+      "epss": 0.01978,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:PyPI:setuptools:40.8.0:GHSA-cx63-2mw6-8hw5",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:pypi/setuptools@40.8.0",
+      "raptor_risk_estimate": 23.069006472651537,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 23.069006472651537
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "BIT-setuptools-2026-59890",
+          "CVE-2026-59890",
+          "PYSEC-2026-3447"
+        ],
+        "id": "GHSA-h35f-9h28-mq5c"
+      },
+      "cvss_score": 6.1,
+      "dep_name": "setuptools",
+      "dep_version": "40.8.0",
+      "direct": true,
+      "ecosystem": "PyPI",
+      "epss": 0.0053,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:PyPI:setuptools:40.8.0:GHSA-h35f-9h28-mq5c",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:pypi/setuptools@40.8.0",
+      "raptor_risk_estimate": 20.62453416027106,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 20.62453416027106
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "BIT-setuptools-2022-40897",
+          "CVE-2022-40897",
+          "PYSEC-2022-43012"
+        ],
+        "id": "GHSA-r9hx-vwmv-q579"
+      },
+      "cvss_score": 8.7,
+      "dep_name": "setuptools",
+      "dep_version": "40.8.0",
+      "direct": true,
+      "ecosystem": "PyPI",
+      "epss": 0.02645,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:PyPI:setuptools:40.8.0:GHSA-r9hx-vwmv-q579",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:pypi/setuptools@40.8.0",
+      "raptor_risk_estimate": 15.947439601944367,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 15.947439601944367
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [],
+        "id": "GHSA-xmj3-9gf7-h52w"
+      },
+      "cvss_score": 1.0,
+      "dep_name": "setuptools",
+      "dep_version": "40.8.0",
+      "direct": true,
+      "ecosystem": "PyPI",
+      "epss": null,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:PyPI:setuptools:40.8.0:GHSA-xmj3-9gf7-h52w",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:pypi/setuptools@40.8.0",
+      "raptor_risk_estimate": 2.7163670625,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 2.7163670625
+      },
+      "severity": "low",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [],
+        "id": "GHSA-27jp-wm6q-gp25"
+      },
+      "cvss_score": 6.9,
+      "dep_name": "sqlparse",
+      "dep_version": "0.3.1",
+      "direct": true,
+      "ecosystem": "PyPI",
+      "epss": null,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:PyPI:sqlparse:0.3.1:GHSA-27jp-wm6q-gp25",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:pypi/sqlparse@0.3.1",
+      "raptor_risk_estimate": 18.742932731249997,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 18.742932731249997
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2024-4340",
+          "PYSEC-2026-1940"
+        ],
+        "id": "GHSA-2m57-hf25-phgg"
+      },
+      "cvss_score": 7.5,
+      "dep_name": "sqlparse",
+      "dep_version": "0.3.1",
+      "direct": true,
+      "ecosystem": "PyPI",
+      "epss": 0.03237,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:PyPI:sqlparse:0.3.1:GHSA-2m57-hf25-phgg",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:pypi/sqlparse@0.3.1",
+      "raptor_risk_estimate": 28.224085227565503,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 28.224085227565503
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-59894",
+          "PYSEC-2026-3696"
+        ],
+        "id": "GHSA-3496-9g83-7v6x"
+      },
+      "cvss_score": 6.2,
+      "dep_name": "sqlparse",
+      "dep_version": "0.3.1",
+      "direct": true,
+      "ecosystem": "PyPI",
+      "epss": 0.00129,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:PyPI:sqlparse:0.3.1:GHSA-3496-9g83-7v6x",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:pypi/sqlparse@0.3.1",
+      "raptor_risk_estimate": 11.073865126335749,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 11.073865126335749
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-84305",
+          "PYSEC-2026-3923"
+        ],
+        "id": "GHSA-cfqr-cjx5-5jcm"
+      },
+      "cvss_score": 5.1,
+      "dep_name": "sqlparse",
+      "dep_version": "0.3.1",
+      "direct": true,
+      "ecosystem": "PyPI",
+      "epss": 0.00189,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:PyPI:sqlparse:0.3.1:GHSA-cfqr-cjx5-5jcm",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:pypi/sqlparse@0.3.1",
+      "raptor_risk_estimate": 20.551391258435338,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 20.551391258435338
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-71491",
+          "PYSEC-2026-3697"
+        ],
+        "id": "GHSA-f2ff-p2ww-7p4p"
+      },
+      "cvss_score": 8.7,
+      "dep_name": "sqlparse",
+      "dep_version": "0.3.1",
+      "direct": true,
+      "ecosystem": "PyPI",
+      "epss": 0.00263,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:PyPI:sqlparse:0.3.1:GHSA-f2ff-p2ww-7p4p",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:pypi/sqlparse@0.3.1",
+      "raptor_risk_estimate": 15.56087936435212,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 15.56087936435212
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-59893",
+          "PYSEC-2026-3698"
+        ],
+        "id": "GHSA-prg7-hcfm-mfcr"
+      },
+      "cvss_score": 7.5,
+      "dep_name": "sqlparse",
+      "dep_version": "0.3.1",
+      "direct": true,
+      "ecosystem": "PyPI",
+      "epss": 0.00337,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:PyPI:sqlparse:0.3.1:GHSA-prg7-hcfm-mfcr",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:pypi/sqlparse@0.3.1",
+      "raptor_risk_estimate": 27.396154767754012,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 27.396154767754012
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-54284",
+          "PYSEC-2026-3699"
+        ],
+        "id": "GHSA-pwgv-4x5q-6m9f"
+      },
+      "cvss_score": 8.7,
+      "dep_name": "sqlparse",
+      "dep_version": "0.3.1",
+      "direct": true,
+      "ecosystem": "PyPI",
+      "epss": 0.00332,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:PyPI:sqlparse:0.3.1:GHSA-pwgv-4x5q-6m9f",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:pypi/sqlparse@0.3.1",
+      "raptor_risk_estimate": 29.843992927944246,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 29.843992927944246
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2023-30608",
+          "PYSEC-2023-87"
+        ],
+        "id": "GHSA-rrm6-wvj7-cwh2"
+      },
+      "cvss_score": 6.9,
+      "dep_name": "sqlparse",
+      "dep_version": "0.3.1",
+      "direct": true,
+      "ecosystem": "PyPI",
+      "epss": 0.0098,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:PyPI:sqlparse:0.3.1:GHSA-rrm6-wvj7-cwh2",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:pypi/sqlparse@0.3.1",
+      "raptor_risk_estimate": 12.4336706582925,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 12.4336706582925
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    }
+  ]
+}

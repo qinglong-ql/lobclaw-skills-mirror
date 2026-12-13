@@ -1,0 +1,271 @@
+name: Refresh SCA bundled data
+
+# Auto-PR refresh of the bundled popular-package lists used by the
+# typosquat detector. Per design/sca.md §940 + D2: weekly cron + manual
+# trigger; opens a PR when upstream popularity sources have shifted, no-
+# ops when they haven't.
+#
+# Sources hit (all unauthenticated):
+#   - hugovk/top-pypi-packages (PyPI)
+#   - anvaka/npmrank (npm)
+#   - crates.io API (Cargo)
+#   - packagist.org/explore/popular.json (Packagist)
+#
+# Other ecosystems (RubyGems, Maven, NuGet, Go, Homebrew, Debian) lack
+# clean public popularity APIs and stay on hand-curated lists; future
+# fetchers can land here without changing the workflow.
+
+on:
+  schedule:
+    # Monday 06:00 UTC — quiet window for review on Monday morning.
+    - cron: '0 6 * * 1'
+  workflow_dispatch: {}
+
+# Default GITHUB_TOKEN gets contents+PR write so the publish steps can
+# push the refresh branch and open the auto-PR. Permissions are job-wide
+# by GitHub's model (no per-step grants), so the token is kept out of
+# reach of the internet-data refresh step two ways: checkout runs with
+# persist-credentials:false (nothing in .git/config), and only the two
+# publish steps receive the token via env.
+permissions:
+  contents: write
+  pull-requests: write
+
+# A second cron firing while the previous run is still open shouldn't
+# race. New runs supersede stale ones.
+concurrency:
+  group: refresh-sca-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    # Upstream maintenance only, including manual dispatch.
+    if: github.repository == 'gadievron/raptor'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        # Action refs are hash-pinned per design/sca.md §1045;
+        # ``raptor-sca fix --cve-only --hash-pin --hash-pin-write``
+        # re-resolves them after each minor version bump.
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          # The refresh step below executes repo code over unauthenticated
+          # internet data; keep the write token out of .git/config so that
+          # step can't reach it. The push authenticates explicitly via the
+          # gh credential helper (see Commit + push).
+          persist-credentials: false
+
+      - name: Enable the netns egress tier (unprivileged user namespaces)
+        # The SCA resolvers dry-run untrusted manifests with egress
+        # confined to the sandbox's netns tier, and the sandbox fails
+        # closed when that tier is unavailable (require_proxy_netns —
+        # the port-scoped Landlock fallback cannot enforce the hostname
+        # allowlist). Ubuntu 24.04 runner images block unprivileged
+        # user namespaces via AppArmor by default and the tier needs
+        # newuidmap/newgidmap from the uidmap package.
+        uses: ./.github/actions/enable-userns
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: '3.14'
+
+      - name: Install minimal deps
+        run: |
+          python -m pip install --upgrade pip==26.2.1
+          # The refresh script needs urllib3 (core.http dependency)
+          # but nothing else from the dev set — keep this fast.
+          pip install 'urllib3==2.7.0,<3.0'
+
+
+      - name: Restore refresh-source failure ledger
+        # Carries each source's consecutive-failure count between
+        # weekly runs for the streak alarm below. The run-scoped key
+        # never hits exactly; the prefix restore-key pulls the newest
+        # prior ledger. Cache eviction merely resets the counts —
+        # degraded (the streak restarts), never a stale verdict.
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
+        with:
+          path: ${{ runner.temp }}/refresh-streaks
+          key: refresh-streaks-data-${{ github.run_id }}
+          restore-keys: refresh-streaks-data-
+
+      - name: Run refresh
+        # ``-v`` emits per-ecosystem ``updated/unchanged/skipped``
+        # lines so the PR body can quote them verbatim. The script
+        # exits 0 when at least one fetcher succeeded; a hard failure
+        # surface here means EVERY upstream source is down — usually a
+        # transient global event, retried at the next schedule.
+        # ``shell: bash`` sets pipefail so the script's exit code
+        # propagates through the ``tee`` capturing the per-source lines
+        # for the streak check below (GHA's DEFAULT shell is ``bash -e``
+        # only, which would let tee swallow it).
+        shell: bash
+        run: |
+          python -m packages.sca.refresh_typosquat_lists -v 2>&1 \
+            | tee "$RUNNER_TEMP/refresh.log"
+
+      - name: Diff?
+        # ``git diff --quiet`` exits non-zero when there are changes.
+        # We capture that into an output so the PR step is conditional.
+        id: diff
+        run: |
+          if git diff --quiet -- packages/sca/data/popular/; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Typosquat candidate nudge
+        if: steps.diff.outputs.changed == 'true'
+        # Mechanical, LLM-FREE (CI has no LLM, and the data-refresh path must
+        # not depend on one). Lists near-names that rode the refreshed feeds in
+        # and are not yet classified — present in neither the denylist nor the
+        # reviewed-legit list. Written to RUNNER_TEMP (never committed to the
+        # repo) and appended to the PR body below as a triage nudge. The actual
+        # judgement — fetch evidence, LLM-triage, gate — runs OPERATOR-side via
+        # ``raptor-sca triage`` when reviewing this PR, where an LLM is
+        # available. continue-on-error: a flaky popularity feed must surface the
+        # data refresh, not redden it over an advisory nudge.
+        continue-on-error: true
+        run: |
+          set -eu
+          python -m packages.sca.supply_chain.typosquat_audit \
+            --format markdown --out "$RUNNER_TEMP/typosquat-candidates.md"
+
+      - name: Commit + push to refresh branch
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        # No third-party PR-creation action — supply-chain hardening.
+        # Uses git + ``gh`` CLI (GitHub-owned, pre-installed on
+        # ubuntu-latest runners). Stable branch name + force-push
+        # gives the same "weekly re-runs update the existing PR"
+        # semantics as a third-party bot, with one fewer dependency.
+        run: |
+          set -eu
+          BRANCH="auto/sca-data-refresh"
+          # persist-credentials:false (see Checkout) kept the token out of
+          # .git/config for the refresh step. Install gh CLI's credential
+          # helper, which reads the token from env at push time without
+          # ever embedding it in any URL stored in .git/config.
+          gh auth setup-git
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add packages/sca/data/popular/
+          git commit -m "chore(sca): refresh bundled popular-package lists
+
+          Auto-generated by .github/workflows/refresh-sca-data.yml.
+          Sources: hugovk/top-pypi-packages, anvaka/npmrank,
+          crates.io API, packagist.org/explore/popular.json."
+          # Replay the data commit onto current main before opening the
+          # PR — a branch cut from the dispatch-time checkout can be
+          # merges stale when refresh workflows run back-to-back, and a
+          # stale base turns any file overlap into a PR merge conflict.
+          # Disjoint write sets keep this rebase conflict-free; a genuine
+          # overlap fails HERE, loudly, instead of opening a conflicted PR.
+          git fetch origin main
+          git rebase origin/main
+          # Force-push so weekly re-runs update the same branch (and
+          # therefore the same open PR). Safe: branch is namespaced
+          # ``auto/`` and never touched by humans.
+          # --force-with-lease (not --force): refuses the push if the
+          # remote branch moved since our fetch — e.g. an operator amended
+          # the open auto-PR — rather than clobbering it. Fetch first to
+          # seed the lease baseline, but only when the branch already exists
+          # remotely: a bare fetch of a missing ref prints a misleading
+          # ``fatal: couldn't find remote ref`` on the first run (or after
+          # the prior auto-PR branch was merged + deleted). When the guard
+          # skips the fetch, the push simply creates the branch.
+          if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null 2>&1; then
+            git fetch origin "$BRANCH" || true   # tolerate a transient blip
+          fi
+          git push --force-with-lease origin "$BRANCH"
+
+      - name: Create or update PR
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        # ``gh`` is GitHub's first-party CLI, pre-installed on
+        # ubuntu-latest runners. ``gh pr create`` exits non-zero
+        # when a PR already exists for the branch — fall back to
+        # ``gh pr edit`` to refresh the body.
+        run: |
+          set -eu
+          BRANCH="auto/sca-data-refresh"
+          BODY=$(cat <<'EOF'
+          Auto-PR from `.github/workflows/refresh-sca-data.yml`.
+
+          The bundled `packages/sca/data/popular/<eco>.json` lists drive `/sca`'s typosquat detector. Refreshed weekly so a newly-popular package becomes typosquat-detectable without waiting for a code release.
+
+          **What changed:** see the diff. The refresh script is idempotent — when upstream is unchanged, no PR opens.
+
+          **Reviewer checklist:**
+          - The diff is additive or shifts ranking; new entries are real package names (no garbage).
+          - No ecosystem suddenly emptied (would silently disarm the detector).
+          - Tests pass.
+          EOF
+          )
+          # Append the typosquat candidate nudge if the audit produced one.
+          # The file lives in RUNNER_TEMP (not the repo); empty = no candidates.
+          # Rendered INERT (fenced, non-printables escaped, length-bounded):
+          # the candidate names are upstream-derived — whoever registers a
+          # near-name package chooses the text — so pasting the file raw
+          # would let a crafted name inject active markup or control
+          # sequences into the very PR that reviews it.
+          CAND="$RUNNER_TEMP/typosquat-candidates.md"
+          if [ -s "$CAND" ]; then
+            NUDGE="$(python3 .github/scripts/render_pr_body_block.py --file "$CAND")"
+            BODY="$BODY"$'\n\n---\n\nTyposquat candidate nudge (verbatim tool output):\n\n'"$NUDGE"
+          fi
+          # --repo pins the running repo: without it gh defaults the base
+          # repo to the upstream parent on a fork, so a manual fork run would
+          # target (and fail against) the parent instead of the fork.
+          pr_num=$(gh pr list \
+            --repo "$GITHUB_REPOSITORY" \
+            --head "$BRANCH" \
+            --base main \
+            --state open \
+            --json number \
+            --jq '.[0].number // empty')
+          if [[ -n "$pr_num" ]]; then
+            pr_ref="$pr_num"
+            gh pr edit --repo "$GITHUB_REPOSITORY" "$pr_ref" --body "$BODY"
+          else
+            pr_ref=$(gh pr create \
+              --repo "$GITHUB_REPOSITORY" \
+              --base main \
+              --head "$BRANCH" \
+              --title "chore(sca): refresh bundled popular-package lists" \
+              --body "$BODY")
+          fi
+          # Labels best-effort (see sca-self-bump): a missing label must
+          # never block the PR. Create them once under Settings → Labels.
+          for lbl in automated sca data-refresh; do
+            gh pr edit --repo "$GITHUB_REPOSITORY" "$pr_ref" --add-label "$lbl" 2>/dev/null \
+              || echo "label '$lbl' not in repo; skipping (create it under Settings → Labels to auto-apply)"
+          done
+
+      - name: Enforce per-source failure streaks
+        # A single drifted source is tolerated per-run BY DESIGN (one
+        # feed must not discard the others' refresh), and an unchanged
+        # corpus opens no PR to carry the FAILED line — so a
+        # persistently dead source was invisible. This cross-run
+        # backstop reds the job once any one source has failed enough
+        # consecutive runs.
+        run: |
+          python3 .github/scripts/check_refresh_source_streaks.py \
+            --log "$RUNNER_TEMP/refresh.log" \
+            --format typosquat \
+            --ledger "$RUNNER_TEMP/refresh-streaks/typosquat.json"
+
+      - name: Save refresh-source failure ledger
+        # always(): the ledger must persist on the alarm run too, or a
+        # red week would reset the streak it just reported.
+        if: always()
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
+        with:
+          path: ${{ runner.temp }}/refresh-streaks
+          key: refresh-streaks-data-${{ github.run_id }}

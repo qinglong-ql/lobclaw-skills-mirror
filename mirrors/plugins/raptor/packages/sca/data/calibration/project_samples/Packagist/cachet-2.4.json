@@ -1,0 +1,5040 @@
+{
+  "_source": {
+    "fetched_at": "2026-12-02T01:35:20Z",
+    "git_ref": "v2.4.0",
+    "license": "MIT (RAPTOR-generated fields only; upstream advisory data retains its own terms)",
+    "name": "RAPTOR SCA scan of cachet-2.4",
+    "project_license": "BSD-3-Clause",
+    "provenance": "Scan output produced by RAPTOR's SCA pipeline against https://github.com/CachetHQ/Cachet.git@v2.4.0. Project source not redistributed.",
+    "url": "https://github.com/CachetHQ/Cachet.git"
+  },
+  "findings": [
+    {
+      "advisory": {
+        "aliases": [],
+        "id": "GHSA-27qh-8cxx-2cr5"
+      },
+      "cvss_score": 7.7,
+      "dep_name": "aws/aws-sdk-php",
+      "dep_version": "3.278.3",
+      "direct": true,
+      "ecosystem": "Packagist",
+      "epss": null,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:aws/aws-sdk-php:3.278.3:GHSA-27qh-8cxx-2cr5",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/aws/aws-sdk-php@3.278.3",
+      "raptor_risk_estimate": 14.863346667043874,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "not_reachable"
+      },
+      "risk_components": {
+        "final": 14.863346667043874
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2023-51651",
+          "CVE-2025-69820",
+          "GHSA-73jg-4qh6-3f4g",
+          "GO-2026-4390"
+        ],
+        "id": "GHSA-557v-xcg6-rm5m"
+      },
+      "cvss_score": 6.0,
+      "dep_name": "aws/aws-sdk-php",
+      "dep_version": "3.278.3",
+      "direct": true,
+      "ecosystem": "Packagist",
+      "epss": 0.00927,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:aws/aws-sdk-php:3.278.3:GHSA-557v-xcg6-rm5m",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/aws/aws-sdk-php@3.278.3",
+      "raptor_risk_estimate": 14.716719054808461,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "not_reachable"
+      },
+      "risk_components": {
+        "final": 14.716719054808461
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2025-14761"
+        ],
+        "id": "GHSA-x8cp-jf6f-r4xh"
+      },
+      "cvss_score": 6.0,
+      "dep_name": "aws/aws-sdk-php",
+      "dep_version": "3.278.3",
+      "direct": true,
+      "ecosystem": "Packagist",
+      "epss": 0.00226,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:aws/aws-sdk-php:3.278.3:GHSA-x8cp-jf6f-r4xh",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/aws/aws-sdk-php@3.278.3",
+      "raptor_risk_estimate": 7.623175981506892,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "not_reachable"
+      },
+      "risk_components": {
+        "final": 7.623175981506892
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-67339"
+        ],
+        "id": "GHSA-94pj-82f3-465w"
+      },
+      "cvss_score": 5.3,
+      "dep_name": "guzzlehttp/guzzle",
+      "dep_version": "6.5.8",
+      "direct": true,
+      "ecosystem": "Packagist",
+      "epss": 0.00233,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:guzzlehttp/guzzle:6.5.8:GHSA-94pj-82f3-465w",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/guzzlehttp/guzzle@6.5.8",
+      "raptor_risk_estimate": 9.476650286411624,
+      "reachability": {
+        "confidence": {
+          "level": "low",
+          "numeric": 0.3
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 9.476650286411624
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-55767"
+        ],
+        "id": "GHSA-cwxw-98qj-8qjx"
+      },
+      "cvss_score": 5.8,
+      "dep_name": "guzzlehttp/guzzle",
+      "dep_version": "6.5.8",
+      "direct": true,
+      "ecosystem": "Packagist",
+      "epss": 0.00143,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:guzzlehttp/guzzle:6.5.8:GHSA-cwxw-98qj-8qjx",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/guzzlehttp/guzzle@6.5.8",
+      "raptor_risk_estimate": 10.360936864644748,
+      "reachability": {
+        "confidence": {
+          "level": "low",
+          "numeric": 0.3
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 10.360936864644748
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-67353"
+        ],
+        "id": "GHSA-f283-ghqc-fg79"
+      },
+      "cvss_score": 5.3,
+      "dep_name": "guzzlehttp/guzzle",
+      "dep_version": "6.5.8",
+      "direct": true,
+      "ecosystem": "Packagist",
+      "epss": 0.00247,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:guzzlehttp/guzzle:6.5.8:GHSA-f283-ghqc-fg79",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/guzzlehttp/guzzle@6.5.8",
+      "raptor_risk_estimate": 9.478034362848375,
+      "reachability": {
+        "confidence": {
+          "level": "low",
+          "numeric": 0.3
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 9.478034362848375
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-69245"
+        ],
+        "id": "GHSA-f7vp-7xgx-4w4r"
+      },
+      "cvss_score": 6.5,
+      "dep_name": "guzzlehttp/guzzle",
+      "dep_version": "6.5.8",
+      "direct": true,
+      "ecosystem": "Packagist",
+      "epss": 0.00137,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:guzzlehttp/guzzle:6.5.8:GHSA-f7vp-7xgx-4w4r",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/guzzlehttp/guzzle@6.5.8",
+      "raptor_risk_estimate": 11.610667282573123,
+      "reachability": {
+        "confidence": {
+          "level": "low",
+          "numeric": 0.3
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 11.610667282573123
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-59883"
+        ],
+        "id": "GHSA-g446-98w2-8p5w"
+      },
+      "cvss_score": 4.7,
+      "dep_name": "guzzlehttp/guzzle",
+      "dep_version": "6.5.8",
+      "direct": true,
+      "ecosystem": "Packagist",
+      "epss": 0.00144,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:guzzlehttp/guzzle:6.5.8:GHSA-g446-98w2-8p5w",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/guzzlehttp/guzzle@6.5.8",
+      "raptor_risk_estimate": 8.396019267822,
+      "reachability": {
+        "confidence": {
+          "level": "low",
+          "numeric": 0.3
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 8.396019267822
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-67354"
+        ],
+        "id": "GHSA-h95v-h523-3mw8"
+      },
+      "cvss_score": 5.9,
+      "dep_name": "guzzlehttp/guzzle",
+      "dep_version": "6.5.8",
+      "direct": true,
+      "ecosystem": "Packagist",
+      "epss": 0.00252,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:guzzlehttp/guzzle:6.5.8:GHSA-h95v-h523-3mw8",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/guzzlehttp/guzzle@6.5.8",
+      "raptor_risk_estimate": 10.551569658034499,
+      "reachability": {
+        "confidence": {
+          "level": "low",
+          "numeric": 0.3
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 10.551569658034499
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-69246"
+        ],
+        "id": "GHSA-v5mv-p594-2x33"
+      },
+      "cvss_score": 7.2,
+      "dep_name": "guzzlehttp/guzzle",
+      "dep_version": "6.5.8",
+      "direct": true,
+      "ecosystem": "Packagist",
+      "epss": 0.00213,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:guzzlehttp/guzzle:6.5.8:GHSA-v5mv-p594-2x33",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/guzzlehttp/guzzle@6.5.8",
+      "raptor_risk_estimate": 12.871253933469,
+      "reachability": {
+        "confidence": {
+          "level": "low",
+          "numeric": 0.3
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 12.871253933469
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-67355"
+        ],
+        "id": "GHSA-wm3w-8rrp-j577"
+      },
+      "cvss_score": 5.9,
+      "dep_name": "guzzlehttp/guzzle",
+      "dep_version": "6.5.8",
+      "direct": true,
+      "ecosystem": "Packagist",
+      "epss": 0.00229,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:guzzlehttp/guzzle:6.5.8:GHSA-wm3w-8rrp-j577",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/guzzlehttp/guzzle@6.5.8",
+      "raptor_risk_estimate": 10.549038402340875,
+      "reachability": {
+        "confidence": {
+          "level": "low",
+          "numeric": 0.3
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 10.549038402340875
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-55568"
+        ],
+        "id": "GHSA-wpwq-4j6v-78m3"
+      },
+      "cvss_score": 5.9,
+      "dep_name": "guzzlehttp/guzzle",
+      "dep_version": "6.5.8",
+      "direct": true,
+      "ecosystem": "Packagist",
+      "epss": 0.00106,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:guzzlehttp/guzzle:6.5.8:GHSA-wpwq-4j6v-78m3",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/guzzlehttp/guzzle@6.5.8",
+      "raptor_risk_estimate": 10.535501687109749,
+      "reachability": {
+        "confidence": {
+          "level": "low",
+          "numeric": 0.3
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 10.535501687109749
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-48998"
+        ],
+        "id": "GHSA-34xg-wgjx-8xph"
+      },
+      "cvss_score": 5.3,
+      "dep_name": "guzzlehttp/psr7",
+      "dep_version": "1.9.1",
+      "direct": false,
+      "ecosystem": "Packagist",
+      "epss": 0.00198,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:guzzlehttp/psr7:1.9.1:GHSA-34xg-wgjx-8xph",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/guzzlehttp/psr7@1.9.1",
+      "raptor_risk_estimate": 7.294356373396207,
+      "reachability": {
+        "confidence": {
+          "level": "low",
+          "numeric": 0.3
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 7.294356373396207
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 1,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-59882"
+        ],
+        "id": "GHSA-c2w2-prh8-qm98"
+      },
+      "cvss_score": 4.2,
+      "dep_name": "guzzlehttp/psr7",
+      "dep_version": "1.9.1",
+      "direct": false,
+      "ecosystem": "Packagist",
+      "epss": 0.00186,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:guzzlehttp/psr7:1.9.1:GHSA-c2w2-prh8-qm98",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/guzzlehttp/psr7@1.9.1",
+      "raptor_risk_estimate": 5.779709454411586,
+      "reachability": {
+        "confidence": {
+          "level": "low",
+          "numeric": 0.3
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 5.779709454411586
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 1,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-49214"
+        ],
+        "id": "GHSA-hq7v-mx3g-29hw"
+      },
+      "cvss_score": 5.3,
+      "dep_name": "guzzlehttp/psr7",
+      "dep_version": "1.9.1",
+      "direct": false,
+      "ecosystem": "Packagist",
+      "epss": 0.0019,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:guzzlehttp/psr7:1.9.1:GHSA-hq7v-mx3g-29hw",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/guzzlehttp/psr7@1.9.1",
+      "raptor_risk_estimate": 7.293747379764037,
+      "reachability": {
+        "confidence": {
+          "level": "low",
+          "numeric": 0.3
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 7.293747379764037
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 1,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-55766"
+        ],
+        "id": "GHSA-vm85-hxw5-5432"
+      },
+      "cvss_score": 4.8,
+      "dep_name": "guzzlehttp/psr7",
+      "dep_version": "1.9.1",
+      "direct": false,
+      "ecosystem": "Packagist",
+      "epss": 0.00158,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:guzzlehttp/psr7:1.9.1:GHSA-vm85-hxw5-5432",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/guzzlehttp/psr7@1.9.1",
+      "raptor_risk_estimate": 6.603451838703719,
+      "reachability": {
+        "confidence": {
+          "level": "low",
+          "numeric": 0.3
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 6.603451838703719
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 1,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [],
+        "id": "GHSA-4mg9-vhxq-vm7j"
+      },
+      "cvss_score": null,
+      "dep_name": "laravel/framework",
+      "dep_version": "v5.7.29",
+      "direct": true,
+      "ecosystem": "Packagist",
+      "epss": null,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:laravel/framework:v5.7.29:GHSA-4mg9-vhxq-vm7j",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/laravel/framework@v5.7.29",
+      "raptor_risk_estimate": 7.721219047815,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "not_reachable"
+      },
+      "risk_components": {
+        "final": 7.721219047815
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-48019"
+        ],
+        "id": "GHSA-5vg9-5847-vvmq"
+      },
+      "cvss_score": 8.9,
+      "dep_name": "laravel/framework",
+      "dep_version": "v5.7.29",
+      "direct": true,
+      "ecosystem": "Packagist",
+      "epss": 0.0068,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:laravel/framework:v5.7.29:GHSA-5vg9-5847-vvmq",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/laravel/framework@v5.7.29",
+      "raptor_risk_estimate": 11.361270902001676,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "not_reachable"
+      },
+      "risk_components": {
+        "final": 11.361270902001676
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-128083"
+        ],
+        "id": "GHSA-63hm-g96r-2m2q"
+      },
+      "cvss_score": 2.3,
+      "dep_name": "laravel/framework",
+      "dep_version": "v5.7.29",
+      "direct": true,
+      "ecosystem": "Packagist",
+      "epss": 0.00704,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:laravel/framework:v5.7.29:GHSA-63hm-g96r-2m2q",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/laravel/framework@v5.7.29",
+      "raptor_risk_estimate": 2.936790471785096,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "not_reachable"
+      },
+      "risk_components": {
+        "final": 2.936790471785096
+      },
+      "severity": "low",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2021-43808"
+        ],
+        "id": "GHSA-66hf-2p6w-jqfw"
+      },
+      "cvss_score": 6.1,
+      "dep_name": "laravel/framework",
+      "dep_version": "v5.7.29",
+      "direct": true,
+      "ecosystem": "Packagist",
+      "epss": 0.00825,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:laravel/framework:v5.7.29:GHSA-66hf-2p6w-jqfw",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/laravel/framework@v5.7.29",
+      "raptor_risk_estimate": 7.7986629051676415,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "not_reachable"
+      },
+      "risk_components": {
+        "final": 7.7986629051676415
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "BIT-laravel-2025-27515",
+          "CVE-2025-27515"
+        ],
+        "id": "GHSA-78fx-h6xr-vch4"
+      },
+      "cvss_score": 6.9,
+      "dep_name": "laravel/framework",
+      "dep_version": "v5.7.29",
+      "direct": true,
+      "ecosystem": "Packagist",
+      "epss": 0.00749,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:laravel/framework:v5.7.29:GHSA-78fx-h6xr-vch4",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/laravel/framework@v5.7.29",
+      "raptor_risk_estimate": 8.814487224242331,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "not_reachable"
+      },
+      "risk_components": {
+        "final": 8.814487224242331
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [],
+        "id": "GHSA-crmm-hgp2-wgrp"
+      },
+      "cvss_score": 4.2,
+      "dep_name": "laravel/framework",
+      "dep_version": "v5.7.29",
+      "direct": true,
+      "ecosystem": "Packagist",
+      "epss": null,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:laravel/framework:v5.7.29:GHSA-crmm-hgp2-wgrp",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/laravel/framework@v5.7.29",
+      "raptor_risk_estimate": 8.107280000205751,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "not_reachable"
+      },
+      "risk_components": {
+        "final": 8.107280000205751
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-114509"
+        ],
+        "id": "GHSA-f9x3-7vq9-cph6"
+      },
+      "cvss_score": 9.2,
+      "dep_name": "laravel/framework",
+      "dep_version": "v5.7.29",
+      "direct": true,
+      "ecosystem": "Packagist",
+      "epss": 0.0196,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:laravel/framework:v5.7.29:GHSA-f9x3-7vq9-cph6",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/laravel/framework@v5.7.29",
+      "raptor_risk_estimate": 11.900330952684843,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "not_reachable"
+      },
+      "risk_components": {
+        "final": 11.900330952684843
+      },
+      "severity": "critical",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "BIT-laravel-2024-52301",
+          "CVE-2024-52301"
+        ],
+        "id": "GHSA-gv7v-rgg6-548h"
+      },
+      "cvss_score": 8.7,
+      "dep_name": "laravel/framework",
+      "dep_version": "v5.7.29",
+      "direct": true,
+      "ecosystem": "Packagist",
+      "epss": 0.44757,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:laravel/framework:v5.7.29:GHSA-gv7v-rgg6-548h",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/laravel/framework@v5.7.29",
+      "raptor_risk_estimate": 16.189017232042875,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "not_reachable"
+      },
+      "risk_components": {
+        "final": 16.189017232042875
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-102279"
+        ],
+        "id": "GHSA-jh5r-qr3c-85q8"
+      },
+      "cvss_score": 3.1,
+      "dep_name": "laravel/framework",
+      "dep_version": "v5.7.29",
+      "direct": true,
+      "ecosystem": "Packagist",
+      "epss": 0.00264,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:laravel/framework:v5.7.29:GHSA-jh5r-qr3c-85q8",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/laravel/framework@v5.7.29",
+      "raptor_risk_estimate": 3.9402024126252377,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "not_reachable"
+      },
+      "risk_components": {
+        "final": 3.9402024126252377
+      },
+      "severity": "low",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2019-9081"
+        ],
+        "id": "GHSA-pfg4-p438-p874"
+      },
+      "cvss_score": 9.8,
+      "dep_name": "laravel/framework",
+      "dep_version": "v5.7.29",
+      "direct": true,
+      "ecosystem": "Packagist",
+      "epss": null,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:laravel/framework:v5.7.29:GHSA-pfg4-p438-p874",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/laravel/framework@v5.7.29",
+      "raptor_risk_estimate": 18.91698666714675,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "not_reachable"
+      },
+      "risk_components": {
+        "final": 18.91698666714675
+      },
+      "severity": "critical",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [],
+        "id": "GHSA-qm5c-m76r-2hfr"
+      },
+      "cvss_score": 9.9,
+      "dep_name": "laravel/framework",
+      "dep_version": "v5.7.29",
+      "direct": true,
+      "ecosystem": "Packagist",
+      "epss": null,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:laravel/framework:v5.7.29:GHSA-qm5c-m76r-2hfr",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/laravel/framework@v5.7.29",
+      "raptor_risk_estimate": 19.110017143342123,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "not_reachable"
+      },
+      "risk_components": {
+        "final": 19.110017143342123
+      },
+      "severity": "critical",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2020-19316"
+        ],
+        "id": "GHSA-w2pm-r78h-4m7v"
+      },
+      "cvss_score": 8.8,
+      "dep_name": "laravel/framework",
+      "dep_version": "v5.7.29",
+      "direct": true,
+      "ecosystem": "Packagist",
+      "epss": 0.02522,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:laravel/framework:v5.7.29:GHSA-w2pm-r78h-4m7v",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/laravel/framework@v5.7.29",
+      "raptor_risk_estimate": 11.448481279804048,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "not_reachable"
+      },
+      "risk_components": {
+        "final": 11.448481279804048
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "BIT-laravel-2020-24941",
+          "CVE-2020-24941"
+        ],
+        "id": "GHSA-w68r-5p45-5rqp"
+      },
+      "cvss_score": 7.5,
+      "dep_name": "laravel/framework",
+      "dep_version": "v5.7.29",
+      "direct": true,
+      "ecosystem": "Packagist",
+      "epss": 0.0109,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:laravel/framework:v5.7.29:GHSA-w68r-5p45-5rqp",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/laravel/framework@v5.7.29",
+      "raptor_risk_estimate": 9.614865118874068,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "not_reachable"
+      },
+      "risk_components": {
+        "final": 9.614865118874068
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [],
+        "id": "GHSA-x7p5-p2c9-phvg"
+      },
+      "cvss_score": 7.2,
+      "dep_name": "laravel/framework",
+      "dep_version": "v5.7.29",
+      "direct": true,
+      "ecosystem": "Packagist",
+      "epss": null,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:laravel/framework:v5.7.29:GHSA-x7p5-p2c9-phvg",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/laravel/framework@v5.7.29",
+      "raptor_risk_estimate": 13.898194286067,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "not_reachable"
+      },
+      "risk_components": {
+        "final": 13.898194286067
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-71478"
+        ],
+        "id": "GHSA-29pj-957v-52mc"
+      },
+      "cvss_score": 6.1,
+      "dep_name": "league/commonmark",
+      "dep_version": "1.6.7",
+      "direct": false,
+      "ecosystem": "Packagist",
+      "epss": 0.00246,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:league/commonmark:1.6.7:GHSA-29pj-957v-52mc",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/league/commonmark@1.6.7",
+      "raptor_risk_estimate": 11.251946753480505,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "not_reachable"
+      },
+      "risk_components": {
+        "final": 11.251946753480505
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 1,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-71488"
+        ],
+        "id": "GHSA-2q4p-g7hv-5rgv"
+      },
+      "cvss_score": 7.5,
+      "dep_name": "league/commonmark",
+      "dep_version": "1.6.7",
+      "direct": false,
+      "ecosystem": "Packagist",
+      "epss": 0.00346,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:league/commonmark:1.6.7:GHSA-2q4p-g7hv-5rgv",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/league/commonmark@1.6.7",
+      "raptor_risk_estimate": 7.346492890441028,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "not_reachable"
+      },
+      "risk_components": {
+        "final": 7.346492890441028
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 1,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2025-46734"
+        ],
+        "id": "GHSA-3527-qv2q-pfvx"
+      },
+      "cvss_score": 6.4,
+      "dep_name": "league/commonmark",
+      "dep_version": "1.6.7",
+      "direct": false,
+      "ecosystem": "Packagist",
+      "epss": 0.00392,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:league/commonmark:1.6.7:GHSA-3527-qv2q-pfvx",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/league/commonmark@1.6.7",
+      "raptor_risk_estimate": 6.272012111871951,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "not_reachable"
+      },
+      "risk_components": {
+        "final": 6.272012111871951
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 1,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-86428"
+        ],
+        "id": "GHSA-8rr7-cvq3-gmfh"
+      },
+      "cvss_score": 7.5,
+      "dep_name": "league/commonmark",
+      "dep_version": "1.6.7",
+      "direct": false,
+      "ecosystem": "Packagist",
+      "epss": 0.00279,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:league/commonmark:1.6.7:GHSA-8rr7-cvq3-gmfh",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/league/commonmark@1.6.7",
+      "raptor_risk_estimate": 7.34136403584,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "not_reachable"
+      },
+      "risk_components": {
+        "final": 7.34136403584
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 1,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-105829"
+        ],
+        "id": "GHSA-97jj-33gv-5xf9"
+      },
+      "cvss_score": 6.1,
+      "dep_name": "league/commonmark",
+      "dep_version": "1.6.7",
+      "direct": false,
+      "ecosystem": "Packagist",
+      "epss": 0.0025,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:league/commonmark:1.6.7:GHSA-97jj-33gv-5xf9",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/league/commonmark@1.6.7",
+      "raptor_risk_estimate": 11.252416221431881,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "not_reachable"
+      },
+      "risk_components": {
+        "final": 11.252416221431881
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 1,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2024-58382"
+        ],
+        "id": "GHSA-c2pc-g5qf-rfrf"
+      },
+      "cvss_score": 7.5,
+      "dep_name": "league/commonmark",
+      "dep_version": "1.6.7",
+      "direct": false,
+      "ecosystem": "Packagist",
+      "epss": 0.00278,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:league/commonmark:1.6.7:GHSA-c2pc-g5qf-rfrf",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/league/commonmark@1.6.7",
+      "raptor_risk_estimate": 7.34128748577133,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "not_reachable"
+      },
+      "risk_components": {
+        "final": 7.34128748577133
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 1,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [],
+        "id": "GHSA-g2gp-3wwq-f4ph"
+      },
+      "cvss_score": 7.5,
+      "dep_name": "league/commonmark",
+      "dep_version": "1.6.7",
+      "direct": false,
+      "ecosystem": "Packagist",
+      "epss": null,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:league/commonmark:1.6.7:GHSA-g2gp-3wwq-f4ph",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/league/commonmark@1.6.7",
+      "raptor_risk_estimate": 11.147510000282905,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "not_reachable"
+      },
+      "risk_components": {
+        "final": 11.147510000282905
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 1,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-86430"
+        ],
+        "id": "GHSA-j8pm-gj4c-rq4x"
+      },
+      "cvss_score": 7.5,
+      "dep_name": "league/commonmark",
+      "dep_version": "1.6.7",
+      "direct": false,
+      "ecosystem": "Packagist",
+      "epss": 0.00285,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:league/commonmark:1.6.7:GHSA-j8pm-gj4c-rq4x",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/league/commonmark@1.6.7",
+      "raptor_risk_estimate": 7.341823336252033,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "not_reachable"
+      },
+      "risk_components": {
+        "final": 7.341823336252033
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 1,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [],
+        "id": "GHSA-jfm3-95jq-q3rf"
+      },
+      "cvss_score": 7.5,
+      "dep_name": "league/commonmark",
+      "dep_version": "1.6.7",
+      "direct": false,
+      "ecosystem": "Packagist",
+      "epss": null,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:league/commonmark:1.6.7:GHSA-jfm3-95jq-q3rf",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/league/commonmark@1.6.7",
+      "raptor_risk_estimate": 11.147510000282905,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "not_reachable"
+      },
+      "risk_components": {
+        "final": 11.147510000282905
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 1,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-86429"
+        ],
+        "id": "GHSA-jjv6-8j6v-6j52"
+      },
+      "cvss_score": 7.5,
+      "dep_name": "league/commonmark",
+      "dep_version": "1.6.7",
+      "direct": false,
+      "ecosystem": "Packagist",
+      "epss": 0.00297,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:league/commonmark:1.6.7:GHSA-jjv6-8j6v-6j52",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/league/commonmark@1.6.7",
+      "raptor_risk_estimate": 7.342741937076099,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "not_reachable"
+      },
+      "risk_components": {
+        "final": 7.342741937076099
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 1,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2021-32708"
+        ],
+        "id": "GHSA-9f46-5r25-5wfm"
+      },
+      "cvss_score": 9.8,
+      "dep_name": "league/flysystem",
+      "dep_version": "1.0.70",
+      "direct": false,
+      "ecosystem": "Packagist",
+      "epss": 0.03486,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:league/flysystem:1.0.70:GHSA-9f46-5r25-5wfm",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/league/flysystem@1.0.70",
+      "raptor_risk_estimate": 9.913497205266447,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "not_reachable"
+      },
+      "risk_components": {
+        "final": 9.913497205266447
+      },
+      "severity": "critical",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 1,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-102601"
+        ],
+        "id": "GHSA-cxf4-7mrp-vvpr"
+      },
+      "cvss_score": 3.5,
+      "dep_name": "league/flysystem",
+      "dep_version": "1.0.70",
+      "direct": false,
+      "ecosystem": "Packagist",
+      "epss": 0.00278,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:league/flysystem:1.0.70:GHSA-cxf4-7mrp-vvpr",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/league/flysystem@1.0.70",
+      "raptor_risk_estimate": 11.255702497091521,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "not_reachable"
+      },
+      "risk_components": {
+        "final": 11.255702497091521
+      },
+      "severity": "low",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 1,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-54133"
+        ],
+        "id": "GHSA-pcw8-m77r-2528"
+      },
+      "cvss_score": 9.8,
+      "dep_name": "mtdowling/jmespath.php",
+      "dep_version": "2.6.1",
+      "direct": false,
+      "ecosystem": "Packagist",
+      "epss": 0.00441,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:mtdowling/jmespath.php:2.6.1:GHSA-pcw8-m77r-2528",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/mtdowling/jmespath.php@2.6.1",
+      "raptor_risk_estimate": 18.41556108297992,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "not_reachable"
+      },
+      "risk_components": {
+        "final": 18.41556108297992
+      },
+      "severity": "critical",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 1,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2025-22145"
+        ],
+        "id": "GHSA-j3f9-p6hm-5w6q"
+      },
+      "cvss_score": 6.3,
+      "dep_name": "nesbot/carbon",
+      "dep_version": "1.39.1",
+      "direct": false,
+      "ecosystem": "Packagist",
+      "epss": 0.00753,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:nesbot/carbon:1.39.1:GHSA-j3f9-p6hm-5w6q",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/nesbot/carbon@1.39.1",
+      "raptor_risk_estimate": 6.197224965448063,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "not_reachable"
+      },
+      "risk_components": {
+        "final": 6.197224965448063
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 1,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-24765"
+        ],
+        "id": "GHSA-vvj3-c3rp-c85p"
+      },
+      "cvss_score": 7.8,
+      "dep_name": "phpunit/phpunit",
+      "dep_version": "7.5.20",
+      "direct": true,
+      "ecosystem": "Packagist",
+      "epss": 0.00384,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:phpunit/phpunit:7.5.20:GHSA-vvj3-c3rp-c85p",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/phpunit/phpunit@7.5.20",
+      "raptor_risk_estimate": 9.926464759444919,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "not_reachable"
+      },
+      "risk_components": {
+        "final": 9.926464759444919
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-25129"
+        ],
+        "id": "GHSA-4486-gxhx-5mg7"
+      },
+      "cvss_score": 6.7,
+      "dep_name": "psy/psysh",
+      "dep_version": "v0.9.12",
+      "direct": false,
+      "ecosystem": "Packagist",
+      "epss": 0.00322,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:psy/psysh:v0.9.12:GHSA-4486-gxhx-5mg7",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/psy/psysh@v0.9.12",
+      "raptor_risk_estimate": 11.260866644556675,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "not_reachable"
+      },
+      "risk_components": {
+        "final": 11.260866644556675
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 1,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2025-64500"
+        ],
+        "id": "GHSA-3rg7-wf37-54rm"
+      },
+      "cvss_score": 7.3,
+      "dep_name": "symfony/http-foundation",
+      "dep_version": "v4.4.49",
+      "direct": false,
+      "ecosystem": "Packagist",
+      "epss": 0.03373,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:symfony/http-foundation:v4.4.49:GHSA-3rg7-wf37-54rm",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/symfony/http-foundation@v4.4.49",
+      "raptor_risk_estimate": 10.379843446131101,
+      "reachability": {
+        "confidence": {
+          "level": "low",
+          "numeric": 0.3
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 10.379843446131101
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 1,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2024-50345"
+        ],
+        "id": "GHSA-mrqx-rp3w-jpjp"
+      },
+      "cvss_score": 3.1,
+      "dep_name": "symfony/http-foundation",
+      "dep_version": "v4.4.49",
+      "direct": false,
+      "ecosystem": "Packagist",
+      "epss": 0.00587,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:symfony/http-foundation:v4.4.49:GHSA-mrqx-rp3w-jpjp",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/symfony/http-foundation@v4.4.49",
+      "raptor_risk_estimate": 4.28383074248254,
+      "reachability": {
+        "confidence": {
+          "level": "low",
+          "numeric": 0.3
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 4.28383074248254
+      },
+      "severity": "low",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 1,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-108082"
+        ],
+        "id": "GHSA-r925-mgvr-h9cc"
+      },
+      "cvss_score": 8.7,
+      "dep_name": "symfony/http-foundation",
+      "dep_version": "v4.4.49",
+      "direct": false,
+      "ecosystem": "Packagist",
+      "epss": 0.0048,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:symfony/http-foundation:v4.4.49:GHSA-r925-mgvr-h9cc",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/symfony/http-foundation@v4.4.49",
+      "raptor_risk_estimate": 12.008993126545798,
+      "reachability": {
+        "confidence": {
+          "level": "low",
+          "numeric": 0.3
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 12.008993126545798
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 1,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-123339"
+        ],
+        "id": "GHSA-wg5q-m2ww-f3c9"
+      },
+      "cvss_score": 2.3,
+      "dep_name": "symfony/http-kernel",
+      "dep_version": "v4.4.50",
+      "direct": false,
+      "ecosystem": "Packagist",
+      "epss": 0.00233,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:symfony/http-kernel:v4.4.50:GHSA-wg5q-m2ww-f3c9",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/symfony/http-kernel@v4.4.50",
+      "raptor_risk_estimate": 3.1666316334405638,
+      "reachability": {
+        "confidence": {
+          "level": "low",
+          "numeric": 0.3
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 3.1666316334405638
+      },
+      "severity": "low",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 1,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-45067"
+        ],
+        "id": "GHSA-qpmx-3rfj-7rhv"
+      },
+      "cvss_score": 7.1,
+      "dep_name": "symfony/mime",
+      "dep_version": "v4.4.47",
+      "direct": false,
+      "ecosystem": "Packagist",
+      "epss": 0.0065,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:symfony/mime:v4.4.47:GHSA-qpmx-3rfj-7rhv",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/symfony/mime@v4.4.47",
+      "raptor_risk_estimate": 9.817778876727937,
+      "reachability": {
+        "confidence": {
+          "level": "low",
+          "numeric": 0.3
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 9.817778876727937
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 1,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-45070"
+        ],
+        "id": "GHSA-vqc8-7275-q272"
+      },
+      "cvss_score": 4.9,
+      "dep_name": "symfony/mime",
+      "dep_version": "v4.4.47",
+      "direct": false,
+      "ecosystem": "Packagist",
+      "epss": 0.00292,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:symfony/mime:v4.4.47:GHSA-vqc8-7275-q272",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/symfony/mime@v4.4.47",
+      "raptor_risk_estimate": 6.750454535474264,
+      "reachability": {
+        "confidence": {
+          "level": "low",
+          "numeric": 0.3
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 6.750454535474264
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 1,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-46644"
+        ],
+        "id": "GHSA-2xf4-cg6j-vhgq"
+      },
+      "cvss_score": 2.7,
+      "dep_name": "symfony/polyfill-intl-idn",
+      "dep_version": "v1.28.0",
+      "direct": false,
+      "ecosystem": "Packagist",
+      "epss": 0.00482,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:symfony/polyfill-intl-idn:v1.28.0:GHSA-2xf4-cg6j-vhgq",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/symfony/polyfill-intl-idn@v1.28.0",
+      "raptor_risk_estimate": 3.7270064618515573,
+      "reachability": {
+        "confidence": {
+          "level": "low",
+          "numeric": 0.3
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 3.7270064618515573
+      },
+      "severity": "low",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 1,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2024-51736"
+        ],
+        "id": "GHSA-qq5c-677p-737q"
+      },
+      "cvss_score": 8.6,
+      "dep_name": "symfony/process",
+      "dep_version": "v4.4.44",
+      "direct": false,
+      "ecosystem": "Packagist",
+      "epss": 0.00428,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:symfony/process:v4.4.44:GHSA-qq5c-677p-737q",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/symfony/process@v4.4.44",
+      "raptor_risk_estimate": 11.86453556353989,
+      "reachability": {
+        "confidence": {
+          "level": "low",
+          "numeric": 0.3
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 11.86453556353989
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 1,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-24739"
+        ],
+        "id": "GHSA-r39x-jcww-82v6"
+      },
+      "cvss_score": 6.3,
+      "dep_name": "symfony/process",
+      "dep_version": "v4.4.44",
+      "direct": false,
+      "ecosystem": "Packagist",
+      "epss": 0.00231,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:symfony/process:v4.4.44:GHSA-r39x-jcww-82v6",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/symfony/process@v4.4.44",
+      "raptor_risk_estimate": 8.673636108379647,
+      "reachability": {
+        "confidence": {
+          "level": "low",
+          "numeric": 0.3
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 8.673636108379647
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 1,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-45065"
+        ],
+        "id": "GHSA-72xp-p242-47p9"
+      },
+      "cvss_score": null,
+      "dep_name": "symfony/routing",
+      "dep_version": "v4.4.44",
+      "direct": false,
+      "ecosystem": "Packagist",
+      "epss": 0.00261,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:symfony/routing:v4.4.44:GHSA-72xp-p242-47p9",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/symfony/routing@v4.4.44",
+      "raptor_risk_estimate": 5.508794111886449,
+      "reachability": {
+        "confidence": {
+          "level": "low",
+          "numeric": 0.3
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 5.508794111886449
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 1,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-48784"
+        ],
+        "id": "GHSA-h5x3-xfc9-m39h"
+      },
+      "cvss_score": 6.9,
+      "dep_name": "symfony/routing",
+      "dep_version": "v4.4.44",
+      "direct": false,
+      "ecosystem": "Packagist",
+      "epss": 0.00267,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:symfony/routing:v4.4.44:GHSA-h5x3-xfc9-m39h",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/symfony/routing@v4.4.44",
+      "raptor_risk_estimate": 9.503264473578934,
+      "reachability": {
+        "confidence": {
+          "level": "low",
+          "numeric": 0.3
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 9.503264473578934
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 1,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-118516"
+        ],
+        "id": "GHSA-xqw3-x93m-887x"
+      },
+      "cvss_score": 6.3,
+      "dep_name": "symfony/routing",
+      "dep_version": "v4.4.44",
+      "direct": false,
+      "ecosystem": "Packagist",
+      "epss": 0.00472,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:symfony/routing:v4.4.44:GHSA-xqw3-x93m-887x",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/symfony/routing@v4.4.44",
+      "raptor_risk_estimate": 8.695443538373128,
+      "reachability": {
+        "confidence": {
+          "level": "low",
+          "numeric": 0.3
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 8.695443538373128
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 1,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-46628"
+        ],
+        "id": "GHSA-4j38-f5cw-54h7"
+      },
+      "cvss_score": 1.3,
+      "dep_name": "twig/twig",
+      "dep_version": "v2.15.5",
+      "direct": true,
+      "ecosystem": "Packagist",
+      "epss": 0.00169,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:twig/twig:v2.15.5:GHSA-4j38-f5cw-54h7",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/twig/twig@v2.15.5",
+      "raptor_risk_estimate": 20.54710135216931,
+      "reachability": {
+        "confidence": {
+          "level": "low",
+          "numeric": 0.3
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 20.54710135216931
+      },
+      "severity": "low",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-49981"
+        ],
+        "id": "GHSA-529h-vh3j-85hq"
+      },
+      "cvss_score": 8.7,
+      "dep_name": "twig/twig",
+      "dep_version": "v2.15.5",
+      "direct": true,
+      "ecosystem": "Packagist",
+      "epss": null,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:twig/twig:v2.15.5:GHSA-529h-vh3j-85hq",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/twig/twig@v2.15.5",
+      "raptor_risk_estimate": 23.63239344374999,
+      "reachability": {
+        "confidence": {
+          "level": "low",
+          "numeric": 0.3
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 23.63239344374999
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-48806"
+        ],
+        "id": "GHSA-5v5v-ww74-355v"
+      },
+      "cvss_score": null,
+      "dep_name": "twig/twig",
+      "dep_version": "v2.15.5",
+      "direct": true,
+      "ecosystem": "Packagist",
+      "epss": 0.00234,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:twig/twig:v2.15.5:GHSA-5v5v-ww74-355v",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/twig/twig@v2.15.5",
+      "raptor_risk_estimate": 7.152263508689998,
+      "reachability": {
+        "confidence": {
+          "level": "low",
+          "numeric": 0.3
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 7.152263508689998
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2024-51754"
+        ],
+        "id": "GHSA-6377-hfv9-hqf6"
+      },
+      "cvss_score": 2.2,
+      "dep_name": "twig/twig",
+      "dep_version": "v2.15.5",
+      "direct": true,
+      "ecosystem": "Packagist",
+      "epss": 0.00431,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:twig/twig:v2.15.5:GHSA-6377-hfv9-hqf6",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/twig/twig@v2.15.5",
+      "raptor_risk_estimate": 3.9418292792092506,
+      "reachability": {
+        "confidence": {
+          "level": "low",
+          "numeric": 0.3
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 3.9418292792092506
+      },
+      "severity": "low",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2024-45411"
+        ],
+        "id": "GHSA-6j75-5wfj-gh66"
+      },
+      "cvss_score": 8.5,
+      "dep_name": "twig/twig",
+      "dep_version": "v2.15.5",
+      "direct": true,
+      "ecosystem": "Packagist",
+      "epss": 0.00849,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:twig/twig:v2.15.5:GHSA-6j75-5wfj-gh66",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/twig/twig@v2.15.5",
+      "raptor_risk_estimate": 15.296070192800622,
+      "reachability": {
+        "confidence": {
+          "level": "low",
+          "numeric": 0.3
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 15.296070192800622
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-46638"
+        ],
+        "id": "GHSA-7fxw-r6jv-74c8"
+      },
+      "cvss_score": 5.8,
+      "dep_name": "twig/twig",
+      "dep_version": "v2.15.5",
+      "direct": true,
+      "ecosystem": "Packagist",
+      "epss": 0.00265,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:twig/twig:v2.15.5:GHSA-7fxw-r6jv-74c8",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/twig/twig@v2.15.5",
+      "raptor_risk_estimate": 10.374135954761247,
+      "reachability": {
+        "confidence": {
+          "level": "low",
+          "numeric": 0.3
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 10.374135954761247
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-46633"
+        ],
+        "id": "GHSA-7p85-w9px-jpjp"
+      },
+      "cvss_score": 9.8,
+      "dep_name": "twig/twig",
+      "dep_version": "v2.15.5",
+      "direct": true,
+      "ecosystem": "Packagist",
+      "epss": 0.00905,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:twig/twig:v2.15.5:GHSA-7p85-w9px-jpjp",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/twig/twig@v2.15.5",
+      "raptor_risk_estimate": 17.645706106166248,
+      "reachability": {
+        "confidence": {
+          "level": "low",
+          "numeric": 0.3
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 17.645706106166248
+      },
+      "severity": "critical",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-48807"
+        ],
+        "id": "GHSA-8x9c-rmqh-456c"
+      },
+      "cvss_score": null,
+      "dep_name": "twig/twig",
+      "dep_version": "v2.15.5",
+      "direct": true,
+      "ecosystem": "Packagist",
+      "epss": 0.00215,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:twig/twig:v2.15.5:GHSA-8x9c-rmqh-456c",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/twig/twig@v2.15.5",
+      "raptor_risk_estimate": 7.150845856274999,
+      "reachability": {
+        "confidence": {
+          "level": "low",
+          "numeric": 0.3
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 7.150845856274999
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-48808"
+        ],
+        "id": "GHSA-h8vq-8gpg-mhcg"
+      },
+      "cvss_score": null,
+      "dep_name": "twig/twig",
+      "dep_version": "v2.15.5",
+      "direct": true,
+      "ecosystem": "Packagist",
+      "epss": 0.00239,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:twig/twig:v2.15.5:GHSA-h8vq-8gpg-mhcg",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/twig/twig@v2.15.5",
+      "raptor_risk_estimate": 7.152636575114999,
+      "reachability": {
+        "confidence": {
+          "level": "low",
+          "numeric": 0.3
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 7.152636575114999
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2024-51755"
+        ],
+        "id": "GHSA-jjxq-ff2g-95vh"
+      },
+      "cvss_score": 2.2,
+      "dep_name": "twig/twig",
+      "dep_version": "v2.15.5",
+      "direct": true,
+      "ecosystem": "Packagist",
+      "epss": 0.00425,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:twig/twig:v2.15.5:GHSA-jjxq-ff2g-95vh",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/twig/twig@v2.15.5",
+      "raptor_risk_estimate": 3.9415830553687505,
+      "reachability": {
+        "confidence": {
+          "level": "low",
+          "numeric": 0.3
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 3.9415830553687505
+      },
+      "severity": "low",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-48805"
+        ],
+        "id": "GHSA-p42q-9prx-q5wq"
+      },
+      "cvss_score": null,
+      "dep_name": "twig/twig",
+      "dep_version": "v2.15.5",
+      "direct": true,
+      "ecosystem": "Packagist",
+      "epss": 0.0027,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:twig/twig:v2.15.5:GHSA-p42q-9prx-q5wq",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/twig/twig@v2.15.5",
+      "raptor_risk_estimate": 7.15494958695,
+      "reachability": {
+        "confidence": {
+          "level": "low",
+          "numeric": 0.3
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 7.15494958695
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-47732"
+        ],
+        "id": "GHSA-pr2w-4gpj-cpq4"
+      },
+      "cvss_score": null,
+      "dep_name": "twig/twig",
+      "dep_version": "v2.15.5",
+      "direct": true,
+      "ecosystem": "Packagist",
+      "epss": 0.00439,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:twig/twig:v2.15.5:GHSA-pr2w-4gpj-cpq4",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/twig/twig@v2.15.5",
+      "raptor_risk_estimate": 7.167559232114999,
+      "reachability": {
+        "confidence": {
+          "level": "low",
+          "numeric": 0.3
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 7.167559232114999
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-46635"
+        ],
+        "id": "GHSA-vcc8-phrv-43wj"
+      },
+      "cvss_score": 2.1,
+      "dep_name": "twig/twig",
+      "dep_version": "v2.15.5",
+      "direct": true,
+      "ecosystem": "Packagist",
+      "epss": 0.00297,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Packagist:twig/twig:v2.15.5:GHSA-vcc8-phrv-43wj",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:composer/twig/twig@v2.15.5",
+      "raptor_risk_estimate": 3.757406176463625,
+      "reachability": {
+        "confidence": {
+          "level": "low",
+          "numeric": 0.3
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 3.757406176463625
+      },
+      "severity": "low",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-44495"
+        ],
+        "id": "GHSA-3g43-6gmg-66jw"
+      },
+      "cvss_score": 7.0,
+      "dep_name": "axios",
+      "dep_version": "0.19",
+      "direct": true,
+      "ecosystem": "npm",
+      "epss": 0.00854,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:npm:axios:0.19:GHSA-3g43-6gmg-66jw",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:npm/axios@0.19",
+      "raptor_risk_estimate": 20.694030641780664,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 20.694030641780664
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2025-62718"
+        ],
+        "id": "GHSA-3p68-rc4w-qgx5"
+      },
+      "cvss_score": 6.3,
+      "dep_name": "axios",
+      "dep_version": "0.19",
+      "direct": true,
+      "ecosystem": "npm",
+      "epss": 0.01234,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:npm:axios:0.19:GHSA-3p68-rc4w-qgx5",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:npm/axios@0.19",
+      "raptor_risk_estimate": 27.65224222377157,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 27.65224222377157
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-25639"
+        ],
+        "id": "GHSA-43fc-jf86-j433"
+      },
+      "cvss_score": 7.5,
+      "dep_name": "axios",
+      "dep_version": "0.19",
+      "direct": true,
+      "ecosystem": "npm",
+      "epss": 0.02759,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:npm:axios:0.19:GHSA-43fc-jf86-j433",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:npm/axios@0.19",
+      "raptor_risk_estimate": 13.763741349965622,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 13.763741349965622
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2020-28168"
+        ],
+        "id": "GHSA-4w2v-q235-vp99"
+      },
+      "cvss_score": 5.9,
+      "dep_name": "axios",
+      "dep_version": "0.19",
+      "direct": true,
+      "ecosystem": "npm",
+      "epss": 0.02359,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:npm:axios:0.19:GHSA-4w2v-q235-vp99",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:npm/axios@0.19",
+      "raptor_risk_estimate": 10.783454690489625,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 10.783454690489625
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-42034"
+        ],
+        "id": "GHSA-5c9x-8gcm-mpgx"
+      },
+      "cvss_score": 5.3,
+      "dep_name": "axios",
+      "dep_version": "0.19",
+      "direct": true,
+      "ecosystem": "npm",
+      "epss": 0.0034,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:npm:axios:0.19:GHSA-5c9x-8gcm-mpgx",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:npm/axios@0.19",
+      "raptor_risk_estimate": 27.397011247540025,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 27.397011247540025
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-42039"
+        ],
+        "id": "GHSA-62hf-57xw-28j9"
+      },
+      "cvss_score": 7.5,
+      "dep_name": "axios",
+      "dep_version": "0.19",
+      "direct": true,
+      "ecosystem": "npm",
+      "epss": 0.00802,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:npm:axios:0.19:GHSA-62hf-57xw-28j9",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:npm/axios@0.19",
+      "raptor_risk_estimate": 27.52890913458586,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 27.52890913458586
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-42035"
+        ],
+        "id": "GHSA-6chq-wfr3-2hj9"
+      },
+      "cvss_score": 7.4,
+      "dep_name": "axios",
+      "dep_version": "0.19",
+      "direct": true,
+      "ecosystem": "npm",
+      "epss": 0.00417,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:npm:axios:0.19:GHSA-6chq-wfr3-2hj9",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:npm/axios@0.19",
+      "raptor_risk_estimate": 20.60029618986802,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 20.60029618986802
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-67319"
+        ],
+        "id": "GHSA-7q8q-rj6j-mhjq"
+      },
+      "cvss_score": 6.3,
+      "dep_name": "axios",
+      "dep_version": "0.19",
+      "direct": true,
+      "ecosystem": "npm",
+      "epss": 0.00238,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:npm:axios:0.19:GHSA-7q8q-rj6j-mhjq",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:npm/axios@0.19",
+      "raptor_risk_estimate": 20.561901528787093,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 20.561901528787093
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-44490"
+        ],
+        "id": "GHSA-898c-q2cr-xwhg"
+      },
+      "cvss_score": 4.8,
+      "dep_name": "axios",
+      "dep_version": "0.19",
+      "direct": true,
+      "ecosystem": "npm",
+      "epss": 0.00283,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:npm:axios:0.19:GHSA-898c-q2cr-xwhg",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:npm/axios@0.19",
+      "raptor_risk_estimate": 20.57155381788565,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 20.57155381788565
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2021-3749"
+        ],
+        "id": "GHSA-cph5-m8f7-6c5x"
+      },
+      "cvss_score": 7.5,
+      "dep_name": "axios",
+      "dep_version": "0.19",
+      "direct": true,
+      "ecosystem": "npm",
+      "epss": 0.08515,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:npm:axios:0.19:GHSA-cph5-m8f7-6c5x",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:npm/axios@0.19",
+      "raptor_risk_estimate": 14.569005228328125,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 14.569005228328125
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-40175"
+        ],
+        "id": "GHSA-fvcv-3m26-pcqx"
+      },
+      "cvss_score": 4.8,
+      "dep_name": "axios",
+      "dep_version": "0.19",
+      "direct": true,
+      "ecosystem": "npm",
+      "epss": 0.02023,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:npm:axios:0.19:GHSA-fvcv-3m26-pcqx",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:npm/axios@0.19",
+      "raptor_risk_estimate": 20.94477566302983,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 20.94477566302983
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-44496"
+        ],
+        "id": "GHSA-hfxv-24rg-xrqf"
+      },
+      "cvss_score": 7.5,
+      "dep_name": "axios",
+      "dep_version": "0.19",
+      "direct": true,
+      "ecosystem": "npm",
+      "epss": 0.05337,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:npm:axios:0.19:GHSA-hfxv-24rg-xrqf",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:npm/axios@0.19",
+      "raptor_risk_estimate": 28.823621077773833,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 28.823621077773833
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-44486"
+        ],
+        "id": "GHSA-j5f8-grm9-p9fc"
+      },
+      "cvss_score": 7.5,
+      "dep_name": "axios",
+      "dep_version": "0.19",
+      "direct": true,
+      "ecosystem": "npm",
+      "epss": 0.00552,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:npm:axios:0.19:GHSA-j5f8-grm9-p9fc",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:npm/axios@0.19",
+      "raptor_risk_estimate": 27.457535819084864,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 27.457535819084864
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2025-27152"
+        ],
+        "id": "GHSA-jr5f-v2jv-69x6"
+      },
+      "cvss_score": 7.7,
+      "dep_name": "axios",
+      "dep_version": "0.19",
+      "direct": true,
+      "ecosystem": "npm",
+      "epss": 0.00792,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:npm:axios:0.19:GHSA-jr5f-v2jv-69x6",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:npm/axios@0.19",
+      "raptor_risk_estimate": 27.526054201965817,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 27.526054201965817
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-42038"
+        ],
+        "id": "GHSA-m7pr-hjqh-92cm"
+      },
+      "cvss_score": 6.8,
+      "dep_name": "axios",
+      "dep_version": "0.19",
+      "direct": true,
+      "ecosystem": "npm",
+      "epss": 0.00336,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:npm:axios:0.19:GHSA-m7pr-hjqh-92cm",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:npm/axios@0.19",
+      "raptor_risk_estimate": 20.582922069490618,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 20.582922069490618
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-67316"
+        ],
+        "id": "GHSA-mmx7-hfxf-jppx"
+      },
+      "cvss_score": 6.3,
+      "dep_name": "axios",
+      "dep_version": "0.19",
+      "direct": true,
+      "ecosystem": "npm",
+      "epss": 0.00367,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:npm:axios:0.19:GHSA-mmx7-hfxf-jppx",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:npm/axios@0.19",
+      "raptor_risk_estimate": 20.58957142420296,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 20.58957142420296
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-44487"
+        ],
+        "id": "GHSA-p92q-9vqr-4j8v"
+      },
+      "cvss_score": 8.2,
+      "dep_name": "axios",
+      "dep_version": "0.19",
+      "direct": true,
+      "ecosystem": "npm",
+      "epss": 0.00689,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:npm:axios:0.19:GHSA-p92q-9vqr-4j8v",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:npm/axios@0.19",
+      "raptor_risk_estimate": 21.212226283960035,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 21.212226283960035
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-42033"
+        ],
+        "id": "GHSA-pf86-5x62-jrwf"
+      },
+      "cvss_score": 7.4,
+      "dep_name": "axios",
+      "dep_version": "0.19",
+      "direct": true,
+      "ecosystem": "npm",
+      "epss": 0.00899,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:npm:axios:0.19:GHSA-pf86-5x62-jrwf",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:npm/axios@0.19",
+      "raptor_risk_estimate": 20.70368293087922,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 20.70368293087922
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-44492"
+        ],
+        "id": "GHSA-pjwm-pj3p-43mv"
+      },
+      "cvss_score": 8.6,
+      "dep_name": "axios",
+      "dep_version": "0.19",
+      "direct": true,
+      "ecosystem": "npm",
+      "epss": 0.1228,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:npm:axios:0.19:GHSA-pjwm-pj3p-43mv",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:npm/axios@0.19",
+      "raptor_risk_estimate": 33.174290864570395,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 33.174290864570395
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-42043"
+        ],
+        "id": "GHSA-pmwg-cvhr-8vh7"
+      },
+      "cvss_score": 7.2,
+      "dep_name": "axios",
+      "dep_version": "0.19",
+      "direct": true,
+      "ecosystem": "npm",
+      "epss": 0.00724,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:npm:axios:0.19:GHSA-pmwg-cvhr-8vh7",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:npm/axios@0.19",
+      "raptor_risk_estimate": 27.50664066014955,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 27.50664066014955
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-42036"
+        ],
+        "id": "GHSA-vf2m-468p-8v99"
+      },
+      "cvss_score": 5.3,
+      "dep_name": "axios",
+      "dep_version": "0.19",
+      "direct": true,
+      "ecosystem": "npm",
+      "epss": 0.0034,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:npm:axios:0.19:GHSA-vf2m-468p-8v99",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:npm/axios@0.19",
+      "raptor_risk_estimate": 27.397011247540025,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 27.397011247540025
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-42041"
+        ],
+        "id": "GHSA-w9j2-pvgh-6h63"
+      },
+      "cvss_score": 4.8,
+      "dep_name": "axios",
+      "dep_version": "0.19",
+      "direct": true,
+      "ecosystem": "npm",
+      "epss": 0.00617,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:npm:axios:0.19:GHSA-w9j2-pvgh-6h63",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:npm/axios@0.19",
+      "raptor_risk_estimate": 20.64319525252827,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 20.64319525252827
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2023-45857"
+        ],
+        "id": "GHSA-wf5p-g6vw-rhxx"
+      },
+      "cvss_score": 6.5,
+      "dep_name": "axios",
+      "dep_version": "0.19",
+      "direct": true,
+      "ecosystem": "npm",
+      "epss": 0.00729,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:npm:axios:0.19:GHSA-wf5p-g6vw-rhxx",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:npm/axios@0.19",
+      "raptor_risk_estimate": 27.508068126459566,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 27.508068126459566
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-42040"
+        ],
+        "id": "GHSA-xhjh-pmcv-23jw"
+      },
+      "cvss_score": 3.7,
+      "dep_name": "axios",
+      "dep_version": "0.19",
+      "direct": true,
+      "ecosystem": "npm",
+      "epss": 0.00199,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:npm:axios:0.19:GHSA-xhjh-pmcv-23jw",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:npm/axios@0.19",
+      "raptor_risk_estimate": 20.553536211568346,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 20.553536211568346
+      },
+      "severity": "low",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-42042"
+        ],
+        "id": "GHSA-xx6v-rp6x-q39c"
+      },
+      "cvss_score": 5.4,
+      "dep_name": "axios",
+      "dep_version": "0.19",
+      "direct": true,
+      "ecosystem": "npm",
+      "epss": 0.00193,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:npm:axios:0.19:GHSA-xx6v-rp6x-q39c",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:npm/axios@0.19",
+      "raptor_risk_estimate": 20.55224923968854,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 20.55224923968854
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "BIT-drupal-2020-11022",
+          "CVE-2020-11022"
+        ],
+        "id": "GHSA-gxr4-xjj5-5px2"
+      },
+      "cvss_score": 6.9,
+      "dep_name": "jquery",
+      "dep_version": "3.4.0",
+      "direct": true,
+      "ecosystem": "npm",
+      "epss": 0.99215,
+      "exploit_evidence": {
+        "edb_ids": [
+          49766
+        ],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:npm:jquery:3.4.0:GHSA-gxr4-xjj5-5px2",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:npm/jquery@3.4.0",
+      "raptor_risk_estimate": 55.62582798814158,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 55.62582798814158
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "BIT-drupal-2020-11023",
+          "CVE-2020-11023"
+        ],
+        "id": "GHSA-jpcq-cgw6-v4j6"
+      },
+      "cvss_score": 6.9,
+      "dep_name": "jquery",
+      "dep_version": "3.4.0",
+      "direct": true,
+      "ecosystem": "npm",
+      "epss": 0.84887,
+      "exploit_evidence": {
+        "edb_ids": [
+          49767
+        ],
+        "github_poc_urls": [],
+        "kev_listed": true,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:npm:jquery:3.4.0:GHSA-jpcq-cgw6-v4j6",
+      "in_kev": true,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:npm/jquery@3.4.0",
+      "raptor_risk_estimate": 62.99072889938143,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 62.99072889938143
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2020-28500"
+        ],
+        "id": "GHSA-29mw-wpgm-hmr9"
+      },
+      "cvss_score": 5.3,
+      "dep_name": "lodash",
+      "dep_version": "4.17.13",
+      "direct": true,
+      "ecosystem": "npm",
+      "epss": 0.07424,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:npm:lodash:4.17.13:GHSA-29mw-wpgm-hmr9",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:npm/lodash@4.17.13",
+      "raptor_risk_estimate": 10.187571261888,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 10.187571261888
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2021-23337"
+        ],
+        "id": "GHSA-35jh-r3h4-6jhm"
+      },
+      "cvss_score": 7.2,
+      "dep_name": "lodash",
+      "dep_version": "4.17.13",
+      "direct": true,
+      "ecosystem": "npm",
+      "epss": 0.20608,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:npm:lodash:4.17.13:GHSA-35jh-r3h4-6jhm",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:npm/lodash@4.17.13",
+      "raptor_risk_estimate": 15.610382239103997,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 15.610382239103997
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2020-8203"
+        ],
+        "id": "GHSA-p6mc-m468-83gw"
+      },
+      "cvss_score": 7.4,
+      "dep_name": "lodash",
+      "dep_version": "4.17.13",
+      "direct": true,
+      "ecosystem": "npm",
+      "epss": 0.05213,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:npm:lodash:4.17.13:GHSA-p6mc-m468-83gw",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:npm/lodash@4.17.13",
+      "raptor_risk_estimate": 13.91896165120425,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 13.91896165120425
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-4800"
+        ],
+        "id": "GHSA-r5fr-rjxr-66jc"
+      },
+      "cvss_score": 8.1,
+      "dep_name": "lodash",
+      "dep_version": "4.17.13",
+      "direct": true,
+      "ecosystem": "npm",
+      "epss": 0.03067,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:npm:lodash:4.17.13:GHSA-r5fr-rjxr-66jc",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:npm/lodash@4.17.13",
+      "raptor_risk_estimate": 14.911376963817375,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 14.911376963817375
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2025-13465"
+        ],
+        "id": "GHSA-xxjr-mmjv-4gpg"
+      },
+      "cvss_score": 6.9,
+      "dep_name": "lodash",
+      "dep_version": "4.17.13",
+      "direct": true,
+      "ecosystem": "npm",
+      "epss": 0.01823,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:npm:lodash:4.17.13:GHSA-xxjr-mmjv-4gpg",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:npm/lodash@4.17.13",
+      "raptor_risk_estimate": 12.542171432007375,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 12.542171432007375
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2022-24785"
+        ],
+        "id": "GHSA-8hfj-j24r-96c4"
+      },
+      "cvss_score": 7.5,
+      "dep_name": "moment",
+      "dep_version": "2.24.0",
+      "direct": true,
+      "ecosystem": "npm",
+      "epss": 0.05442,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:npm:moment:2.24.0:GHSA-8hfj-j24r-96c4",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:npm/moment@2.24.0",
+      "raptor_risk_estimate": 10.04752213038154,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "not_reachable"
+      },
+      "risk_components": {
+        "final": 10.04752213038154
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2022-31129"
+        ],
+        "id": "GHSA-wc69-rhjr-hc9g"
+      },
+      "cvss_score": 7.5,
+      "dep_name": "moment",
+      "dep_version": "2.24.0",
+      "direct": true,
+      "ecosystem": "npm",
+      "epss": 0.05551,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:npm:moment:2.24.0:GHSA-wc69-rhjr-hc9g",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:npm/moment@2.24.0",
+      "raptor_risk_estimate": 20.52605733576253,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "not_reachable"
+      },
+      "risk_components": {
+        "final": 20.52605733576253
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2024-6783"
+        ],
+        "id": "GHSA-g3ch-rx76-35fx"
+      },
+      "cvss_score": 4.2,
+      "dep_name": "vue-template-compiler",
+      "dep_version": "2.7.15",
+      "direct": true,
+      "ecosystem": "npm",
+      "epss": 0.00506,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:npm:vue-template-compiler:2.7.15:GHSA-g3ch-rx76-35fx",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:npm/vue-template-compiler@2.7.15",
+      "raptor_risk_estimate": 14.652548273142909,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "not_reachable"
+      },
+      "risk_components": {
+        "final": 14.652548273142909
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2024-9506"
+        ],
+        "id": "GHSA-5j4c-8p2g-v4jx"
+      },
+      "cvss_score": 3.7,
+      "dep_name": "vue",
+      "dep_version": "2.7.15",
+      "direct": true,
+      "ecosystem": "npm",
+      "epss": 0.00571,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:npm:vue:2.7.15:GHSA-5j4c-8p2g-v4jx",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:npm/vue@2.7.15",
+      "raptor_risk_estimate": 6.639102571804874,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 6.639102571804874
+      },
+      "severity": "low",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    }
+  ]
+}

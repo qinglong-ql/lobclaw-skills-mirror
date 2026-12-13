@@ -1,0 +1,48 @@
+//! Decepticon OSS Rust runtime. Domain boundaries are grouped by feature.
+
+pub mod agent;
+pub mod artifact;
+pub mod attack_lookup;
+pub mod bash;
+pub mod budget;
+pub mod engagement;
+pub mod engagement_backend;
+pub mod event_log;
+pub mod evidence;
+pub mod evidence_chain;
+pub mod filesystem;
+pub mod hitl;
+pub mod injection_detector;
+pub mod kg_context;
+pub mod model_output;
+pub mod model_override;
+pub mod operator_api;
+pub mod opplan;
+#[cfg(unix)]
+pub mod opscontrol;
+pub mod planning;
+pub mod prompt_injection_shield;
+pub mod references;
+pub mod reporting;
+pub mod research;
+pub mod role_models;
+pub mod roles;
+pub mod run_controls;
+pub mod sandbox;
+pub mod sandbox_notification;
+pub mod sandbox_scanner;
+pub mod search;
+pub mod skills;
+pub mod slots;
+pub mod step_budget;
+pub mod subagent_transcript;
+pub mod time_window;
+pub mod untrusted_output;
+pub mod web;
+pub mod workflow;
+pub mod workspace;
+
+pub use agent::{
+    AgentBuild, build_agent, build_agent_with_kg, build_agent_with_ops, build_autohunt_agent,
+    build_delegated_agent, build_delegated_agent_with_kg,
+};

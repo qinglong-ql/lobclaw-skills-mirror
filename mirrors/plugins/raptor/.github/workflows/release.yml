@@ -1,0 +1,236 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag to release (must match v<major>.<minor>.<patch>[-prerelease])'
+        required: true
+        type: string
+
+# Don't cancel in-flight releases — two concurrent releases racing on
+# the same artifact upload would corrupt the GitHub Release record.
+# Queue instead, so concurrent dispatches serialize cleanly. Keyed on
+# the BARE tag name in both event shapes: a tag-push run's github.ref
+# is refs/tags/<tag> while a workflow_dispatch re-release of the SAME
+# tag carries the dispatch input (the validate step refuses any
+# refs/tags/-prefixed input, so the input is always bare) — a ref-only
+# key put those two runs in different groups and they never
+# serialized despite editing the same tag, stamp targets, and Release
+# record. github.ref_name is the bare tag on tag pushes, so both
+# spellings converge on one group.
+concurrency:
+  group: release-${{ github.workflow }}-${{ github.event.inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  # `gh workflow run` — the Docker Hub re-dispatch below needs to
+  # create a workflow_dispatch event once the stamped tag has landed.
+  actions: write
+
+jobs:
+  release:
+    if: github.repository == 'gadievron/raptor'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      # Validate workflow_dispatch input BEFORE checkout. Catches
+      # operator typos and refuses arbitrary ref strings — pre-fix a
+      # typo'd input flowed straight into checkout's `ref:` field
+      # and silently fetched whatever the operator typed.
+      - name: Validate dispatch tag input
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          INPUT_TAG: ${{ github.event.inputs.tag }}
+        run: |
+          set -euo pipefail
+          if ! [[ "$INPUT_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[a-zA-Z0-9.]+)?$ ]]; then
+            echo "::error::tag must match v<major>.<minor>.<patch>[-prerelease], got '${INPUT_TAG}'" >&2
+            exit 1
+          fi
+
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.inputs.tag || github.ref }}
+          # Don't leave the GITHUB_TOKEN in .git/config for the rest
+          # of the run. The "Commit version stamp" step below uses
+          # an explicit, request-scoped Authorization header instead
+          # (see its run block).
+          persist-credentials: false
+
+      - name: Resolve tag
+        id: tag
+        env:
+          INPUT_TAG: ${{ github.event.inputs.tag }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            echo "name=${INPUT_TAG}" >> "$GITHUB_OUTPUT"
+          else
+            echo "name=${GITHUB_REF#refs/tags/}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Validate tag
+        env:
+          TAG: ${{ steps.tag.outputs.name }}
+        run: |
+          if ! echo "${TAG}" | grep -qE '^v[0-9]+\.[0-9]+\.[0-9]+(-[a-zA-Z0-9.]+)?$'; then
+            echo "::error::Tag '${TAG}' does not match v<major>.<minor>.<patch>[-prerelease]"
+            exit 1
+          fi
+          if ! git merge-base --is-ancestor HEAD origin/main 2>/dev/null; then
+            echo "::warning::Tagged commit is not on main — verify this is intentional"
+          fi
+
+      - name: Generate changelog
+        id: changelog
+        env:
+          TAG: ${{ steps.tag.outputs.name }}
+          REPO: ${{ github.repository }}
+        run: |
+          python3 .github/scripts/changelog-generator --top 20 --repo "${REPO}" "${TAG}" > /tmp/changelog.md
+          cat /tmp/changelog.md
+          echo "file=/tmp/changelog.md" >> "$GITHUB_OUTPUT"
+
+      - name: Stamp release version
+        env:
+          TAG: ${{ steps.tag.outputs.name }}
+        run: python3 .github/scripts/stamp-version "${TAG}"
+
+      # Push the version-stamp commit and re-tag using a request-scoped
+      # Authorization header. Pre-fix this step relied on the embedded
+      # credential left behind by `actions/checkout` (persist-credentials
+      # default true). Now that we set `persist-credentials: false`,
+      # inject the token via `-c http.<base>.extraheader=...` for THIS
+      # one `git push` invocation only — no on-disk persistence.
+      - name: Commit version stamp and update tag
+        env:
+          TAG: ${{ steps.tag.outputs.name }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add core/config/__init__.py pyproject.toml README.md CITATION.cff docs/installation.md
+          if [[ -f uv.lock ]]; then git add uv.lock; fi
+          if ! git diff --cached --quiet; then
+            git commit -m "release: stamp ${TAG}"
+            git tag -a -f "${TAG}" -m "Release ${TAG}"
+            # Request-scoped Basic auth — base64('x-access-token:${GH_TOKEN}').
+            # GH-recommended pattern when persist-credentials is disabled.
+            AUTH=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 | tr -d '\n')
+            git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic ${AUTH}" \
+              push --force "https://github.com/${REPO}" "refs/tags/${TAG}"
+          fi
+
+      # The versioned Docker Hub image must be built from the STAMPED
+      # tag: the force-moved tag was pushed with the workflow token,
+      # and token-initiated pushes never trigger workflows — without
+      # this dispatch, dockerhub-publish would build :<version> from
+      # the pre-stamp commit. (Today the two trees build identical
+      # images — the Dockerfile COPYs only pyproject.toml/uv.lock, no
+      # stamp target — but the versioned image must be built from
+      # the ref it claims to be, and any future COPY of stamped
+      # files inherits correctness instead of silently shipping the
+      # previous version.) workflow_dispatch is the
+      # documented exception deliverable by GITHUB_TOKEN. Runs
+      # unconditionally after the stamp step: on a re-release the tag
+      # already points at the stamped commit, and the dispatch is
+      # idempotent (same tag -> same image content).
+      - name: Publish versioned Docker Hub image from the stamped tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.tag.outputs.name }}
+        run: |
+          set -euo pipefail
+          gh workflow run dockerhub-publish.yml --ref main -f tag="${TAG}"
+
+      - name: Build release archives
+        env:
+          TAG: ${{ steps.tag.outputs.name }}
+        run: |
+          set -euo pipefail
+          NAME="raptor-${TAG}"
+
+          git archive --format=tar --prefix="${NAME}/" HEAD | tar -x -C /tmp
+
+          # The published archive is the product: verify the extracted
+          # tree carries the runtime surface BEFORE packaging. .claude/
+          # is the LLM dispatch surface (slash commands, skills,
+          # agents, the SessionStart hook) — a .gitattributes
+          # export-ignore once shipped releases with all of it
+          # silently absent. Named oracle for the archive-content
+          # claim; test_release_workflow.sh pins the same logic against
+          # the real .gitattributes.
+          MISSING=""
+          # Nested anchors: export-ignore operates on paths, so a rule
+          # scoped below a shipped top-level dir (e.g. a hypothetical
+          # `.claude/agents export-ignore`) would pass the top-level
+          # sweep below; the load-bearing nested surfaces stay pinned
+          # by name.
+          for p in .claude/commands .claude/skills .claude/hooks \
+                   .claude/agents .claude/settings.json CLAUDE.md raptor.py bin \
+                   libexec core packages engine plugins tiers; do
+            if [ ! -e "/tmp/${NAME}/${p}" ]; then
+              MISSING="${MISSING} ${p}"
+            fi
+          done
+          # Derived sweep: every top-level entry of the released tree
+          # must ship unless it is on the explicit dev-only exclusion
+          # list. A NEW runtime dir joins the oracle by default (the
+          # named list above once lacked plugins/, the runtime coverage
+          # hook), so an export-ignore or packaging change that drops
+          # it fails the release instead of silently shipping without it.
+          EXCLUDE='.devcontainer .env .gitattributes .github .gitignore .gitmodules .semgrepignore .vscode CONTRIBUTING.md conftest.py pytest.ini test'
+          for entry in $(git ls-tree --name-only HEAD); do
+            case " ${EXCLUDE} " in *" ${entry} "*) continue ;; esac
+            if [ ! -e "/tmp/${NAME}/${entry}" ]; then
+              MISSING="${MISSING} ${entry}"
+            fi
+          done
+          if [ -n "${MISSING}" ]; then
+            echo "::error::release archive missing runtime surface:${MISSING}"
+            exit 1
+          fi
+
+          cd /tmp
+          zip -r "${NAME}.zip" "${NAME}" -x "*.DS_Store"
+          tar -czf "${NAME}.tar.gz" "${NAME}"
+          sha256sum "${NAME}.zip" "${NAME}.tar.gz" > "${NAME}-checksums.txt"
+
+          echo "Archives built:"
+          ls -lh /tmp/${NAME}.*
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.tag.outputs.name }}
+        run: |
+          set -euo pipefail
+          NAME="raptor-${TAG}"
+
+          if gh release view "${TAG}" &>/dev/null; then
+            gh release edit "${TAG}" \
+              --title "RAPTOR ${TAG}" \
+              --notes-file /tmp/changelog.md
+            gh release upload "${TAG}" --clobber \
+              "/tmp/${NAME}.zip" \
+              "/tmp/${NAME}.tar.gz" \
+              "/tmp/${NAME}-checksums.txt"
+          else
+            gh release create "${TAG}" \
+              --verify-tag \
+              --title "RAPTOR ${TAG}" \
+              --notes-file /tmp/changelog.md \
+              "/tmp/${NAME}.zip" \
+              "/tmp/${NAME}.tar.gz" \
+              "/tmp/${NAME}-checksums.txt"
+          fi

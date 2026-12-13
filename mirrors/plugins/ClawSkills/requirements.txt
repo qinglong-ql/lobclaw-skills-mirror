@@ -1,0 +1,13 @@
+# Auto-generated from pyproject.toml — pyproject.toml is the canonical source.
+# To regenerate: pip-compile pyproject.toml -o requirements.txt
+#
+# Core dependencies
+httpx>=0.27
+requests>=2.31
+PyYAML>=6.0
+rich>=13.0
+tiktoken>=0.7
+regex>=2024.1
+pdfminer.six>=20231228
+
+# Optional: install via pip install clawskills-rai[playwright,tavily,extended,dev]

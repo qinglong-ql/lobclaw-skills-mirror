@@ -1,0 +1,187 @@
+#!/usr/bin/env python3
+# ruff: noqa: RUF100, I001
+# (preamble protection; see .github/tests/test_libexec_marker_coverage.py)
+"""Enrich every flow-trace-*.json file in an /understand run dir with
+per-step structured AST views.
+
+Usage: raptor-enrich-flow-trace-ast-view <understand_dir>
+
+Wraps core.orchestration.flow_trace_ast_view.enrich_with_ast_view
+for invocation from skill markdown. For each ``flow-trace-*.json``
+file in the run directory, walks ``trace["steps"]`` and attaches
+an ``ast_view`` field to each step whose ``definition`` resolves
+to a function in the inventory. Idempotent — safe to re-run.
+
+Best-effort: missing checklist / inventory build failure / a
+single unparseable trace file all log warnings but never abort
+the run (other trace files in the same run continue to enrich).
+"""
+import argparse
+import sys
+from pathlib import Path
+
+# ─── trust-marker check (do not import; inline by design) ───
+# fmt: off
+import os  # noqa: E402
+if not (os.environ.get("CLAUDECODE")
+        or os.environ.get("_RAPTOR_TRUSTED")):
+    sys.stderr.write(
+        f"{sys.argv[0]}: internal dispatch script.\n"
+        "  Run via 'bin/raptor' instead.\n"
+        "  Tests / power users: set _RAPTOR_TRUSTED=1 to bypass.\n"
+    )
+    sys.exit(2)
+# fmt: on
+# ─── end trust-marker check ─────────────────────────────────
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import core.startup.process_init  # noqa: E402,F401
+from core.artifacts.provenance import (  # noqa: E402
+    FLOW_TRACE_TEXT_SCHEMA,
+    sanitise_free_text,
+    stamp_provenance,
+)
+from core.json import load_json, save_json  # noqa: E402
+from core.orchestration.flow_trace_ast_view import enrich_with_ast_view  # noqa: E402
+
+
+def _stamp_traces(understand_dir: Path) -> int:
+    """Provenance chokepoint for in-session /understand --trace output.
+
+    Defangs free-text fields and stamps every flow-trace-*.json as
+    LLM-derived (untrusted). Runs before the enrichment pass (and even
+    when enrichment is skipped) so the stamp does not depend on the
+    inventory being buildable.
+    """
+    stamped = 0
+    for trace_path in sorted(understand_dir.glob("flow-trace-*.json")):
+        trace = load_json(trace_path)
+        if not isinstance(trace, dict):
+            continue
+        sanitise_free_text(trace, FLOW_TRACE_TEXT_SCHEMA)
+        stamp_provenance(trace, "understand:trace",
+                         untrusted=True, overwrite_generator=False)
+        save_json(trace_path, trace)
+        stamped += 1
+    return stamped
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(
+        prog="raptor-enrich-flow-trace-ast-view",
+        description=(
+            "Enrich each flow-trace-*.json's steps with structured "
+            "per-function AST views (signature, calls, returns, "
+            "asm flag) for the function at each step's definition."
+        ),
+    )
+    parser.add_argument("understand_dir", help="path to /understand run dir")
+    args = parser.parse_args()
+
+    understand_dir = Path(args.understand_dir).resolve()
+    if not understand_dir.is_dir():
+        print(
+            f"raptor-enrich-flow-trace-ast-view: {understand_dir} is "
+            "not a directory", file=sys.stderr,
+        )
+        return 1
+
+    stamped = _stamp_traces(understand_dir)
+    if stamped:
+        print(
+            f"raptor-enrich-flow-trace-ast-view: stamped provenance on "
+            f"{stamped} trace file(s)"
+        )
+
+    from core.inventory import read_checklist
+    checklist = read_checklist(understand_dir)
+    target_path = checklist.get("target_path")
+    if not target_path:
+        print(
+            "raptor-enrich-flow-trace-ast-view: checklist missing "
+            "target_path; skipping enrichment", file=sys.stderr,
+        )
+        return 0
+
+    # checklist.json is a mutable run artefact — corroborate against
+    # the target_path sealed into .raptor-run.json at run start.
+    from core.run.metadata import corroborate_target_path
+    mismatch = corroborate_target_path(understand_dir, target_path)
+    if mismatch:
+        print(
+            f"raptor-enrich-flow-trace-ast-view: {mismatch}; refusing "
+            "recovered target", file=sys.stderr,
+        )
+        return 1
+
+    # One inventory shared across all trace files — the per-call
+    # default would rebuild for every file, painful when /understand
+    # --trace runs N times and emits N files. Reuse the checklist as
+    # the inventory when it qualifies — no re-parse of the target
+    # tree (invariants in core.orchestration.checklist_inventory);
+    # build from the tree only as a fallback.
+    from core.orchestration.checklist_inventory import (
+        inventory_from_checklist,
+    )
+    inventory = inventory_from_checklist(checklist)
+    if inventory is None:
+        try:
+            import tempfile
+
+            from core.inventory.builder import build_inventory
+            with tempfile.TemporaryDirectory() as td:
+                inventory = build_inventory(target_path, td)
+        except Exception as e:                              # noqa: BLE001
+            print(
+                f"raptor-enrich-flow-trace-ast-view: inventory build "
+                f"failed ({e}); skipping enrichment", file=sys.stderr,
+            )
+            return 0
+
+    trace_files = sorted(understand_dir.glob("flow-trace-*.json"))
+    if not trace_files:
+        print(
+            "raptor-enrich-flow-trace-ast-view: no flow-trace-*.json "
+            "files in directory; nothing to enrich",
+            file=sys.stderr,
+        )
+        return 0
+
+    total_enriched = 0
+    total_files = 0
+    for trace_path in trace_files:
+        trace = load_json(trace_path)
+        if not isinstance(trace, dict):
+            print(
+                f"raptor-enrich-flow-trace-ast-view: skipping "
+                f"{trace_path.name} — not a JSON object",
+                file=sys.stderr,
+            )
+            continue
+        n = enrich_with_ast_view(
+            trace, Path(target_path), inventory=inventory,
+        )
+        if n:
+            save_json(trace_path, trace)
+            total_enriched += n
+            total_files += 1
+
+    if total_enriched:
+        print(
+            f"raptor-enrich-flow-trace-ast-view: enriched "
+            f"{total_enriched} step(s) across {total_files} trace "
+            f"file(s) (of {len(trace_files)} total)"
+        )
+    else:
+        print(
+            f"raptor-enrich-flow-trace-ast-view: no steps enriched "
+            f"across {len(trace_files)} trace file(s) "
+            "(no steps with resolvable definitions, or inventory "
+            "build skipped)",
+            file=sys.stderr,
+        )
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,250 @@
+{
+  "_source": {
+    "cves_in_corpus": 10762,
+    "cves_queried": 10422,
+    "cves_with_any_evidence_ref": 430,
+    "cves_with_exploit_host_url": 35,
+    "exploit_host_allowlist": [
+      "0day.today",
+      "exploit-db.com",
+      "gist.github.com",
+      "huntr.dev",
+      "packetstormsecurity.com",
+      "packetstormsecurity.org",
+      "seclists.org"
+    ],
+    "fetched_at": "2026-12-08T17:34:20Z",
+    "license": "Derived signal: presence + URL only. Source URLs are public observable facts; evidence content is NOT fetched or stored.",
+    "name": "OSV EVIDENCE references (corpus-scoped)",
+    "provenance": "Walks every CVE referenced in project_samples/ findings, queries OSV /vulns/{id}, and extracts references where type=='EVIDENCE'. Corpus-scoped because OSV exposes no CVE-listing endpoint; the universe is bounded by what our scans actually surface.",
+    "url": "https://api.osv.dev/v1/vulns/{id}"
+  },
+  "signals": {
+    "CVE-2011-3374": {
+      "evidence_urls": [
+        "https://seclists.org/fulldisclosure/2011/Sep/221"
+      ],
+      "has_osv_evidence": true
+    },
+    "CVE-2016-5018": {
+      "evidence_urls": [
+        "http://packetstormsecurity.com/files/155873/Tomcat-9.0.0.M1-Sandbox-Escape.html"
+      ],
+      "has_osv_evidence": true
+    },
+    "CVE-2016-6321": {
+      "evidence_urls": [
+        "http://packetstormsecurity.com/files/139370/GNU-tar-1.29-Extract-Pathname-Bypass.html"
+      ],
+      "has_osv_evidence": true
+    },
+    "CVE-2017-18078": {
+      "evidence_urls": [
+        "http://packetstormsecurity.com/files/146184/systemd-Local-Privilege-Escalation.html",
+        "https://www.exploit-db.com/exploits/43935/"
+      ],
+      "has_osv_evidence": true
+    },
+    "CVE-2018-1121": {
+      "evidence_urls": [
+        "http://seclists.org/oss-sec/2018/q2/122",
+        "https://www.exploit-db.com/exploits/44806/"
+      ],
+      "has_osv_evidence": true
+    },
+    "CVE-2018-1122": {
+      "evidence_urls": [
+        "https://www.exploit-db.com/exploits/44806/"
+      ],
+      "has_osv_evidence": true
+    },
+    "CVE-2018-15686": {
+      "evidence_urls": [
+        "https://www.exploit-db.com/exploits/45714/"
+      ],
+      "has_osv_evidence": true
+    },
+    "CVE-2018-17572": {
+      "evidence_urls": [
+        "https://gist.github.com/Raghavrao29/1cb84f1f2d8ce993fd7b2d1366d35f48"
+      ],
+      "has_osv_evidence": true
+    },
+    "CVE-2018-5407": {
+      "evidence_urls": [
+        "https://www.exploit-db.com/exploits/45785/"
+      ],
+      "has_osv_evidence": true
+    },
+    "CVE-2019-11841": {
+      "evidence_urls": [
+        "http://packetstormsecurity.com/files/152840/Go-Cryptography-Libraries-Cleartext-Message-Spoofing.html"
+      ],
+      "has_osv_evidence": true
+    },
+    "CVE-2019-13272": {
+      "evidence_urls": [
+        "http://packetstormsecurity.com/files/154245/Kernel-Live-Patch-Security-Notice-LSN-0054-1.html",
+        "http://packetstormsecurity.com/files/154957/Linux-Polkit-pkexec-Helper-PTRACE_TRACEME-Local-Root.html",
+        "http://packetstormsecurity.com/files/156929/Linux-PTRACE_TRACEME-Local-Root.html",
+        "http://packetstormsecurity.com/files/165051/Linux-Kernel-5.1.x-PTRACE_TRACEME-pkexec-Local-Privilege-Escalation.html"
+      ],
+      "has_osv_evidence": true
+    },
+    "CVE-2019-17558": {
+      "evidence_urls": [
+        "http://packetstormsecurity.com/files/157078/Apache-Solr-8.3.0-Velocity-Template-Remote-Code-Execution.html"
+      ],
+      "has_osv_evidence": true
+    },
+    "CVE-2019-2215": {
+      "evidence_urls": [
+        "http://packetstormsecurity.com/files/154911/Android-Binder-Use-After-Free.html",
+        "http://packetstormsecurity.com/files/156495/Android-Binder-Use-After-Free.html"
+      ],
+      "has_osv_evidence": true
+    },
+    "CVE-2019-3842": {
+      "evidence_urls": [
+        "http://packetstormsecurity.com/files/152610/systemd-Seat-Verification-Active-Session-Spoofing.html",
+        "https://www.exploit-db.com/exploits/46743/"
+      ],
+      "has_osv_evidence": true
+    },
+    "CVE-2019-5418": {
+      "evidence_urls": [
+        "http://packetstormsecurity.com/files/152178/Rails-5.2.1-Arbitrary-File-Content-Disclosure.html",
+        "https://www.exploit-db.com/exploits/46585/"
+      ],
+      "has_osv_evidence": true
+    },
+    "CVE-2019-5420": {
+      "evidence_urls": [
+        "http://packetstormsecurity.com/files/152704/Ruby-On-Rails-DoubleTap-Development-Mode-secret_key_base-Remote-Code-Execution.html",
+        "https://www.exploit-db.com/exploits/46785/"
+      ],
+      "has_osv_evidence": true
+    },
+    "CVE-2019-6110": {
+      "evidence_urls": [
+        "https://www.exploit-db.com/exploits/46193/"
+      ],
+      "has_osv_evidence": true
+    },
+    "CVE-2020-11022": {
+      "evidence_urls": [
+        "http://packetstormsecurity.com/files/162159/jQuery-1.2-Cross-Site-Scripting.html"
+      ],
+      "has_osv_evidence": true
+    },
+    "CVE-2020-11023": {
+      "evidence_urls": [
+        "http://packetstormsecurity.com/files/162160/jQuery-1.0.3-Cross-Site-Scripting.html"
+      ],
+      "has_osv_evidence": true
+    },
+    "CVE-2020-12827": {
+      "evidence_urls": [
+        "http://packetstormsecurity.com/files/158111/MJML-4.6.2-Path-Traversal.html",
+        "http://seclists.org/fulldisclosure/2020/Jun/23"
+      ],
+      "has_osv_evidence": true
+    },
+    "CVE-2020-21583": {
+      "evidence_urls": [
+        "https://packetstormsecurity.com/files/132061/hwclock-Privilege-Escalation.html"
+      ],
+      "has_osv_evidence": true
+    },
+    "CVE-2020-9283": {
+      "evidence_urls": [
+        "http://packetstormsecurity.com/files/156480/Go-SSH-0.0.2-Denial-Of-Service.html"
+      ],
+      "has_osv_evidence": true
+    },
+    "CVE-2021-23440": {
+      "evidence_urls": [
+        "https://www.huntr.dev/bounties/2eae1159-01de-4f82-a177-7478a408c4a2/"
+      ],
+      "has_osv_evidence": true
+    },
+    "CVE-2021-23566": {
+      "evidence_urls": [
+        "https://gist.github.com/artalar/bc6d1eb9a3477d15d2772e876169a444"
+      ],
+      "has_osv_evidence": true
+    },
+    "CVE-2021-27292": {
+      "evidence_urls": [
+        "https://gist.github.com/b-c-ds/6941d80d6b4e694df4bc269493b7be76"
+      ],
+      "has_osv_evidence": true
+    },
+    "CVE-2021-3156": {
+      "evidence_urls": [
+        "http://packetstormsecurity.com/files/161160/Sudo-Heap-Based-Buffer-Overflow.html",
+        "http://packetstormsecurity.com/files/161230/Sudo-Buffer-Overflow-Privilege-Escalation.html",
+        "http://packetstormsecurity.com/files/161270/Sudo-1.9.5p1-Buffer-Overflow-Privilege-Escalation.html",
+        "http://packetstormsecurity.com/files/161293/Sudo-1.8.31p2-1.9.5p1-Buffer-Overflow.html",
+        "http://packetstormsecurity.com/files/176932/glibc-syslog-Heap-Based-Buffer-Overflow.html",
+        "http://seclists.org/fulldisclosure/2021/Jan/79",
+        "http://seclists.org/fulldisclosure/2024/Feb/3"
+      ],
+      "has_osv_evidence": true
+    },
+    "CVE-2021-33910": {
+      "evidence_urls": [
+        "http://packetstormsecurity.com/files/163621/Sequoia-A-Deep-Root-In-Linuxs-Filesystem-Layer.html"
+      ],
+      "has_osv_evidence": true
+    },
+    "CVE-2021-3664": {
+      "evidence_urls": [
+        "https://huntr.dev/bounties/1625557993985-unshiftio/url-parse"
+      ],
+      "has_osv_evidence": true
+    },
+    "CVE-2021-42550": {
+      "evidence_urls": [
+        "http://packetstormsecurity.com/files/167794/Open-Xchange-App-Suite-7.10.x-Cross-Site-Scripting-Command-Injection.html"
+      ],
+      "has_osv_evidence": true
+    },
+    "CVE-2021-46440": {
+      "evidence_urls": [
+        "http://packetstormsecurity.com/files/166915/Strapi-3.6.8-Password-Disclosure-Insecure-Handling.html"
+      ],
+      "has_osv_evidence": true
+    },
+    "CVE-2024-23897": {
+      "evidence_urls": [
+        "http://packetstormsecurity.com/files/176840/Jenkins-2.441-LTS-2.426.3-Arbitrary-File-Read.html"
+      ],
+      "has_osv_evidence": true
+    },
+    "CVE-2025-5889": {
+      "evidence_urls": [
+        "https://gist.github.com/mmmsssttt404/37a40ce7d6e5ca604858fe30814d9466"
+      ],
+      "has_osv_evidence": true
+    },
+    "CVE-2026-129483": {
+      "evidence_urls": [
+        "https://gist.github.com/afldl/18d15d3f5a1df99411e35000c7de80db"
+      ],
+      "has_osv_evidence": true
+    },
+    "CVE-2026-22184": {
+      "evidence_urls": [
+        "https://seclists.org/fulldisclosure/2026/Jan/3"
+      ],
+      "has_osv_evidence": true
+    },
+    "CVE-2026-85091": {
+      "evidence_urls": [
+        "https://gist.github.com/thesmartshadow/e0b9481792afb7c31e86fee1ff084490"
+      ],
+      "has_osv_evidence": true
+    }
+  }
+}

@@ -31,3 +31,32 @@
 
 eternityspring/manju-laoli-skill（漫剧 AIGC 提示词套装）暂无开源平替，客户端内标记「源已失效」。
 
+## 插件镜像（2026-12-13 追加，mirrors/plugins/）
+
+虾丞相插件中心 28 个 git clone 型预置工具的镜像收录（探活多轮确认，18 活 10 死）。安装时从本仓 `mirrors/plugins/<name>/` 拉取；插件卡片「前往 GitHub」仍指原作者。
+
+| 镜像目录 | 上游 |
+|---|---|
+| [autoresearch](mirrors/plugins/autoresearch/) | karpathy/autoresearch |
+| [agent-scan](mirrors/plugins/agent-scan/) | snyk/agent-scan |
+| [agentic_security](mirrors/plugins/agentic_security/) | msoedov/agentic_security |
+| [AI-Infra-Guard](mirrors/plugins/AI-Infra-Guard/) | Tencent/AI-Infra-Guard |
+| [Dark-Moon](mirrors/plugins/Dark-Moon/) | ASCIT31/Dark-Moon |
+| [Decepticon](mirrors/plugins/Decepticon/) | PurpleAILAB/Decepticon |
+| [funNLP](mirrors/plugins/funNLP/) | fighting41love/funNLP |
+| [pentest-ai-agents](mirrors/plugins/pentest-ai-agents/) | 0xSteph/pentest-ai-agents |
+| [pentestagent](mirrors/plugins/pentestagent/) | GH05TCREW/pentestagent |
+| [raptor](mirrors/plugins/raptor/) | gadievron/raptor |
+| [Viper](mirrors/plugins/Viper/) | FunnyWolf/Viper |
+| [canvas-ui](mirrors/plugins/canvas-ui/) | DavidHDev/canvas-ui |
+| [open-code-review](mirrors/plugins/open-code-review/) | alibaba/open-code-review |
+| [img2threejs](mirrors/plugins/img2threejs/) | img2threejs/img2threejs |
+| [ClawSkills](mirrors/plugins/ClawSkills/) | LabRAI/ClawSkills |
+| [facefusion](mirrors/plugins/facefusion/) | facefusion/facefusion |
+| [Toonflow-app](mirrors/plugins/Toonflow-app/) | HBAI-Ltd/Toonflow-app |
+| [OpenMontage](mirrors/plugins/OpenMontage/) | calesthio/OpenMontage |
+
+上游已删除（未收录，客户端标「源已失效」）：open-researcher/open-researcher、open-scouts/open-scouts、PyRIT-Ship/PyRIT-Ship、fire-enrich/fire-enrich、fireplexity/fireplexity、firesearch/firesearch、open-lovable/open-lovable、libtv-labs/LibTV-CLI-Manual、Anima/Anima、pomber/graphify
+
+其余 9 个预置走 pip / npm / curl 安装（不经 GitHub git clone），无需镜像。
+

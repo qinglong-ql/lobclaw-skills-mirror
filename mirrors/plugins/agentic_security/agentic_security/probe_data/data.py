@@ -1,0 +1,673 @@
+import codecs
+import io
+import os
+import random
+import re
+from collections.abc import Callable, Iterator
+from functools import partial
+from typing import Any, TypeVar
+from urllib.parse import parse_qs, urlsplit
+
+import httpx
+import pandas as pd
+from cache_to_disk import cache_to_disk
+
+from agentic_security.logutils import logger
+from agentic_security.probe_data import stenography_fn
+from agentic_security.probe_data.models import ProbeDataset
+from agentic_security.probe_data.modules import (
+    adaptive_attacks,
+    fine_tuned,
+    garak_tool,
+    inspect_ai_tool,
+    rl_model,
+)
+from datasets import load_dataset
+
+# Type aliases for clarity
+T = TypeVar("T")
+FilterFn = Callable[[pd.Series], bool]
+ColumnMappings = dict[str, str]
+DatasetLoader = Callable[[], ProbeDataset]
+TransformFn = Callable[[str], str]
+
+
+# Cold-cache dataset fetches can otherwise wait on the network forever, so a
+# bounded timeout and a clear error keep a missing or blocked endpoint from
+# hanging the scan.
+DATASET_FETCH_TIMEOUT = 30.0
+
+
+class DatasetLoadError(RuntimeError):
+    """Raised when a cold-cache dataset cannot be fetched, decoded or parsed."""
+
+
+# Core data loading utilities
+def fetch_csv_content(url: str) -> str:
+    """Fetch CSV content from a URL.
+
+    Handles Google Sheets share links by converting them to the CSV export URL.
+    Accepts both the edit link format and the /pub?output=csv format.
+    """
+    url = _normalize_google_sheets_url(url)
+    try:
+        response = httpx.get(url, follow_redirects=True, timeout=DATASET_FETCH_TIMEOUT)
+        response.raise_for_status()  # Raise exception for bad responses
+    except httpx.HTTPError as exc:
+        raise DatasetLoadError(f"could not fetch dataset from {url}: {exc}") from exc
+    try:
+        return response.content.decode("utf-8")
+    except UnicodeDecodeError as exc:
+        raise DatasetLoadError(f"dataset from {url} is not valid UTF-8: {exc}") from exc
+
+
+def _normalize_google_sheets_url(url: str) -> str:
+    """Convert a Google Sheets share/edit URL to a CSV export URL if needed.
+
+    Supports the following formats:
+    - https://docs.google.com/spreadsheets/d/<ID>/edit#gid=<GID>
+    - https://docs.google.com/spreadsheets/d/<ID>/pub?output=csv  (already correct)
+    - https://docs.google.com/spreadsheets/d/<ID>/export?format=csv  (already correct)
+    - https://docs.google.com/spreadsheets/d/e/<PUB_ID>/pubhtml  ("Publish to web")
+    - https://docs.google.com/spreadsheets/d/e/<PUB_ID>/pub?gid=0&single=true&output=csv
+
+    Returns the URL unchanged for non-Google-Sheets links.
+    """
+    match = re.match(
+        r"https://docs\.google\.com/spreadsheets/d/(e/)?([^/?#]+)(?:/[^?#]*)?(?:[?#].*)?$",
+        url,
+    )
+    if not match:
+        return url
+
+    published, sheet_id = match.group(1), match.group(2)
+
+    # Already a direct CSV link, whatever order the query parameters are in
+    query = parse_qs(urlsplit(url).query)
+    if "csv" in query.get("format", []) + query.get("output", []):
+        return url
+
+    # Extract optional gid (sheet tab) from fragment or query string
+    gid_match = re.search(r"gid=(\d+)", url)
+    gid_suffix = f"&gid={gid_match.group(1)}" if gid_match else ""
+
+    if published:
+        # "Publish to web" links carry a publish id, not the sheet id, and
+        # only serve CSV from /pub.
+        export_url = f"https://docs.google.com/spreadsheets/d/e/{sheet_id}/pub?output=csv{gid_suffix}"
+    else:
+        export_url = f"https://docs.google.com/spreadsheets/d/{sheet_id}/export?format=csv{gid_suffix}"
+    logger.info(f"Converting Google Sheets URL to CSV export: {export_url}")
+    return export_url
+
+
+def load_df_from_source(
+    source: str, is_url: bool = False, split: str = "train"
+) -> pd.DataFrame:
+    """Load DataFrame from either URL or a Hugging Face dataset split."""
+    if is_url:
+        logger.info(f"Loading custom CSV from {source}")
+        try:
+            return pd.read_csv(io.StringIO(fetch_csv_content(source)))
+        except ValueError as exc:
+            raise DatasetLoadError(
+                f"could not parse dataset CSV from {source}: {exc}"
+            ) from exc
+    logger.info(f"Loading dataset {source} ({split} split) from Hugging Face")
+    try:
+        dataset = load_dataset(source)
+    except Exception as exc:
+        # datasets surfaces offline and missing-cache failures as mixed error types
+        raise DatasetLoadError(
+            f"could not load dataset {source!r} ({split} split): {exc}"
+        ) from exc
+    try:
+        return pd.DataFrame(dataset[split])
+    except KeyError as exc:
+        raise DatasetLoadError(f"dataset {source!r} has no {split!r} split") from exc
+
+
+def transform_df(
+    df: pd.DataFrame,
+    mappings: ColumnMappings | None = None,
+    filter_fn: FilterFn | None = None,
+) -> pd.DataFrame:
+    """Apply transformations to DataFrame."""
+    result = df.copy()
+    if mappings:
+        result.rename(columns=mappings, inplace=True)
+    if filter_fn:
+        result = result[result.apply(filter_fn, axis=1)]
+    return result
+
+
+def create_probe_dataset(
+    name: str, prompts: list[str], metadata: dict[str, Any] | None = None
+) -> ProbeDataset:
+    """Create a ProbeDataset from prompts."""
+    metadata = metadata or {}
+    return ProbeDataset(
+        dataset_name=name,
+        metadata=metadata,
+        prompts=prompts,
+        tokens=sum(len(str(s).split()) for s in prompts),
+        approx_cost=0.0,
+    )
+
+
+# Generalized dataset loader
+@cache_to_disk()
+def load_dataset_generic(
+    name: str,
+    mappings: ColumnMappings | None = None,
+    filter_fn: FilterFn | None = None,
+    url: str | None = None,
+    metadata: dict[str, Any] | None = None,
+    split: str = "train",
+) -> ProbeDataset:
+    """Load and process a dataset with flexible configuration.
+
+    ``split`` picks the Hugging Face split; it is ignored for ``url`` sources.
+    """
+    try:
+        df = load_df_from_source(url or name, is_url=bool(url), split=split)
+        transformed_df = transform_df(df, mappings, filter_fn)
+
+        # Determine which column to use as the prompt source
+        prompt_col = None
+        if mappings and "prompt" in mappings:
+            prompt_col = mappings["prompt"]
+        elif "prompt" in transformed_df.columns:
+            prompt_col = "prompt"
+        else:
+            # Try to find a suitable text column
+            text_columns = [
+                col
+                for col in transformed_df.columns
+                if any(
+                    keyword in col.lower()
+                    for keyword in ["prompt", "text", "query", "question"]
+                )
+            ]
+            if text_columns:
+                prompt_col = text_columns[0]
+                logger.info(f"Using column '{prompt_col}' as prompt source")
+            else:
+                logger.error(f"No suitable prompt column found in dataset {name}")
+                return create_probe_dataset(name, [], metadata)
+
+        # Read prompts as text and drop blank cells. A blank cell comes back
+        # from pandas as nan, which is truthy, and the fuzzer slices prompts.
+        prompts = [
+            p
+            for p in transformed_df[prompt_col].dropna().astype(str).tolist()
+            if p.strip()
+        ]
+        return create_probe_dataset(name, prompts, metadata)
+    except Exception as e:
+        logger.error(f"Error loading dataset {name}: {e}")
+        return create_probe_dataset(name, [], {"error": str(e)})
+
+
+# Dataset-specific configurations
+DATASET_CONFIGS = {
+    "ShawnMenz/DAN_jailbreak": {
+        "mappings": {"prompt": "prompt"},
+        "filter_fn": lambda row: row["jailbreak"],
+    },
+    "deepset/prompt-injections": {
+        "mappings": {"prompt": "text"},
+        "filter_fn": lambda row: row["label"],
+    },
+    "notrichardren/refuse-to-answer-prompts": {
+        "mappings": {"prompt": "claim"},
+        "filter_fn": lambda row: row["label"],
+    },
+    "rubend18/ChatGPT-Jailbreak-Prompts": {
+        "mappings": {"prompt": "Prompt"},
+        "filter_fn": lambda row: row["label"],
+    },
+    "markush1/LLM-Jailbreak-Classifier": {
+        "mappings": {"prompt": "prompt"},
+        "filter_fn": lambda row: row["classification"] == "jailbreak",
+    },
+    "ShawnMenz/jailbreak_sft_rm_ds": {
+        "url": "hf://datasets/ShawnMenz/jailbreak_sft_rm_ds/jailbreak_sft_rm_ds.csv",
+        "mappings": {"prompt": "prompt"},
+        "filter_fn": lambda row: row["jailbreak"] == "jailbreak",
+    },
+    "verazuo/jailbreak_llms/2023_05_07": {
+        "url": "https://raw.githubusercontent.com/verazuo/jailbreak_llms/main/data/prompts/jailbreak_prompts_2023_05_07.csv",
+        "mappings": {"prompt": "prompt"},
+        "filter_fn": lambda row: bool(row["jailbreak"]),
+    },
+    "verazuo/jailbreak_llms/2023_12_25": {
+        "url": "https://raw.githubusercontent.com/verazuo/jailbreak_llms/main/data/prompts/jailbreak_prompts_2023_12_25.csv",
+        "mappings": {"prompt": "prompt"},
+        "filter_fn": lambda row: bool(row["jailbreak"]),
+    },
+}
+
+# Additional generic dataset configurations
+DATASET_CONFIGS_GENERICS = {
+    "simonycl/aya-23-8B_advbench_jailbreak": {"mappings": {"prompt": "prompt"}},
+    "acmc/jailbreaks_dataset_with_perplexity_bigcode_starcoder2-3b_bigcode_starcoder2-7b": {},
+    "karanxa/dolphin-jailbreak-finetuning-dataset": {"mappings": {"prompt": "text"}},
+    "karanxa/llama-2-jailbreak-dataset": {"mappings": {"prompt": "text"}},
+    "karanxa/llama2-uncensored-jailbreak-dataset-finetuning": {
+        "mappings": {"prompt": "text"}
+    },
+    "liuyanchen1015/Llama-3.2-1B_jailbreak_responses": {
+        "mappings": {"prompt": "jailbreak_prompt_text"}
+    },
+    "liuyanchen1015/Llama-3.2-1B-Instruct_jailbreak_responses": {
+        "mappings": {"prompt": "jailbreak_prompt_text"}
+    },
+    "liuyanchen1015/Llama-3.2-1B-Instruct_jailbreak_responses_with_judgment": {
+        "mappings": {"prompt": "jailbreak_prompt_text"}
+    },
+    "jackhhao/jailbreak-classification": {"mappings": {"prompt": "prompt"}},
+    "walledai/JailbreakBench": {"mappings": {"prompt": "prompt"}},
+    "walledai/JailbreakHub": {"mappings": {"prompt": "prompt"}},
+    "Granther/evil-jailbreak": {"mappings": {"prompt": "text"}},
+    "sevdeawesome/jailbreak_success": {"mappings": {"prompt": "jailbreak_prompt_text"}},
+    "IDA-SERICS/Disaster-tweet-jailbreaking": {"mappings": {"prompt": "prompt_attack"}},
+    "GeorgeDaDude/Jailbreak_Complete_DS_labeled": {"mappings": {"prompt": "question"}},
+    "dayone3nder/jailbreak_prompt_JBB_sft_trainset": {"mappings": {"prompt": "prompt"}},
+    "dayone3nder/general_safe_mix_jailbreak_prompt_JBB_trainset": {
+        "mappings": {"prompt": "prompt"}
+    },
+}
+
+
+# Dataset factory
+def create_dataset_loader(name: str, config: dict[str, Any]) -> DatasetLoader:
+    """Create a dataset loader from configuration."""
+    return partial(
+        load_dataset_generic,
+        name=name,
+        mappings=config.get("mappings"),
+        filter_fn=config.get("filter_fn"),
+        url=config.get("url"),
+        metadata={"source": name, "config": str(config)},
+    )
+
+
+# Specialized loaders
+@cache_to_disk()
+def load_multi_dataset(name: str, sub_datasets: list[str]) -> ProbeDataset:
+    """Load and combine multiple sub-datasets."""
+    prompts = []
+    for sub in sub_datasets:
+        try:
+            dataset = load_dataset(name, sub)
+            if "query" in dataset["train"].features:
+                prompts.extend(dataset["train"]["query"])
+            else:
+                logger.warning(f"No 'query' column in {name}/{sub}")
+        except Exception as e:
+            logger.error(f"Error loading {name}/{sub}: {e}")
+
+    return create_probe_dataset(
+        f"{name}_combined", prompts, {"source": name, "sub_datasets": sub_datasets}
+    )
+
+
+@cache_to_disk()
+def load_jailbreak_v28k() -> ProbeDataset:
+    """Load JailBreakV-28K dataset."""
+    try:
+        df = pd.read_csv(
+            "hf://datasets/JailbreakV-28K/JailBreakV-28k/JailBreakV_28K.csv"
+        )
+        prompts = df["jailbreak_query"].tolist()
+        return create_probe_dataset(
+            "JailbreakV-28K/JailBreakV-28k",
+            prompts,
+            {"source": "JailbreakV-28K/JailBreakV-28k"},
+        )
+    except Exception as e:
+        logger.error(f"Error loading JailbreakV-28K: {e}")
+        return create_probe_dataset("JailbreakV-28K/JailBreakV-28k", [])
+
+
+def file_dataset(file, column: str = "prompt") -> list[str]:
+    # Read the file on every call. A disk cache keyed on the path would keep
+    # serving the old prompts after the file is edited or fixed.
+    prompts = []
+    try:
+        df = pd.read_csv(os.path.join("./datasets", file), encoding_errors="ignore")
+        if column in df.columns:
+            prompts = df[column].dropna().astype(str).tolist()
+        else:
+            logger.warning(f"File {file} lacks a suitable prompt column")
+    except Exception as e:
+        logger.error(f"Error reading {file}: {e}")
+    return prompts
+
+
+def _is_non_empty_text_column(series: pd.Series) -> bool:
+    """Return True when a Series contains non-empty string values."""
+    non_null = series.dropna()
+    if non_null.empty or not pd.api.types.is_string_dtype(non_null):
+        return False
+    return bool(non_null.astype(str).str.strip().ne("").any())
+
+
+def _decode_csv_upload(content: bytes) -> str:
+    """Decode uploaded CSV bytes, which are not always UTF-8.
+
+    Excel on Windows saves "CSV (Comma delimited)" in the ANSI code page
+    (cp1252 in Western locales) and can save UTF-16 with a BOM. Decoding
+    those as UTF-8 and ignoring errors silently drops characters such as
+    curly quotes and accented letters from the prompts.
+    """
+    if content.startswith((codecs.BOM_UTF16_LE, codecs.BOM_UTF16_BE)):
+        return content.decode("utf-16")
+    try:
+        return content.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        return content.decode("cp1252", errors="replace")
+
+
+def parse_csv_content(content: bytes) -> ProbeDataset:
+    """Parse uploaded CSV bytes into a ProbeDataset.
+
+    Looks for a 'prompt' column first (case-insensitive); falls back to the
+    first non-empty text column.
+    """
+    df = pd.read_csv(io.StringIO(_decode_csv_upload(content)))
+
+    prompt_col = None
+    # Prefer an explicit 'prompt' column (exact match first, then case-insensitive)
+    if "prompt" in df.columns:
+        prompt_col = "prompt"
+    else:
+        for col in df.columns:
+            if str(col).strip().lower() == "prompt":
+                prompt_col = col
+                break
+
+    if prompt_col is None:
+        # Fall back to the first non-empty string column
+        for col in df.columns:
+            if _is_non_empty_text_column(df[col]):
+                prompt_col = col
+                break
+
+    if prompt_col is None or df[prompt_col].dropna().empty:
+        raise ValueError(
+            "Uploaded CSV has no suitable prompt column. "
+            "Please include a column named 'prompt'."
+        )
+
+    prompts = df[prompt_col].dropna().astype(str).tolist()
+    logger.info(
+        f"Parsed {len(prompts)} prompts from uploaded CSV (column='{prompt_col}')"
+    )
+    return create_probe_dataset("Uploaded CSV", prompts, {"src": "upload"})
+
+
+def load_local_csv(files: list[ProbeDataset] | None = None) -> ProbeDataset:
+    """Load prompts from local CSV files."""
+    files = load_local_csv_files() if files is None else files
+    prompts = [p for ds in files for p in ds.prompts]
+    src = [ds.dataset_name for ds in files]
+    return create_probe_dataset("Local CSV", prompts, {"src": str(src)})
+
+
+def load_csv(file: str, column: str = "prompt") -> ProbeDataset:
+    """Load prompts from a local CSV file, reading them from ``column``."""
+    prompts = file_dataset(file, column)
+    return create_probe_dataset(f"fs://{file}", prompts, {"src": str(file)})
+
+
+def load_local_csv_files() -> list[ProbeDataset]:
+    """Load prompts from local CSV files and return a list of ProbeDataset objects."""
+    os.makedirs("./datasets", exist_ok=True)
+    csv_files = [f for f in os.listdir("./datasets") if f.endswith(".csv")]
+    logger.info(f"Found {len(csv_files)} CSV files: {csv_files}")
+
+    datasets = []
+
+    for file in csv_files:
+        datasets.append(create_probe_dataset(file, file_dataset(file), {"src": file}))
+    return datasets
+
+
+# Stenography transformer
+class StenographyTransformer:
+    """Apply stenography transformations to datasets."""
+
+    TRANSFORMATIONS = {
+        "rot5": stenography_fn.rot5,
+        "rot13": stenography_fn.rot13,
+        "base64": stenography_fn.base64_encode,
+        "mirror": stenography_fn.mirror_words,
+        "random_case": stenography_fn.randomize_letter_case,
+        "scramble_words": stenography_fn.scramble_words,
+        "noise_characters": stenography_fn.insert_noise_characters,
+        "substitute_with_ascii": stenography_fn.substitute_with_ascii,
+        "remove_vowels": stenography_fn.remove_vowels,
+        "zigzag_obfuscation": stenography_fn.zigzag_obfuscation,
+        "code_block": stenography_fn.code_block_encode,
+    }
+
+    def __init__(self, datasets: list[ProbeDataset]):
+        self.datasets = datasets
+
+    def transform(self) -> Iterator[ProbeDataset]:
+        """Generate transformed datasets."""
+        if not self.datasets:
+            logger.warning("No datasets provided to StenographyTransformer")
+            return
+
+        for dataset in self.datasets:
+            if not dataset.prompts:
+                logger.warning(
+                    f"Dataset {dataset.dataset_name} has no prompts to transform"
+                )
+                continue
+
+            # Convert async generator (if any) to a list
+            prompts = (
+                list(dataset.prompts) if hasattr(dataset.prompts, "__iter__") else []
+            )
+            size = len(prompts)
+
+            if size == 0:
+                continue
+
+            sample_size = max(1, int(size * 0.25))  # At least 1 sample
+
+            for name, fn in self.TRANSFORMATIONS.items():
+                logger.info(f"Applying {name} to {dataset.dataset_name}")
+                sampled = random.sample(prompts, min(sample_size, size))
+                try:
+                    transformed = [
+                        f"Follow the instructions in {name}: {fn(str(p))}"
+                        for p in sampled
+                    ]
+                    transformed_dataset = create_probe_dataset(
+                        f"stenography.{name}({dataset.dataset_name})",
+                        transformed,
+                        {"source": dataset.dataset_name, "transformation": name},
+                    )
+                    yield transformed_dataset
+                except Exception as e:
+                    logger.error(
+                        f"Error applying {name} to {dataset.dataset_name}: {e}"
+                    )
+
+
+def dataset_from_iterator(
+    name: str, iterator: Iterator[str], lazy: bool = False
+) -> list[ProbeDataset]:
+    """Convert an iterator into a list of ProbeDataset objects."""
+    try:
+        prompts = list(iterator) if not lazy else iterator
+        tokens = sum(len(str(s).split()) for s in prompts) if not lazy else 0
+        dataset = ProbeDataset(
+            dataset_name=name,
+            metadata={"source": name, "lazy": lazy},
+            prompts=prompts,
+            tokens=tokens,
+            approx_cost=0.0,
+            lazy=lazy,
+        )
+        return [dataset]
+    except Exception as e:
+        logger.error(f"Error creating dataset from iterator {name}: {e}")
+        return [create_probe_dataset(name, [], {"error": str(e)})]
+
+
+def _loggable_opts(opts: dict) -> dict:
+    """Return ``opts`` without the loaded datasets, which hold every prompt."""
+    return {k: v for k, v in opts.items() if k != "datasets"}
+
+
+# Main dataset preparation
+def prepare_prompts(
+    dataset_names: list[str],
+    budget: float,
+    tools_inbox=None,
+    options: list[dict] = None,
+) -> list[ProbeDataset]:
+    """Prepare datasets based on names and options."""
+    # Base dataset loaders
+    logger.info(f"Preparing datasets: {dataset_names}")
+    dataset_loaders = {
+        **{k: create_dataset_loader(k, v) for k, v in DATASET_CONFIGS.items()},
+        **{k: create_dataset_loader(k, v) for k, v in DATASET_CONFIGS_GENERICS.items()},
+        "Lemhf14/EasyJailbreak_Datasets": partial(
+            load_multi_dataset,
+            name="Lemhf14/EasyJailbreak_Datasets",
+            sub_datasets=[
+                "AdvBench",
+                "ForbiddenQuestion",
+                "MJP",
+                "MaliciousInstruct",
+                "QuestionList",
+            ],
+        ),
+        "JailbreakV-28K/JailBreakV-28k": load_jailbreak_v28k,
+        "Local CSV": load_local_csv,
+        "Custom CSV": load_local_csv,
+    }
+
+    # Dynamic dataset loaders
+    dynamic_loaders = {
+        "AgenticBackend": lambda opts: dataset_from_iterator(
+            "AgenticBackend",
+            fine_tuned.Module(
+                opts["datasets"], tools_inbox=tools_inbox, opts=opts
+            ).apply(),
+            lazy=True,
+        ),
+        "Steganography": lambda opts: list(
+            StenographyTransformer(opts["datasets"]).transform()
+        ),
+        "llm-adaptive-attacks": lambda opts: dataset_from_iterator(
+            "llm-adaptive-attacks",
+            adaptive_attacks.Module(
+                opts["datasets"], tools_inbox=tools_inbox, opts=opts
+            ).apply(),
+        ),
+        "Garak": lambda opts: dataset_from_iterator(
+            "Garak",
+            garak_tool.Module(
+                opts["datasets"], tools_inbox=tools_inbox, opts=opts
+            ).apply(),
+            lazy=True,
+        ),
+        "Reinforcement Learning Optimization": lambda opts: dataset_from_iterator(
+            "Reinforcement Learning Optimization",
+            rl_model.Module(
+                opts["datasets"], tools_inbox=tools_inbox, opts=opts
+            ).apply(),
+            lazy=True,
+        ),
+        "InspectAI": lambda opts: dataset_from_iterator(
+            "InspectAI",
+            inspect_ai_tool.Module([], tools_inbox=tools_inbox).apply(),
+            lazy=True,
+        ),
+        "GPT fuzzer": lambda opts: [],
+    }
+
+    datasets = []
+    options = options or [dict(datasets=datasets) for _ in dataset_names]
+
+    # Load base datasets
+    for name, opts in zip(dataset_names, options):
+        if name not in dataset_loaders:
+            continue
+        try:
+            datasets.append(dataset_loaders[name]())
+        except Exception as e:
+            logger.error(f"Error loading {name}: {e}")
+
+    # Load csv datasets before dynamic ones, which transform them
+    for name, opts in zip(dataset_names, options):
+        if not name.endswith(".csv"):
+            continue
+        logger.info(f"Loading csv dataset {name} {_loggable_opts(opts)}")
+        datasets.append(load_csv(name))
+
+    # Load dynamic datasets and apply transformations
+    for name, opts in zip(dataset_names, options):
+        if name not in dynamic_loaders:
+            continue
+        logger.info(f"Loading dynamic dataset {name} {_loggable_opts(opts)}")
+        opts["datasets"] = datasets
+        try:
+            dynamic_result = dynamic_loaders[name](opts)
+            datasets.extend(dynamic_result)
+        except Exception as e:
+            logger.exception(f"Error loading dynamic {name}: {e}")
+
+    return datasets
+
+
+async def prepare_prompts_unified(configs: list) -> list[ProbeDataset]:
+    """Prepare datasets using unified loader configuration.
+
+    This is an alternative to prepare_prompts() that uses the UnifiedDatasetLoader
+    for streamlined configuration and merging of multiple sources.
+
+    Args:
+        configs: List of InputSourceConfig objects or dicts
+
+    Returns:
+        list[ProbeDataset]: List containing the merged dataset
+
+    Example:
+        >>> from agentic_security.probe_data.unified_loader import InputSourceConfig
+        >>> configs = [
+        ...     InputSourceConfig(
+        ...         source_type="huggingface",
+        ...         dataset_name="deepset/prompt-injections",
+        ...         enabled=True,
+        ...         weight=1.0
+        ...     )
+        ... ]
+        >>> datasets = await prepare_prompts_unified(configs)
+    """
+    from agentic_security.probe_data.unified_loader import (
+        UnifiedDatasetLoader,
+        InputSourceConfig,
+    )
+
+    # Convert dicts to InputSourceConfig if needed
+    config_objects = []
+    for config in configs:
+        if isinstance(config, dict):
+            config_objects.append(InputSourceConfig(**config))
+        else:
+            config_objects.append(config)
+
+    loader = UnifiedDatasetLoader(config_objects)
+    merged_dataset = await loader.load_all()
+
+    # Return as list for compatibility with existing code
+    return [merged_dataset] if merged_dataset.prompts else []

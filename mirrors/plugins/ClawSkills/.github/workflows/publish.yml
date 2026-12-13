@@ -1,0 +1,40 @@
+name: Publish to PyPI
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  # Gate publish on tests passing first
+  test:
+    uses: ./.github/workflows/test.yml
+
+  build-and-publish:
+    needs: [test]
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write  # required for trusted publishing
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # setuptools-scm needs full history
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install build tools
+        run: pip install --upgrade build setuptools-scm twine
+
+      - name: Build sdist and wheel
+        run: python -m build --outdir pypi-dist/
+
+      - name: Verify package metadata
+        run: twine check pypi-dist/*
+
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: pypi-dist/

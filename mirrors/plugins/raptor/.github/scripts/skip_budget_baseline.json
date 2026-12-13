@@ -1,0 +1,94 @@
+{
+  "ci-lint": {
+    "note": "Measured 1 skip in a venv matching the job's install step (pytest + pytest-xdist + ruff only): the web-mode help contract needs the runtime HTTP dependency set. Full-collection lane; refresh with --write-baseline when a skip is added deliberately.",
+    "skips": 1
+  },
+  "codeql/image": {
+    "note": "PROVISIONAL image seed: 1 skip measured running the tier's marker expression on a full developer toolchain (approximates the prebuilt image); +5 headroom for image/toolchain drift. Reconcile from a real image-profile junit via --write-baseline.",
+    "skips": 6
+  },
+  "codeql/runner": {
+    "note": "PROVISIONAL runner seed: 1 skip measured with the guarded analysis binaries masked from PATH to approximate hosted-runner provisioning; +15 headroom. Reconcile from a real runner-profile junit via --write-baseline.",
+    "skips": 16
+  },
+  "cve_diff/image": {
+    "note": "PROVISIONAL image seed: 0 skips measured on a full developer toolchain (approximates the prebuilt image); +5 headroom. Reconcile from a real image-profile junit via --write-baseline.",
+    "skips": 5
+  },
+  "cve_diff/runner": {
+    "note": "PROVISIONAL runner seed: 0 skips measured with guarded binaries masked from PATH; +15 headroom. Reconcile from a real runner-profile junit via --write-baseline.",
+    "skips": 15
+  },
+  "engine/image": {
+    "note": "PROVISIONAL image seed: 0 skips measured (tier + native junits summed, matching the lane's check) on a full developer toolchain; +5 headroom. Reconcile from a real image-profile junit via --write-baseline.",
+    "skips": 5
+  },
+  "engine/runner": {
+    "note": "PROVISIONAL runner seed: 1305 skips measured (tier 902 + native 403) with the native toolchain and analysis binaries masked from PATH \u2014 the marker-gated native/integration suites dominate; +10% headroom. Reconcile from a real runner-profile junit via --write-baseline.",
+    "skips": 1440
+  },
+  "fuzzing/image": {
+    "note": "PROVISIONAL image seed: 7 skips measured on a full developer toolchain (optional fuzzer integrations); +5 headroom. Reconcile from a real image-profile junit via --write-baseline.",
+    "skips": 12
+  },
+  "fuzzing/runner": {
+    "note": "PROVISIONAL runner seed: 7 skips measured with guarded binaries masked from PATH; +15 headroom. Reconcile from a real runner-profile junit via --write-baseline.",
+    "skips": 22
+  },
+  "llm_analysis/image": {
+    "note": "PROVISIONAL image seed: 0 skips measured on a full developer toolchain; +5 headroom. Reconcile from a real image-profile junit via --write-baseline.",
+    "skips": 5
+  },
+  "llm_analysis/runner": {
+    "note": "PROVISIONAL runner seed: 0 skips measured with guarded binaries masked from PATH; +15 headroom. Reconcile from a real runner-profile junit via --write-baseline.",
+    "skips": 15
+  },
+  "nightly-default": {
+    "note": "Measured hosted-runner grammars profile: three full seeded collections reported 1774, 1772 and 1772 skips. Optional Anthropic SDK, Ghidra raw-import, Coccinelle, Semgrep, evidence-kit and alternate-platform prerequisites remain unprovisioned. The census includes the intentional installed-core absence control and two observed host-proxy evidence skips; it does not establish native or proxy coverage. No additional headroom.",
+    "skips": 1774
+  },
+  "nightly-integration": {
+    "note": "Measured hosted-runner grammars/web profile: 450 skips, predominantly optional Coccinelle and platform-specific acceptance. Pinned Coccinelle is exercised by the dedicated native image lanes. No additional headroom.",
+    "skips": 450
+  },
+  "nightly-slow": {
+    "note": "Reviewed hosted-runner grammars/web profile: 91 observed skips, less the repaired Python harness runtime-path omission. Remaining skips require optional tools, SDKs or explicit native acceptance hosts. No additional headroom.",
+    "skips": 90
+  },
+  "orchestration/image": {
+    "note": "PROVISIONAL image seed: 0 skips measured on a full developer toolchain; +5 headroom. Reconcile from a real image-profile junit via --write-baseline.",
+    "skips": 5
+  },
+  "orchestration/runner": {
+    "note": "PROVISIONAL runner seed: 0 skips measured with guarded binaries masked from PATH; +15 headroom. Reconcile from a real runner-profile junit via --write-baseline.",
+    "skips": 15
+  },
+  "redos-census": {
+    "note": "Pure stdlib default-tier census; every check must execute. Observed zero skips in the full CI-script validation.",
+    "skips": 0
+  },
+  "replay-eval": {
+    "note": "1 = the lane's module-level skip on runners without the local replay-case corpus; a maintainer runner with cases present records its own count",
+    "skips": 1
+  },
+  "replay-public": {
+    "note": "hermetic record/replay suites; any skip means the public runner degraded",
+    "skips": 0
+  },
+  "sage/image": {
+    "note": "PROVISIONAL image seed: 0 skips measured on a full developer toolchain; +5 headroom. Reconcile from a real image-profile junit via --write-baseline.",
+    "skips": 5
+  },
+  "sage/runner": {
+    "note": "PROVISIONAL runner seed: 0 skips measured with guarded binaries masked from PATH; +15 headroom. Reconcile from a real runner-profile junit via --write-baseline.",
+    "skips": 15
+  },
+  "source_intel/image": {
+    "note": "PROVISIONAL image seed: 0 skips measured (tier + native junits summed, matching the lane's check) on a full developer toolchain; +5 headroom. Reconcile from a real image-profile junit via --write-baseline.",
+    "skips": 5
+  },
+  "source_intel/runner": {
+    "note": "PROVISIONAL runner seed: 86 skips measured (tier 38 + native 48) with guarded binaries masked from PATH; +15 headroom rounded up. Reconcile from a real runner-profile junit via --write-baseline.",
+    "skips": 105
+  }
+}

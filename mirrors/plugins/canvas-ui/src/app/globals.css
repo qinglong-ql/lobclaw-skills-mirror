@@ -1,0 +1,1326 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "./typeset.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-geist-sans);
+  --color-ring: var(--ring);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+
+  --radius-control: var(--radius);
+  --radius-bar: calc(var(--radius) + 0.25rem);
+  --radius-frame: calc(var(--radius) + var(--frame-gap));
+  --radius-panel: calc(var(--radius) + var(--panel-gap) + 1px);
+
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+  --color-surface-inset: var(--surface-inset);
+}
+
+@theme {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.945 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border-subtle: oklch(0 0 0 / 7%);
+  --border: oklch(0 0 0 / 12%);
+  --border-strong: oklch(0 0 0 / 20%);
+  --ring: oklch(0.708 0 0);
+  --radius: 0.625rem;
+
+  --frame-gap: 0.5rem;
+  --panel-gap: 0.5rem;
+
+  --surface-inset: color-mix(in oklab, var(--muted) 45%, var(--background));
+  --surface-hover: color-mix(in oklab, var(--foreground) 4.5%, transparent);
+  --surface-floating: color-mix(in oklab, var(--muted) 80%, transparent);
+  --surface-bar: color-mix(in oklab, var(--background) 74%, transparent);
+  --shadow-float:
+    0 1px 2px oklch(0 0 0 / 3%), 0 10px 28px -14px oklch(0 0 0 / 12%);
+  --shadow-panel:
+    0 1px 2px oklch(0 0 0 / 4%), 0 10px 28px -10px oklch(0 0 0 / 10%);
+  --shadow-popover:
+    0 1px 2px oklch(0 0 0 / 4%), 0 14px 36px -12px oklch(0 0 0 / 16%);
+
+  --duration-press: 120ms;
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-slide: 260ms;
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border-subtle: oklch(1 0 0 / 8%);
+  --border: oklch(1 0 0 / 13%);
+  --border-strong: oklch(1 0 0 / 21%);
+  --ring: oklch(0.556 0 0);
+
+  --surface-inset: color-mix(in oklab, var(--muted) 40%, var(--background));
+  --surface-hover: color-mix(in oklab, var(--foreground) 6%, transparent);
+  --surface-floating: color-mix(in oklab, var(--muted) 80%, transparent);
+  --surface-bar: color-mix(in oklab, var(--background) 74%, transparent);
+  --shadow-float:
+    inset 0 1px 0 oklch(1 0 0 / 3%), 0 12px 32px -14px oklch(0 0 0 / 55%);
+  --shadow-panel:
+    0 1px 2px oklch(0 0 0 / 30%), 0 12px 32px -10px oklch(0 0 0 / 50%);
+  --shadow-popover:
+    inset 0 1px 0 oklch(1 0 0 / 4%), 0 16px 40px -12px oklch(0 0 0 / 65%);
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --border-subtle: oklch(0 0 0 / 18%);
+    --border: oklch(0 0 0 / 32%);
+    --border-strong: oklch(0 0 0 / 45%);
+  }
+  .dark {
+    --border-subtle: oklch(1 0 0 / 20%);
+    --border: oklch(1 0 0 / 34%);
+    --border-strong: oklch(1 0 0 / 46%);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+  ::selection {
+    background-color: var(--foreground);
+    color: var(--background);
+  }
+  :where(
+      a,
+      button,
+      input,
+      select,
+      textarea,
+      summary,
+      [role="button"],
+      [role="tab"],
+      [role="slider"],
+      [role="menuitem"],
+      [tabindex]:not([tabindex="-1"])
+    ):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .frame {
+    border-radius: var(--radius-frame);
+    background-color: color-mix(in oklab, var(--muted) 45%, transparent);
+    padding: var(--frame-gap);
+  }
+  .frame-inset {
+    border-radius: var(--radius-control);
+    background-color: var(--background);
+  }
+  .frame-bar {
+    display: flex;
+    height: 2rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .frame-bar + .frame-inset {
+    margin-top: var(--frame-gap);
+  }
+
+  .surface-floating {
+    border: 1px solid transparent;
+    background-color: var(--surface-floating);
+    box-shadow: var(--shadow-float);
+    -webkit-backdrop-filter: blur(24px) saturate(1.5);
+    backdrop-filter: blur(24px) saturate(1.5);
+  }
+
+  .surface-panel {
+    border: 1px solid transparent;
+    background-color: var(--popover);
+    box-shadow: var(--shadow-panel);
+  }
+
+  .surface-popover {
+    border: 1px solid transparent;
+    border-radius: var(--radius-frame);
+    background-color: var(--popover);
+    padding: var(--frame-gap);
+    box-shadow: var(--shadow-popover);
+  }
+  .menu-item {
+    display: flex;
+    width: 100%;
+    cursor: pointer;
+    align-items: center;
+    gap: 0.625rem;
+    border-radius: var(--radius-control);
+    padding: 0.5rem 0.625rem;
+    text-align: left;
+    font-size: 13px;
+    line-height: 1.25rem;
+    color: var(--muted-foreground);
+    outline: none;
+    transition: background-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out);
+  }
+  .menu-item:where(:hover, :focus-visible, [data-highlighted]) {
+    background-color: var(--surface-hover);
+    color: var(--foreground);
+  }
+
+  .btn-icon {
+    display: grid;
+    width: 2rem;
+    height: 2rem;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: var(--radius-control);
+    background-color: color-mix(in oklab, var(--muted) 60%, transparent);
+    color: var(--muted-foreground);
+    transition: color var(--duration-fast) var(--ease-out),
+      background-color var(--duration-fast) var(--ease-out),
+      transform var(--duration-press) var(--ease-out);
+  }
+  .btn-icon:hover {
+    color: var(--foreground);
+    background-color: var(--muted);
+  }
+  .btn-icon:active {
+    transform: scale(0.95);
+  }
+  @media (min-width: 40rem) {
+    .btn-icon:where(.btn-icon-quiet) {
+      background-color: transparent;
+    }
+    .btn-icon:where(.btn-icon-quiet):hover {
+      background-color: var(--surface-hover);
+    }
+  }
+
+  .chip {
+    display: inline-flex;
+    height: 1.5rem;
+    align-items: center;
+    gap: 0.375rem;
+    background-color: color-mix(in oklab, var(--muted) 60%, transparent);
+    border-radius: calc(var(--radius) * 0.8);
+    padding-inline: 0.625rem;
+    font-size: 12px;
+    color: var(--muted-foreground);
+    white-space: nowrap;
+  }
+
+  .kbd {
+    display: inline-flex;
+    height: 1.25rem;
+    align-items: center;
+    background-color: color-mix(in oklab, var(--muted) 60%, transparent);
+    border-radius: calc(var(--radius) * 0.6);
+    padding-inline: 0.375rem;
+    font-family: var(--font-sans);
+    font-size: 11px;
+    color: var(--muted-foreground);
+  }
+
+  .pressable {
+    transition-property: transform;
+    transition-duration: var(--duration-press);
+    transition-timing-function: var(--ease-out);
+  }
+  .pressable:active {
+    transform: scale(0.97);
+  }
+}
+
+.scroll-edge {
+  border-bottom-color: var(--border-subtle);
+}
+@supports (animation-timeline: scroll()) {
+  .scroll-edge {
+    animation: scroll-edge linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0 48px;
+  }
+}
+@keyframes scroll-edge {
+  from {
+    border-bottom-color: transparent;
+  }
+  to {
+    border-bottom-color: var(--border-subtle);
+  }
+}
+
+body:has([data-page-demo]) [data-newsletter-inline]:not([data-page-demo] *) {
+  display: none;
+}
+
+.nav-indicator {
+  will-change: transform;
+  transition:
+    transform var(--duration-slide) var(--ease-out),
+    opacity var(--duration-fast) var(--ease-out);
+}
+
+.segmented-indicator {
+  transition:
+    transform var(--duration-slide) var(--ease-out),
+    width var(--duration-slide) var(--ease-out),
+    opacity var(--duration-fast) var(--ease-out);
+}
+
+.segmented-control[data-fade-end="true"] {
+  mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+}
+.segmented-control[data-fade-start="true"] {
+  mask-image: linear-gradient(to right, transparent, #000 28px);
+}
+.segmented-control[data-fade-start="true"][data-fade-end="true"] {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 28px,
+    #000 calc(100% - 28px),
+    transparent
+  );
+}
+
+.catalogue-enter {
+  animation: catalogue-in 240ms var(--ease-out) both;
+}
+@keyframes catalogue-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-indicator,
+  .segmented-indicator {
+    transition: opacity var(--duration-fast) ease;
+  }
+  .catalogue-enter {
+    animation: snippet-enter var(--duration-base) ease both;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .surface-floating {
+    background-color: var(--muted);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-icon:active,
+  .pressable:active {
+    transform: none;
+  }
+}
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-enter {
+  animation: hero-enter 600ms var(--ease-out) both;
+  animation-delay: calc(var(--enter-index, 0) * 60ms);
+}
+
+@keyframes hero-panel-enter {
+  from {
+    clip-path: inset(0 0 98% 0 round 1rem);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 1rem);
+  }
+}
+
+.hero-panel-enter {
+  animation: hero-panel-enter 1000ms var(--ease-out) both;
+  animation-delay: 60ms;
+}
+
+@keyframes hero-shimmer {
+  from {
+    background-position: 160% 0;
+  }
+  to {
+    background-position: -60% 0;
+  }
+}
+
+.hero-shimmer {
+  background-image: linear-gradient(
+    100deg,
+    transparent 30%,
+    color-mix(in oklab, var(--foreground) 7%, transparent) 50%,
+    transparent 70%
+  );
+  background-size: 220% 100%;
+  animation: hero-shimmer 1.8s ease-in-out infinite;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 700ms var(--ease-out),
+    transform 700ms var(--ease-out);
+}
+
+.reveal[data-in-view] {
+  opacity: 1;
+  transform: none;
+}
+
+.featured-video-card {
+  background-color: color-mix(in oklab, var(--muted) 45%, transparent);
+  transition: background-color 350ms var(--ease-out);
+}
+
+.featured-video-card:hover,
+.featured-video-card:focus-visible {
+  background-color: color-mix(in oklab, var(--muted) 75%, transparent);
+}
+
+.featured-video-thumbnail {
+  filter: grayscale(1);
+  transform: scale(1);
+  transition:
+    filter 500ms var(--ease-out),
+    transform 650ms var(--ease-out);
+}
+
+.featured-video-card:hover .featured-video-thumbnail,
+.featured-video-card:focus-visible .featured-video-thumbnail {
+  filter: grayscale(0);
+  transform: scale(1.025);
+}
+
+.featured-video-card strong {
+  --featured-shimmer-base: color-mix(
+    in oklch,
+    var(--foreground) 52%,
+    var(--background)
+  );
+
+  display: inline-block;
+  white-space: nowrap;
+  color: transparent;
+  background-image: linear-gradient(
+    110deg,
+    var(--featured-shimmer-base) 40%,
+    var(--foreground) 50%,
+    var(--featured-shimmer-base) 60%
+  );
+  background-position: 160% center;
+  background-size: 250% 100%;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-background-clip: text;
+  animation: featured-video-shimmer 9s ease-in-out infinite;
+}
+
+.dark .featured-video-card strong {
+  --featured-shimmer-base: color-mix(
+    in oklch,
+    var(--foreground) 76%,
+    var(--background)
+  );
+}
+
+li:nth-child(2) .featured-video-card strong {
+  animation-delay: -3s;
+}
+
+li:nth-child(3) .featured-video-card strong {
+  animation-delay: -6s;
+}
+
+@keyframes featured-video-shimmer {
+  0% {
+    background-position: 160% center;
+  }
+  65%,
+  100% {
+    background-position: -160% center;
+  }
+}
+
+.featured-video-dialog {
+  opacity: 1;
+  transform: scale(1);
+  transform-origin: center;
+  transition:
+    opacity 300ms var(--ease-out),
+    transform 500ms var(--ease-out);
+}
+
+.featured-video-dialog[data-starting-style] {
+  opacity: 0;
+  transform: scale(0.68);
+}
+
+.featured-video-dialog[data-ending-style] {
+  opacity: 0;
+  transform: scale(0.9);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .featured-video-card,
+  .featured-video-thumbnail,
+  .featured-video-dialog {
+    transition: none;
+  }
+
+  .featured-video-card strong {
+    color: var(--foreground);
+    background: none;
+    -webkit-text-fill-color: currentColor;
+    animation: none;
+  }
+}
+
+@keyframes snippet-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.framework-snippet-enter {
+  animation: snippet-enter 180ms var(--ease-out) both;
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes community-marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.community-horizontal-bend-shell {
+  position: relative;
+  container-type: inline-size;
+  height: 27rem;
+  overflow: hidden;
+}
+
+.community-horizontal-bend {
+  position: absolute !important;
+  top: 50%;
+  left: 50%;
+  width: 27rem;
+  height: 100cqw;
+  transform: translate(-50%, -50%) rotate(-90deg);
+}
+
+.community-horizontal-bend > div,
+.community-horizontal-bend [data-canvasui-content] {
+  overflow: hidden !important;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.community-horizontal-bend > div::-webkit-scrollbar,
+.community-horizontal-bend [data-canvasui-content]::-webkit-scrollbar {
+  display: none;
+}
+
+.community-bend-scroll-spacer {
+  position: relative;
+  width: 100%;
+  height: calc(100% + 200px);
+}
+
+.community-horizontal-bend-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100cqw;
+  height: 23rem;
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.community-marquee {
+  overflow: hidden;
+}
+
+.community-quotes-marquee {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 12%,
+    black 88%,
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 12%,
+    black 88%,
+    transparent
+  );
+}
+
+.community-marquee-track {
+  animation: community-marquee-scroll
+    var(--community-marquee-duration, 80s) linear infinite;
+}
+
+@media (min-width: 48rem) {
+  .community-marquee-track {
+    will-change: transform;
+  }
+}
+
+.community-quotes-scroller {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 1.25rem;
+  padding-inline: 1.25rem;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.community-quotes-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.community-quote-snap {
+  scroll-snap-align: center;
+}
+
+.community-marquee-track[data-direction="reverse"] {
+  animation-direction: reverse;
+}
+
+.community-quote-card {
+  transition: background-color 300ms var(--ease-out);
+}
+
+.community-quote-card:hover,
+.community-quote-card:focus-visible {
+  background-color: color-mix(in oklab, var(--muted) 75%, transparent);
+}
+
+.community-quote-avatar {
+  filter: grayscale(1);
+  transform: scale(1);
+  transition:
+    filter 450ms var(--ease-out),
+    transform 450ms var(--ease-out);
+}
+
+.community-quote-card:hover .community-quote-avatar,
+.community-quote-card:focus-visible .community-quote-avatar {
+  filter: grayscale(0);
+  transform: scale(1.05);
+}
+
+@media (hover: hover) {
+  .community-quotes-marquee:hover .community-marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+.community-quotes-marquee:focus-within .community-marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll var(--marquee-duration, 60s) linear infinite;
+}
+
+.marquee-track:not([data-ready]) {
+  animation-play-state: paused;
+}
+
+.marquee-track:not([data-in-view]) {
+  animation-play-state: paused;
+}
+
+.marquee-track[data-direction="reverse"] {
+  animation-direction: reverse;
+}
+
+@media (hover: hover) {
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+.marquee-track:focus-within {
+  animation-play-state: paused;
+}
+
+@keyframes hiw-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.hiw-progress {
+  transform-origin: left;
+  animation: hiw-progress linear both;
+}
+
+.hiw-phase-enter {
+  animation: snippet-enter 300ms ease-out both;
+}
+
+@keyframes hiw-cursor {
+  0% {
+    transform: translate(-140px, 10px);
+  }
+  45%,
+  60% {
+    transform: translate(38px, -52px);
+  }
+  52% {
+    scale: 0.85;
+  }
+  100% {
+    transform: translate(38px, -52px);
+  }
+}
+
+.hiw-cursor {
+  animation: hiw-cursor 2400ms var(--ease-out) both;
+}
+
+@keyframes hiw-tile-selected {
+  0%,
+  55% {
+    color: var(--muted-foreground);
+    background: color-mix(in oklab, var(--muted) 45%, transparent);
+  }
+  70%,
+  100% {
+    color: var(--foreground);
+    background: color-mix(in oklab, var(--foreground) 10%, transparent);
+  }
+}
+
+.hiw-tile-selected {
+  animation: hiw-tile-selected 2400ms ease both;
+}
+
+@keyframes hiw-type {
+  from {
+    max-width: 0;
+  }
+  to {
+    max-width: var(--hiw-type-width, 60ch);
+  }
+}
+
+.hiw-type {
+  overflow: hidden;
+  animation: hiw-type 1800ms steps(52) 300ms both;
+}
+
+@keyframes hiw-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+.hiw-caret {
+  animation: hiw-caret 900ms step-end infinite;
+}
+
+.hiw-line {
+  animation: snippet-enter 250ms ease-out both;
+}
+
+@keyframes hiw-swap-old {
+  0%,
+  45% {
+    opacity: 1;
+    transform: none;
+  }
+  60%,
+  100% {
+    opacity: 0;
+    transform: translateY(-0.5em);
+  }
+}
+
+@keyframes hiw-swap-new {
+  0%,
+  45% {
+    opacity: 0;
+    transform: translateY(0.5em);
+  }
+  60%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hiw-swap > span {
+  grid-area: 1 / 1;
+}
+
+.hiw-swap-old {
+  animation: hiw-swap-old 2600ms var(--ease-out) both;
+}
+
+.hiw-swap-new {
+  animation: hiw-swap-new 2600ms var(--ease-out) both;
+}
+
+@keyframes hiw-flash-line {
+  0%,
+  40% {
+    background: transparent;
+  }
+  55% {
+    background: color-mix(in oklab, var(--foreground) 8%, transparent);
+  }
+  100% {
+    background: transparent;
+  }
+}
+
+.hiw-flash-line {
+  border-radius: 4px;
+  animation: hiw-flash-line 2600ms ease both;
+}
+
+.landing-rail {
+  z-index: 10;
+  pointer-events: none;
+  width: 1px;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    var(--border-strong) 0 4px,
+    transparent 4px 9px
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 4rem,
+    rgb(0 0 0 / 0.03) 6rem,
+    rgb(0 0 0 / 0.1) 8.5rem,
+    rgb(0 0 0 / 0.24) 11rem,
+    rgb(0 0 0 / 0.45) 13.5rem,
+    rgb(0 0 0 / 0.68) 16rem,
+    rgb(0 0 0 / 0.86) 18.5rem,
+    black 22rem,
+    black calc(100% - 18rem),
+    transparent
+  );
+}
+
+.agents-msg {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 350ms var(--ease-out),
+    transform 350ms var(--ease-out);
+}
+
+.agents-msg[data-shown] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @keyframes hero-enter-fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  .hero-enter {
+    animation: hero-enter-fade 400ms ease both;
+    animation-delay: 0ms;
+  }
+  .hero-panel-enter {
+    animation: hero-enter-fade 400ms ease both;
+    animation-delay: 0ms;
+  }
+  .hero-shimmer {
+    animation: none;
+  }
+  .reveal {
+    transform: none;
+    transition: opacity 300ms ease;
+  }
+  .marquee-track {
+    animation: none;
+  }
+  .community-marquee {
+    overflow-x: auto;
+  }
+  .community-quotes-marquee {
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+  .community-marquee-track {
+    animation: none;
+  }
+  .community-quote-avatar {
+    transition: none;
+  }
+  .community-marquee-track > ul[aria-hidden="true"] {
+    display: none;
+  }
+  .hiw-cursor,
+  .hiw-tile-selected,
+  .hiw-type,
+  .hiw-swap-old,
+  .hiw-swap-new,
+  .hiw-flash-line {
+    animation-duration: 1ms;
+  }
+  .agents-msg {
+    transform: none;
+    transition: opacity 200ms ease;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+.page-enter {
+  animation: page-in 220ms var(--ease-out) both;
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter {
+    animation: none;
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 250ms;
+  animation-timing-function: var(--ease-out);
+}
+
+@layer components {
+  .typeset-docs {
+    --typeset-size: 15px;
+    --typeset-leading: 1.75;
+    --typeset-flow: 1.25em;
+  }
+
+  .typeset-docs :where(h1, h2, h3):not(:where(.not-typeset *)) {
+    font-weight: 500;
+    text-wrap: balance;
+  }
+  .typeset-docs :where(h1):not(:where(.not-typeset *)) {
+    font-size: 1.875rem;
+    line-height: 1.15;
+    letter-spacing: -0.05em;
+  }
+  .typeset-docs :where(h2):not(:where(.not-typeset *)) {
+    font-size: 1.25rem;
+    line-height: 1.4;
+    letter-spacing: -0.025em;
+    margin-block-start: calc(var(--typeset-flow) * 1.8);
+  }
+  .typeset-docs :where(h3):not(:where(.not-typeset *)) {
+    font-size: 1.0625rem;
+    letter-spacing: -0.015em;
+  }
+  .typeset-docs :where(a):not(:where(.not-typeset *)) {
+    text-decoration-color: var(--border-strong);
+    text-underline-offset: 0.2em;
+    transition: text-decoration-color var(--duration-fast) var(--ease-out);
+  }
+  .typeset-docs :where(a:hover):not(:where(.not-typeset *)) {
+    text-decoration-color: currentColor;
+  }
+}
+
+.docs-code pre.shiki {
+  margin: 0;
+  padding: 1rem;
+  background-color: transparent !important;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.docs-code::-webkit-scrollbar {
+  width: 14px;
+  height: 14px;
+}
+.docs-code::-webkit-scrollbar-track,
+.docs-code::-webkit-scrollbar-corner {
+  background: transparent;
+}
+.docs-code::-webkit-scrollbar-thumb {
+  border: 5px solid transparent;
+  border-radius: 999px;
+  background-color: color-mix(
+    in oklab,
+    var(--muted-foreground) 35%,
+    transparent
+  );
+  background-clip: content-box;
+}
+.docs-code::-webkit-scrollbar-thumb:hover {
+  background-color: color-mix(
+    in oklab,
+    var(--muted-foreground) 55%,
+    transparent
+  );
+}
+@supports not selector(::-webkit-scrollbar) {
+  .docs-code {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(
+        in oklab,
+        var(--muted-foreground) 35%,
+        transparent
+      )
+      transparent;
+  }
+}
+@property --fade-top {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+@property --fade-bottom {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+@property --sb-alpha {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+.demo-controls-scroll {
+  transition:
+    --fade-top 0.25s ease,
+    --fade-bottom 0.25s ease,
+    --sb-alpha 0.2s ease;
+  mask-image:
+    linear-gradient(
+      to bottom,
+      rgb(0 0 0 / calc(1 - var(--fade-top))),
+      #000 calc(var(--fade-top) * 36px),
+      #000 calc(100% - var(--fade-bottom) * 36px),
+      rgb(0 0 0 / calc(1 - var(--fade-bottom)))
+    ),
+    linear-gradient(rgb(0 0 0 / var(--sb-alpha)), rgb(0 0 0 / var(--sb-alpha)));
+  mask-size:
+    calc(100% - 10px) 100%,
+    10px 100%;
+  mask-position:
+    0 0,
+    100% 0;
+  mask-repeat: no-repeat;
+}
+.demo-controls-scroll::-webkit-scrollbar {
+  width: 10px;
+}
+.demo-controls-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.demo-controls-scroll::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background-color: color-mix(
+    in oklab,
+    var(--muted-foreground) 35%,
+    transparent
+  );
+  background-clip: content-box;
+}
+.demo-controls-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: color-mix(
+    in oklab,
+    var(--muted-foreground) 55%,
+    transparent
+  );
+}
+@supports not selector(::-webkit-scrollbar) {
+  .demo-controls-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(
+        in oklab,
+        var(--muted-foreground) 35%,
+        transparent
+      )
+      transparent;
+  }
+}
+
+.demo-overlay-thumb {
+  position: fixed;
+  top: 0;
+  right: 3px;
+  z-index: 40;
+  width: 6px;
+  border-radius: 999px;
+  background-color: color-mix(
+    in oklab,
+    var(--muted-foreground) 50%,
+    transparent
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  will-change: transform, opacity;
+}
+
+.docs-sidebar-scroll {
+  --sb-alpha: 0;
+}
+.docs-sidebar-scroll:hover {
+  --sb-alpha: 1;
+}
+.docs-sidebar-scroll::-webkit-scrollbar-track {
+  margin-block: 6px 16px;
+}
+
+.docs-code code {
+  font-family: var(--font-mono);
+}
+.docs-code .shiki,
+.docs-code .shiki span {
+  color: var(--shiki-light);
+}
+.dark .docs-code .shiki,
+.dark .docs-code .shiki span {
+  color: var(--shiki-dark);
+}
+.docs-code .shiki .s {
+  --shiki-light: #0a0a0a;
+  --shiki-dark: #fafafa;
+}
+.docs-code .shiki .m {
+  --shiki-light: #737373;
+  --shiki-dark: #8a8a8a;
+}
+.docs-code .shiki .f {
+  --shiki-light: #a3a3a3;
+  --shiki-dark: #595959;
+}
+
+@keyframes newsletter-panel-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.newsletter-panel-enter {
+  animation: newsletter-panel-enter 420ms var(--ease-drawer) 700ms
+    both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .newsletter-panel-enter {
+    animation: none;
+  }
+}
+
+@keyframes newsletter-nav-enter {
+  from {
+    opacity: 0;
+    width: 0;
+    margin-right: -0.5rem;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    width: 2rem;
+    margin-right: 0;
+    transform: scale(1);
+  }
+}
+
+.newsletter-nav-enter {
+  animation: newsletter-nav-enter var(--duration-slide) var(--ease-drawer);
+}
+
+@keyframes newsletter-nav-exit {
+  from {
+    opacity: 1;
+    width: 2rem;
+    margin-right: 0;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    width: 0;
+    margin-right: -0.5rem;
+    transform: scale(0.6);
+  }
+}
+
+.newsletter-nav-exit {
+  animation: newsletter-nav-exit var(--duration-slide) var(--ease-drawer) both;
+}
+
+@keyframes newsletter-panel-reopen {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.newsletter-panel-reopen {
+  animation: newsletter-panel-reopen 300ms var(--ease-drawer);
+}
+
+@keyframes newsletter-nav-flash {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  20%,
+  60% {
+    opacity: 0.15;
+  }
+  40%,
+  80% {
+    opacity: 1;
+  }
+}
+
+.newsletter-nav-flash {
+  animation: newsletter-nav-flash 760ms ease-in-out 300ms both;
+}
+
+@keyframes newsletter-nav-pulse {
+  from {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--ring) 55%, transparent);
+  }
+  to {
+    box-shadow: 0 0 0 9px transparent;
+  }
+}
+
+.newsletter-nav-pulse {
+  animation: newsletter-nav-pulse 380ms ease-out 300ms 2 both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .newsletter-nav-enter,
+  .newsletter-nav-exit,
+  .newsletter-nav-flash,
+  .newsletter-nav-pulse,
+  .newsletter-panel-reopen {
+    animation: none;
+  }
+}
+

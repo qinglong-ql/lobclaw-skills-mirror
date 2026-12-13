@@ -1,0 +1,41 @@
+// Optional third-party model brokers. RAPTOR ships with no brokers enabled.
+// Native providers work without an entry here. Do not put API keys in this file.
+// We do not accept submissions adding services to this registry. Add brokers
+// locally using the instructions below.
+//
+// Quick start (no Python changes or service-list contribution needed):
+// 1. Add your broker to the array below; replace the example HTTPS origin/path.
+// 2. Export EXAMPLEBROKER_API_KEY (derived from the broker name), or supply the
+//    key through the existing operator-owned models.json credential mechanism.
+// 3. Select it in models.json:
+//      {"models": [{"provider": "examplebroker", "model": "vendor/model-id"}]}
+// 4. Restart RAPTOR. Registration alone does not change model selection.
+//
+// Uncomment and adapt the sample inside brokers below to opt in.
+// Separate multiple entries with commas; ordinary JSON syntax still applies.
+//
+// Required: name = unique lowercase route name (letters/digits/underscores,
+// starting with a letter); upstream_base_url = bare HTTPS origin, with NO
+// credentials/path/query/fragment/trailing slash; api_path = API root such as
+// /v1, /api/v1 or /openai/v1 (empty string is allowed).
+// Optional defaults: protocol="openai", auth_scheme="Bearer",
+// credential_suffix="API_KEY". auth_scheme also accepts "Token";
+// credential_suffix also accepts "API_TOKEN". They are independent:
+// credential variable = <UPPERCASE_NAME>_<credential_suffix>.
+// protocol="http" enables raw dispatcher forwarding, not an OpenAI SDK adapter.
+//
+// Native provider names and Python-owned credential names are reserved.
+// Broker keys stay in the parent dispatcher; workers have no direct fallback.
+// This is trusted installation configuration, never a scanned-project file.
+// Endpoint changes redirect credentials: use only the broker you intend.
+// Full instructions and troubleshooting: docs/model-brokers.md.
+{
+  "version": 1,
+  "brokers": [
+    // {
+    //   "name": "examplebroker",
+    //   "upstream_base_url": "https://api.example.invalid",
+    //   "api_path": "/v1"
+    // }
+  ]
+}

@@ -1,0 +1,31 @@
+rules:
+  # ---------------------------------------------------------------------------
+  # Java / Kotlin — MAC computed on plaintext while also encrypting it.
+  # CWE-353 / CWE-310: the MAC must cover the ciphertext, not the plaintext.
+  #
+  # NOTE: A companion "mac-after-decrypt" rule was removed because
+  # Cipher.doFinal is used for both encryption and decryption, making it
+  # impossible to distinguish Decrypt-then-MAC (bad) from Encrypt-then-MAC
+  # (correct) without type/mode information.  That rule had a structural FP
+  # on every correct Encrypt-then-MAC call site.
+  # ---------------------------------------------------------------------------
+  - id: raptor.crypto.flow.mac-on-plaintext-after-encrypt.java
+    message: >-
+      Candidate: two doFinal calls use the same input expression. Review
+      receiver types, cipher direction, input changes and the surrounding
+      authentication protocol. If encryption and a separate MAC cover the
+      plaintext, review whether Encrypt-then-MAC of ciphertext is required.
+    languages: [java, kotlin]
+    severity: HIGH
+    pattern-either:
+      - pattern: |
+          $T1 $CT = $CIPHER.doFinal($PT);
+          ...
+          $MAC.doFinal($PT);
+      - pattern: |
+          $T1 $CT = $CIPHER.doFinal($PT);
+          ...
+          $T2 $TAG = $MAC.doFinal($PT);
+    metadata:
+      cwe: ["CWE-353","CWE-310"]
+      asvs: ["V3.11"]

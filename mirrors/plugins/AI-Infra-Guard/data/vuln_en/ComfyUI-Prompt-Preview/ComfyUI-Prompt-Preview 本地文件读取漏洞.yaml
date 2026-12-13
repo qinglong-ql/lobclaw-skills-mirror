@@ -1,0 +1,11 @@
+info:
+  name: ComfyUI-Prompt-Preview
+  cve: ComfyUI-Prompt-Preview local file read
+  summary: ""
+  details: |+
+    Found by Tencent Zhuque Lab: ComfyUI-Prompt-Preview has a local file read vulnerability. The vulnerability is currently an internal 0day.
+  cvss:
+  severity: HIGH
+rule: ""
+references:
+  - ""

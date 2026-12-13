@@ -1,0 +1,1064 @@
+#!/usr/bin/env -S python3 -I
+# ruff: noqa: RUF100, I001
+# (preamble protection; see .github/tests/test_libexec_marker_coverage.py)
+"""Coverage query and update tool.
+
+Usage:
+  raptor-coverage-summary [<dir>] [--detailed]          Show coverage summary
+  raptor-coverage-summary [<dir>] --store               Show persistent-store view
+                                                        (category/depth + LLM-review gap)
+  raptor-coverage-summary [<dir>] --gaps                List unreviewed items
+  raptor-coverage-summary [<dir>] --mark <file:item>    Mark item(s) as reviewed
+  raptor-coverage-summary [<dir>] --mark-file <json>    Mark functions from JSON file
+  raptor-coverage-summary [<dir>] --mark ... --map-grade  Record map-phase
+      examination instead of review: writes the `understand` coverage
+      record (llm category, scanned depth). Map-grade marks NEVER
+      suppress review gaps and are never journaled as review
+      assertions — reading a function while building a context map is
+      not a security review of it. Use from /understand --map and any
+      other mapping/context phase. Enforced mechanically: unless the
+      invocation context earns the strict operator grant (interactive
+      terminal, inherited session, NO dispatch environment marker,
+      shell-rooted ancestry), a plain --mark demotes to map-grade
+      with a notice — review-grade marks are operator-tier, and
+      readers grant journaled marks review weight only under the
+      operator stamp. Every dispatch route to this CLI carries an
+      environment marker, so no live context reaches the grant:
+      review verdicts belong in libexec/raptor-audit record
+      (evidence-gated), durable operator assertions in /annotate.
+  raptor-coverage-summary [<dir>] --unmark <file:item>  Remove item from reviewed
+  raptor-coverage-summary [<dir>] --import <path>       Ingest external runtime
+      [--format gcov|lcov|coverage.py] [--tool <label>] coverage (gcov/lcov/
+                                                        coverage.py) into the store
+  raptor-coverage-summary [<dir>] --scanners            Per-scanner overlay view:
+                                                        which functions each external
+                                                        scanner analyzed, the
+                                                        intersection with LLM review,
+                                                        and the scanner-only residual
+  raptor-coverage-summary [<dir>] --residual            Items analyzed by NO lane
+                                                        (zero coverage of any grade)
+  raptor-coverage-summary --project-scan <scan-dir>     Retroactively project an
+                                                        external scanner's analyzed
+                                                        units (e.g. a failed or
+                                                        pre-overlay openant_scan dir)
+                                                        into its run's coverage
+                                                        records (best-effort)
+
+If <dir> is omitted, uses the active project.
+Accepts: project output dir, run dir, target path, or project name.
+"""
+# ─── interpreter-isolation guard (do not import; inline by design) ───
+# fmt: off
+# This launcher is an authority/consent surface: its checks
+# (invocation context, operator-approved records) run in-process,
+# and interpreter-startup hooks run BEFORE this file's first line —
+# a PYTHONPATH sitecustomize, or a .pth/usercustomize.py in the
+# user site, the latter with ZERO environment variables set — so a
+# hook can monkeypatch those checks (demonstrated against
+# detect_invocation_context). Isolated mode closes both at the
+# interpreter level: -I ignores PYTHON* variables and never enables
+# the user site, so on the shebang route (env -S python3 -I)
+# neither hook shape ever loads. This re-exec extends the closure
+# to every other route (`python3 <script>`): execv replaces the
+# process in place — same pid, fds, controlling terminal, session
+# and parent chain, so TTY and ancestry gates observe the unchanged
+# invocation context — and cannot loop, because the re-execed
+# interpreter's sys.flags.isolated is 1. __main__-gated: importing
+# this file never re-execs the importer. Honest bound
+# (docs/security.md): on the `python3 <script>` route the hook has
+# ALREADY run when this guard fires, so a hook written against the
+# guard itself can neuter it; the shebang route is isolated from
+# the first instruction, and same-user writes to RAPTOR's own files
+# or the interpreter's startup surface remain the trust edge. Repo
+# imports still work under -I: the sys.path setup below is
+# Path(__file__)-relative, never PYTHONPATH-derived.
+import os  # noqa: E402
+import sys  # noqa: E402
+if __name__ == "__main__" and not sys.flags.isolated:
+    os.execv(
+        sys.executable,
+        [sys.executable, "-I", os.path.abspath(__file__), *sys.argv[1:]],
+    )
+    # execv does not return; reached only if a startup hook neutered
+    # it in this unisolated interpreter — refuse to run the authority
+    # checks on hooked code.
+    raise SystemExit(97)
+# fmt: on
+# ─── end interpreter-isolation guard ─────────────────────────────────
+
+import sys
+from pathlib import Path
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
+
+# ─── trust-marker check (do not import; inline by design) ───
+# fmt: off
+import os  # noqa: E402
+if not (os.environ.get("CLAUDECODE")
+        or os.environ.get("_RAPTOR_TRUSTED")):
+    sys.stderr.write(
+        f"{sys.argv[0]}: internal dispatch script.\n"
+        "  Run via 'bin/raptor' instead.\n"
+        "  Tests / power users: set _RAPTOR_TRUSTED=1 to bypass.\n"
+    )
+    sys.exit(2)
+# fmt: on
+# ─── end trust-marker check ─────────────────────────────────
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import core.startup.process_init  # noqa: E402,F401
+from core.security.log_sanitisation import sanitise_for_terminal as _sft  # noqa: E402
+
+# Run-dir / operator JSON reads share the 64MB artifact ceiling the
+# sibling raptor-review applies to the same files — an unbounded read
+# of a corrupt or hostile-influenced artifact is an OOM lever.
+_MAX_ARTIFACT_BYTES = 64 * 1024 * 1024
+
+import logging  # noqa: E402
+
+from core.security.log_sanitisation import escape_nonprintable  # noqa: E402
+
+logger = logging.getLogger(__name__)
+
+
+def _tprint(text: object, *, preserve_newlines: bool = True,
+            **kwargs) -> None:
+    """print() with control/bidi escaping for target-derived text.
+
+    File and function names come from the SCANNED target's
+    checklist/coverage records — a hostile repo controls those bytes
+    (incl. raw ESC/OSC), and this script prints straight to the
+    operator's terminal.
+
+    ``preserve_newlines`` defaults to True for the multi-line report
+    blocks; one-record-per-line call sites pass False so an embedded
+    newline in a name cannot forge extra records (it prints as
+    ``\\x0a`` instead)."""
+    print(escape_nonprintable(str(text),
+                              preserve_newlines=preserve_newlines),
+          **kwargs)
+
+
+def _is_project_dir(d: Path) -> bool:
+    if not (d / "checklist.json").exists():
+        return False
+    for child in d.iterdir():
+        if child.is_dir() and (child / ".raptor-run.json").exists():
+            return True
+    return False
+
+
+def _is_run_dir(d: Path) -> bool:
+    """Run-dir discriminator.
+
+    Pre-fix the predicate matched any directory with EITHER
+    `.raptor-run.json` OR `checklist.json` — but `checklist.json`
+    is ALSO present in project directories (project-level
+    checklist). The bug was masked at the call site by check
+    order: `_is_project_dir(d)` is tested FIRST in
+    `_resolve_dir`, so a project dir was correctly classified
+    despite this predicate claiming True.
+
+    "Saved by check order" is fragile — any future caller that
+    skips the project-dir check (or reorders) hits the
+    misclassification. Tighten the predicate to require the
+    run-specific marker (`.raptor-run.json`) AND the absence of
+    a project-level marker. `checklist.json` alone is no longer
+    sufficient because it's ambiguous between project and run
+    dirs.
+    """
+    if not (d / ".raptor-run.json").exists():
+        return False
+    # Negative check: project-dir marker should NOT be present.
+    # `_is_project_dir` is the canonical project-dir check; if
+    # the dir has both markers, it's a project dir, not a run.
+    if _is_project_dir(d):
+        return False
+    return True
+
+
+def _resolve_dir(path_arg: str):
+    """Resolve to (Project, None) or (None, run_dir) or (None, None)."""
+    from core.project.project import Project, ProjectManager
+
+    target_dir = Path(path_arg).resolve()
+
+    if target_dir.exists() and _is_project_dir(target_dir):
+        return Project(name="", target="", output_dir=str(target_dir)), None
+
+    if target_dir.exists() and _is_run_dir(target_dir):
+        return None, target_dir
+
+    # Try project name
+    try:
+        mgr = ProjectManager()
+        p = mgr.load(path_arg)
+        if p:
+            return p, None
+    except Exception as exc:
+        logger.debug("project load failed for %s: %s", path_arg, exc)
+
+    # Try target path → project
+    try:
+        mgr = ProjectManager()
+        project = mgr.find_project_for_target(str(target_dir))
+        if project:
+            return project, None
+    except Exception as exc:
+        logger.debug("find_project_for_target failed: %s", exc)
+
+    if target_dir.exists():
+        return None, None
+    return None, None
+
+
+def _resolve_active_project():
+    try:
+        from core.project.project import ProjectManager
+        mgr = ProjectManager()
+        name = mgr.get_active()
+        if name:
+            return mgr.load(name)
+    except Exception as exc:
+        logger.debug("active project resolution failed: %s", exc)
+    return None
+
+
+def _store_inputs(args):
+    """Resolve (checklist, run_dirs, store_path, annotations_base)."""
+
+    project = run_dir = None
+    if args:
+        project, run_dir = _resolve_dir(args[0])
+        if not project and not run_dir:
+            d = Path(args[0])
+            if d.exists():
+                run_dir = d
+    else:
+        project = _resolve_active_project()
+
+    if project:
+        base = Path(project.output_dir)
+        try:
+            run_dirs = list(project.get_run_dirs(sweep=False))
+        except Exception:
+            run_dirs = []
+        from core.inventory import read_checklist
+        return (read_checklist(base) or None, run_dirs,
+                base / "coverage.json", base / "annotations")
+    if run_dir:
+        from core.inventory import read_checklist
+        return (read_checklist(run_dir) or None, [run_dir],
+                run_dir / "coverage.json", run_dir / "annotations")
+    return None, [], None, None
+
+
+def _cmd_project_scan(scan_dir_arg: str) -> None:
+    """Retroactively project an external scanner's analyzed units.
+
+    The in-band wiring projects after every scan (success AND
+    hard-failure), but runs that predate the overlay — or whose
+    projection itself failed — still hold paid scan artifacts. This
+    surface re-runs the projection over an existing scan dir; the
+    record lands in the scan dir's PARENT run dir (the parent-owned
+    top level), target provenance backfilled from the run's own
+    metadata. Best-effort like the wiring: a failure reports and
+    exits non-zero, mutating nothing.
+    """
+    scan_dir = Path(scan_dir_arg).resolve()
+    if not scan_dir.is_dir():
+        print(f"ERROR: scan dir not found: {_sft(str(scan_dir), max_len=300)}",
+              file=sys.stderr)
+        sys.exit(1)
+    run_dir = scan_dir.parent
+    try:
+        from packages.openant.coverage import project_scan_coverage
+        line = project_scan_coverage(run_dir, scan_dir)
+    except Exception as exc:  # noqa: BLE001 — operator surface: report, never traceback
+        print(f"ERROR: projection failed: {_sft(str(exc), max_len=300)}",
+              file=sys.stderr)
+        sys.exit(1)
+    if line is None:
+        print("Nothing to project: no analyzed units found in "
+              f"{_sft(str(scan_dir), max_len=300)}")
+        return
+    _tprint(line)
+    print(f"Record written to {run_dir / 'coverage-openant.json'}")
+
+
+def _cmd_gaps(view):
+    """Print the LLM-review gap — reviewable units (function/top_level) with no
+    LLM review. Globals/macros/typedefs/glue are excluded by design."""
+    if not view:
+        print("No coverage data.")
+        return
+    gaps = view.get("llm_gap_functions", [])
+    if not gaps:
+        print("All reviewable items examined by an LLM.")
+        return
+    print(f"{len(gaps)} item{'s' if len(gaps) != 1 else ''} with no LLM review:")
+    for g in gaps:
+        # One gap per line: a newline embedded in a hostile name must
+        # not mint fake gap records (or fake "all examined" lines).
+        _tprint(f"  {g['file']}:{g['function']}", preserve_newlines=False)
+
+
+def _mark_model() -> str:
+    """Provenance value for --mark/--unmark journal rows.
+
+    "operator" only when the invocation context earns operator grade
+    under the mark path's strict discipline
+    (``core.annotations.provenance.live_context_grants_operator`` —
+    interactive TTY, inherited session, NO dispatch environment
+    marker, shell-rooted un-orphaned ancestry free of agent-binary
+    comms). Readers key review-grade weight on this stamp
+    (``is_agent_mark``): an agent-minted assertion in the durable
+    project index must never be indistinguishable from an operator's.
+    See the helper's tier statement: the check is heuristic against a
+    determined same-user process; what it guarantees is that stock
+    laundering shapes demote and every grant is auditable (the full
+    context rides the journaled row body via
+    :func:`_mark_context_note`).
+    """
+    from core.annotations.provenance import live_context_grants_operator
+    return "operator" if live_context_grants_operator() else "agent-mark"
+
+
+def _mark_context_note() -> str:
+    """The invocation context serialized for the journaled row BODY.
+
+    The /annotate guarantee — no silent forgery, the context is
+    recorded — must hold for marks too. The facts ride an EXISTING
+    MAC-covered free-form field because an ADDITIVE row field breaks
+    at older readers: their dataclass round-trip drops the unknown
+    field before recomputing the MAC, demoting the row to the
+    tampered/unstamped tier (measured, not assumed). Values are
+    locally derived (fd names, sid shape, env markers, /proc comm
+    names) but comm names are process-chosen — non-printables are
+    escaped and each value bounded before persisting.
+    """
+    import re as _re
+
+    from core.annotations.provenance import detect_invocation_context
+
+    def _scrub(v: str) -> str:
+        return _re.sub(r"[^\x20-\x7e]", "?", str(v))[:120]
+
+    ctx = detect_invocation_context()
+    facts = " ".join(f"{k}={_scrub(v)}" for k, v in sorted(ctx.items()))
+    return f"[mark-context] {facts}"
+
+
+def _journal_marks(run_dir, marked, verdict_by_key):
+    """Journal marks as review assertions so they are durable and
+    hash-aware.
+
+    The run-local journal retains operator provenance for gap computation;
+    the coverage-llm.json projection alone cannot establish it. A project
+    index additionally retains marks across runs. Standalone runs use their
+    own checklist and journal without creating a project index. Without
+    either checklist, keep the record-only behaviour.
+
+    Returns the number of entries journaled.
+    """
+    project_dir = run_dir.parent
+    project_backed = (project_dir / "checklist.json").exists()
+    checklist_dir = project_dir if project_backed else run_dir
+    if not (checklist_dir / "checklist.json").exists():
+        return 0
+    try:
+        from core.audit.record import _compute_hash  # collector's exact algorithm
+        from core.coverage.journal import (
+            ReviewJournalEntry,
+            append_entry,
+            merge_into_index,
+            now_iso,
+            resolved_run_id,
+        )
+        from core.inventory import read_checklist
+
+        checklist = read_checklist(checklist_dir)
+        target = checklist.get("target_path") or ""
+        ranges = {}
+        for f in checklist.get("files", []):
+            # Key-presence semantics, same as _checklist_item_keys and the
+            # store fold: an `items` key — even an empty list — supersedes
+            # legacy `functions`. A truthiness fallback here would journal
+            # line ranges from `functions` entries the fold never credits.
+            for it in f.get("items", f.get("functions", [])) or []:
+                if it.get("name"):
+                    ranges[(f.get("path"), it["name"])] = (
+                        it.get("line_start") or 0, it.get("line_end"),
+                    )
+        valid_keys = _checklist_item_keys(checklist)
+        context_note = _mark_context_note()
+        journaled = 0
+        for file_path, func_name in marked:
+            if valid_keys is not None and (file_path, func_name) not in valid_keys:
+                continue
+            if not project_backed and (file_path, func_name) not in ranges:
+                continue
+            lo, hi = ranges.get((file_path, func_name), (0, None))
+            source_hash = ""
+            if target and lo:
+                source_hash = _compute_hash(
+                    Path(target), file_path, lo, hi,
+                ) or ""
+            # Resolved basename, never the raw spelling: a relative
+            # run_dir ("." from inside the run dir) has name == "" —
+            # the row would carry no attribution (see resolved_run_id).
+            append_entry(run_dir, ReviewJournalEntry(
+                ts=now_iso(), run_id=resolved_run_id(run_dir),
+                file=file_path, function=func_name,
+                verdict=verdict_by_key.get(
+                    (file_path, func_name), "clean"),
+                source_hash=source_hash,
+                line_start=lo, line_end=hi,
+                body=context_note,
+                model=_mark_model(), producer="mark",
+            ))
+            journaled += 1
+        return merge_into_index(project_dir, run_dir) if project_backed else journaled
+    except Exception as exc:  # noqa: BLE001 — journaling is additive
+        print(f"WARNING: mark journaling skipped: {_sft(str(exc), max_len=300)}", file=sys.stderr)
+        return 0
+
+
+def _load_run_checklist(run_dir: Path) -> dict | None:
+    """The checklist from the run dir, else its project parent."""
+    from core.inventory import read_checklist
+
+    for base in (run_dir, run_dir.parent):
+        checklist = read_checklist(base)
+        if checklist:
+            return checklist
+    return None
+
+
+def _checklist_item_keys(checklist: dict) -> set[tuple[str, str]] | None:
+    """(file, item-name) pairs from the inventory, or None when it yields
+    no file inventory. A known empty inventory accepts no item marks."""
+    keys: set[tuple[str, str]] = set()
+    ambiguous: set[tuple[str, str]] = set()
+    observed = False
+    for f in checklist.get("files", []) or []:
+        if not isinstance(f, dict) or not f.get("path"):
+            continue
+        # Same key-presence semantics as the store fold: an `items` key,
+        # even an empty list, supersedes legacy `functions` — the gate
+        # must accept exactly what the fold would credit.
+        for it in f.get("items", f.get("functions", [])) or []:
+            if isinstance(it, dict) and it.get("name"):
+                observed = True
+                key = (f["path"], it["name"])
+                if key in keys:
+                    ambiguous.add(key)
+                keys.add(key)
+    if ambiguous:
+        _tprint(f"WARNING: {len(ambiguous)} ambiguous inventory item identities; "
+                "rebuild the checklist and use its scoped names before marking.", file=sys.stderr)
+    return keys - ambiguous if observed or "files" in checklist else None
+
+
+def _build_path_normaliser(
+    run_dir: Path,
+) -> "tuple[set[tuple[str, str]] | None, Callable[[str], str] | None]":
+    """(valid_keys, normalise_path) for the run's checklist.
+
+    Operators spell paths the way tools do (absolute, ./-prefixed,
+    relative to another root) while the inventory keys on
+    target-relative paths. The store importer resolves
+    functions_analysed entries through _to_inventory_path; mark AND
+    unmark must accept exactly the spellings the fold would credit and
+    resolve to the stored key so the join lands. Returns (None, None)
+    when the checklist yields no keys (nothing to normalise against).
+    """
+    checklist = _load_run_checklist(run_dir)
+    if not checklist:
+        return None, None
+    valid_keys = _checklist_item_keys(checklist)
+    if valid_keys is None:
+        return None, None
+    from core.coverage.importer import _inventory_paths, _to_inventory_path
+    from core.coverage.summary import _inventory_name_index
+    inv_paths = _inventory_paths(checklist)
+    inv_index = _inventory_name_index(inv_paths)
+
+    def normalise_path(p: str) -> str:
+        return _to_inventory_path(p, inv_paths, inv_index)
+
+    return valid_keys, normalise_path
+
+
+def _split_item_target(target, valid_keys, normalise_path):
+    """Resolve the separator against inventory identities, including colons.
+
+    Neither qualified symbols nor colon-bearing file paths may acquire a
+    different target because a fixed first/last-colon heuristic guessed wrong.
+    """
+    if valid_keys is not None:
+        matches = set()
+        for position, character in enumerate(target):
+            if character != ":":
+                continue
+            file, name = target[:position], target[position + 1:]
+            key = (normalise_path(file) if normalise_path else file, name)
+            if key in valid_keys:
+                matches.add(key)
+        if len(matches) == 1:
+            return matches.pop()
+        if len(matches) > 1:
+            return None
+    return tuple(target.rsplit(":", 1)) if ":" in target else None
+
+
+def _cmd_mark(mark_targets: list, run_dir: Path | None,
+              statuses: dict[tuple[str, str], str] | None = None,
+              map_grade: bool = False) -> None:
+    """Mark items as reviewed in the coverage record.
+
+    ``map_grade`` switches the write to the ``understand`` coverage
+    record (llm category, SCANNED depth — the registry's map/read
+    bucket). Map-phase examination must never earn review credit:
+    the review-grade ``llm`` record's ``functions_analysed`` entries
+    suppress gaps in ``compute_gaps``/the coverage store, so a
+    context-map pass recording there silently excluded every function
+    it touched from the review plan — those functions were then never
+    LLM-reviewed and invisible in the report. Map-grade marks keep
+    the examination visible (/project coverage, prioritisation) while
+    leaving the functions in the review gap; they are also never
+    journaled as review assertions (a journaled mark carries a
+    verdict, and a map pass renders none).
+    """
+    if not run_dir:
+        print("ERROR: cannot determine run directory for --mark.", file=sys.stderr)
+        print("Specify a run directory explicitly.", file=sys.stderr)
+        sys.exit(1)
+
+    # Dispatch-level grade enforcement: a review-grade mark is an
+    # OPERATOR assertion (the /annotate authority rule — agent
+    # assertions are hint-tier). The instruction files already demand
+    # --map-grade from mapping/context phases, but doctrine alone let
+    # any non-interactive session self-grant review credit through
+    # the plain form — both the journal channel and the run-local
+    # coverage-llm.json record (which carries no provenance the
+    # readers could later demote on). Demote here, at the single
+    # write chokepoint, instead: the marks land as map-grade
+    # examination evidence, visibly.
+    if not map_grade and _mark_model() != "operator":
+        map_grade = True
+        print(
+            "NOTICE: non-interactive invocation context — review-grade "
+            "marks are operator-tier. Recording as map-grade "
+            "examination evidence instead (functions stay in the "
+            "review gap). Reviewed verdicts belong in the "
+            "evidence-gated channel: libexec/raptor-audit record."
+        )
+        if statuses:
+            print(
+                "NOTICE: per-entry statuses dropped with the demotion "
+                "— verdict-bearing review rows come from an evidence-"
+                "gated review (libexec/raptor-audit record) or an "
+                "operator terminal.",
+                file=sys.stderr,
+            )
+            statuses = {}
+
+    from core.coverage.store import coverage_store_lock
+
+    # RMW under the cross-process lock: the same record is
+    # load->mutate->saved by a live run's completion snapshot;
+    # unlocked, a racing mark/unmark and run completion
+    # last-writer-wins and one side's update is silently lost
+    # (the import path already takes this lock).
+    from core.coverage.record import load_records, write_record
+
+    # Review-grade marks land on the ``llm`` record (analysed depth —
+    # suppresses gaps); map-grade marks land on the ``understand``
+    # record (scanned depth — examination evidence only, never review
+    # credit; the registry and both gap consumers already grade the
+    # label that way).
+    tool_label = "understand" if map_grade else "llm"
+    with coverage_store_lock(Path(run_dir) / f"coverage-{tool_label}.json"):
+        # Load existing record for this tool label or create new
+        records = load_records(run_dir)
+        llm_record = None
+        for r in records:
+            if r.get("tool") == tool_label:
+                llm_record = r
+                break
+
+        if not llm_record:
+            from datetime import datetime, timezone
+            llm_record = {
+                "tool": tool_label,
+                "timestamp": datetime.now(timezone.utc).isoformat(),
+                "files_examined": [],
+                "functions_analysed": [],
+            }
+
+        existing_rows = {
+            (fa.get("file"), fa.get("function")): fa
+            for fa in llm_record.get("functions_analysed", [])
+            if isinstance(fa, dict)
+        }
+        existing_funcs = set(existing_rows)
+
+        # Validate marks against the inventory: a mark naming a nonexistent
+        # (file, item) pair must not record phantom review credit — the store
+        # and journal folds join on the checklist, so a phantom entry claims
+        # coverage no gap query can ever surface or withdraw.
+        valid_keys, normalise_path = _build_path_normaliser(run_dir)
+
+        statuses = dict(statuses or {})
+        added = 0
+        marked = []
+        unmatched = []
+        for target in mark_targets:
+            # --mark-file passes structured (file, item) pairs so item names
+            # containing ':' (e.g. C++ qualified names) survive intact; the
+            # CLI --mark form stays a 'file:item' string.
+            if isinstance(target, tuple):
+                file_path, func_name = target
+            else:
+                if ":" not in target:
+                    _tprint(f"WARNING: skipping '{target}' (expected file:function)",
+                            preserve_newlines=False, file=sys.stderr)
+                    continue
+                parsed = _split_item_target(target, valid_keys, normalise_path)
+                if parsed is None:
+                    unmatched.append((target, "<ambiguous>"))
+                    continue
+                file_path, func_name = parsed
+            if normalise_path is not None:
+                raw_key = (file_path, func_name)
+                file_path = normalise_path(file_path)
+                if raw_key in statuses:
+                    statuses.setdefault((file_path, func_name), statuses[raw_key])
+            if valid_keys is not None and (file_path, func_name) not in valid_keys:
+                unmatched.append((file_path, func_name))
+                continue
+            if (file_path, func_name) not in existing_funcs:
+                # Stamp at creation, tool-bound (map-grade marks mint
+                # under "understand" and never verify as review
+                # credit). Unrelated rows already in the record are
+                # copied verbatim above — this RMW never blanket
+                # re-stamps them, so a row planted in the on-disk
+                # record stays unstamped through marks of OTHER
+                # functions.
+                from core.coverage import journal_mac
+                new_row = {"file": file_path, "function": func_name}
+                token = journal_mac.mint_coverage_row(new_row, tool_label)
+                if token:
+                    new_row[journal_mac.TOKEN_KEY] = token
+                llm_record.setdefault("functions_analysed", []).append(new_row)
+                existing_funcs.add((file_path, func_name))
+                marked.append((file_path, func_name))
+                added += 1
+            else:
+                # The pair already has a row. If that row verifies,
+                # the mark is a genuine no-op. If it does NOT verify
+                # (planted in the writable record, or pre-MAC legacy),
+                # the operator is asserting the review NOW — replace
+                # the row's fields with the operator's and re-mint,
+                # instead of silently no-oping and leaving the operator
+                # believing their mark took effect while the row stays
+                # unstamped (refused by the store gate). Only the
+                # exact (file, function) the operator named is touched.
+                from core.coverage import journal_mac
+                row = existing_rows[(file_path, func_name)]
+                if (journal_mac.coverage_row_provenance(row, tool_label)
+                        != journal_mac.ROW_VERIFIED):
+                    fresh = {"file": file_path, "function": func_name}
+                    token = journal_mac.mint_coverage_row(fresh, tool_label)
+                    if token:
+                        fresh[journal_mac.TOKEN_KEY] = token
+                    row.clear()
+                    row.update(fresh)
+                    marked.append((file_path, func_name))
+                    added += 1
+        for file_path, func_name in unmatched:
+            _tprint(f"WARNING: no checklist item matches "
+                    f"{file_path}:{func_name} — not marked",
+                    preserve_newlines=False, file=sys.stderr)
+        # Marking a function records function-level review only — it must NOT add
+        # the file to files_examined (which is the whole-file "tool scanned this
+        # file" signal; the store would otherwise mark the entire file reviewed).
+        write_record(run_dir, llm_record, tool_name=tool_label)
+    # Map-grade marks never journal: a journal entry is a review
+    # assertion with a verdict, and the map phase renders none — a
+    # journaled default-clean row would suppress gaps cross-run, the
+    # exact exclusion this grade exists to prevent.
+    journaled = 0 if map_grade else _journal_marks(run_dir, marked, statuses or {})
+    journal_home = "project index" if (run_dir.parent / "checklist.json").exists() else "run journal"
+    durable = f" (journaled to {journal_home})" if journaled else ""
+    skipped = f" ({len(unmatched)} unmatched)" if unmatched else ""
+    verb = "examined (map-grade)" if map_grade else "reviewed"
+    print(f"Marked {added} item{'s' if added != 1 else ''} "
+          f"as {verb}{skipped} in {run_dir.name}{durable}")
+
+
+def _cmd_unmark(unmark_targets, run_dir, map_grade: bool = False):
+    """Remove functions from the LLM coverage record.
+
+    ``map_grade`` targets the ``understand`` record instead (the
+    map-grade mark channel) — symmetric with ``_cmd_mark``.
+    """
+    if not run_dir:
+        print("ERROR: cannot determine run directory for --unmark.", file=sys.stderr)
+        sys.exit(1)
+
+    from core.coverage.store import coverage_store_lock
+
+    # RMW under the cross-process lock: the same record is
+    # load->mutate->saved by a live run's completion snapshot;
+    # unlocked, a racing mark/unmark and run completion
+    # last-writer-wins and one side's update is silently lost
+    # (the import path already takes this lock).
+    from core.coverage.record import load_records, write_record
+
+    tool_label = "understand" if map_grade else "llm"
+    with coverage_store_lock(Path(run_dir) / f"coverage-{tool_label}.json"):
+        records = load_records(run_dir)
+        llm_record = None
+        for r in records:
+            if r.get("tool") == tool_label:
+                llm_record = r
+                break
+
+        if not llm_record:
+            print(f"No {'understand' if map_grade else 'LLM'} "
+                  "coverage record found.")
+            return
+
+        # Unmark must resolve operator path spellings exactly the way mark
+        # does — mark stores the checklist-normalised key, so an unmark that
+        # kept the raw spelling would remove nothing and leave the journaled
+        # review credit standing. The raw key is kept alongside so legacy
+        # records stored before normalisation still match.
+        _valid_keys, normalise_path = _build_path_normaliser(run_dir)
+
+        to_remove = set()
+        for target in unmark_targets:
+            if ":" not in target:
+                _tprint(f"WARNING: skipping '{target}' (expected file:function)",
+                        preserve_newlines=False, file=sys.stderr)
+                continue
+            parsed = _split_item_target(target, _valid_keys, normalise_path)
+            if parsed is None:
+                _tprint(f"WARNING: ambiguous item target {target!r}; not unmarked", file=sys.stderr)
+                continue
+            file_path, func_name = parsed
+            to_remove.add((file_path, func_name))
+            if normalise_path is not None:
+                to_remove.add((normalise_path(file_path), func_name))
+
+        original = len(llm_record.get("functions_analysed", []))
+        llm_record["functions_analysed"] = [
+            fa for fa in llm_record.get("functions_analysed", [])
+            if (fa.get("file"), fa.get("function")) not in to_remove
+        ]
+        removed = original - len(llm_record["functions_analysed"])
+
+        write_record(run_dir, llm_record, tool_name=tool_label)
+    # Neutralise any journaled mark for the same key: the journal is
+    # append-only, so unmark appends a NEWER error-verdict entry under
+    # the same (file, function, operator) index key — the index's
+    # latest-wins merge replaces the mark row, and error verdicts are
+    # skipped by both import_journal and the gap folds, restoring the
+    # function to the gap list. Map-grade marks were never journaled,
+    # so there is nothing to neutralise on that channel.
+    if not map_grade:
+        _neutralise_journaled_marks(run_dir, sorted(to_remove))
+    print(f"Removed {removed} item{'s' if removed != 1 else ''} from reviewed in {run_dir.name}")
+
+
+def _neutralise_journaled_marks(run_dir, keys):
+    project_dir = run_dir.parent
+    project_backed = (project_dir / "checklist.json").exists()
+    if not project_backed and not (run_dir / "checklist.json").exists():
+        return
+    try:
+        from core.coverage.journal import (
+            INDEX_FILENAME,
+            ReviewJournalEntry,
+            append_entry,
+            load_entries,
+            merge_into_index,
+            now_iso,
+            resolved_run_id,
+        )
+        from core.json import load_json
+        if project_backed:
+            index = load_json(project_dir / INDEX_FILENAME,
+                              max_bytes=_MAX_ARTIFACT_BYTES) or {}
+            rows = (row for row in (index.get("entries") or {}).values())
+        else:
+            rows = (vars(entry) for entry in load_entries(run_dir))
+        # Per-SITE: the index keys marks by (…, line_start), so a
+        # withdrawal must land on the SAME span to evict the mark row
+        # — one neutralising entry per journaled mark site.
+        journaled: dict = {}
+        for row in rows:
+            if isinstance(row, dict) and row.get("producer") == "mark":
+                journaled.setdefault(
+                    (row.get("file"), row.get("function")), set(),
+                ).add(int(row.get("line_start") or 0))
+        touched = False
+        context_note = _mark_context_note()
+        for file_path, func_name in keys:
+            for line_start in sorted(
+                    journaled.get((file_path, func_name), ())):
+                # Same resolved-basename rule as _journal_marks: the
+                # withdrawal row must carry the run's attribution too.
+                append_entry(run_dir, ReviewJournalEntry(
+                    ts=now_iso(), run_id=resolved_run_id(run_dir),
+                    file=file_path, function=func_name,
+                    verdict="error", source_hash="",
+                    line_start=line_start,
+                    body=context_note,
+                    lesson="unmark — review assertion withdrawn",
+                    model=_mark_model(), producer="mark",
+                ))
+                touched = True
+        if touched and project_backed:
+            merge_into_index(project_dir, run_dir)
+    except Exception as exc:  # noqa: BLE001 — neutralisation is additive
+        print(f"WARNING: unmark journaling skipped: {_sft(str(exc), max_len=300)}", file=sys.stderr)
+
+
+def _cmd_import(import_path, fmt, tool, args):
+    """Ingest external runtime coverage (gcov/lcov/coverage.py) into the target's
+    durable store. The positional <dir> (if any) resolves the project/run store;
+    --import names the coverage artifact. Persists under the store lock."""
+    from core.coverage.importer import import_runtime
+    from core.coverage.store import CoverageStore, coverage_store_lock
+
+    if not Path(import_path).exists():
+        print(f"ERROR: coverage path not found: {import_path}", file=sys.stderr)
+        sys.exit(1)
+    checklist, _run_dirs, store_path, _ann = _store_inputs(args)
+    if not checklist or not store_path:
+        print("ERROR: no inventory (checklist.json) for the target — runtime "
+              "coverage needs a project/run with an inventory. Specify a project "
+              "or run dir.", file=sys.stderr)
+        sys.exit(1)
+    with coverage_store_lock(store_path):
+        store = CoverageStore(store_path)
+        n = import_runtime(store, import_path, checklist, fmt=fmt, tool=tool)
+        store.save()
+    print(f"Imported {n} runtime coverage range(s) from {import_path} -> {store_path}")
+
+
+def main():
+    argv = sys.argv[1:]
+
+    if "-h" in argv or "--help" in argv:
+        # Hand-rolled flag walker (no argparse) — pre-fix an operator's
+        # --help was silently ignored and the summary ran instead.
+        print(__doc__.strip())
+        return
+
+    # --import <path> [--format <fmt>] [--tool <label>]: ingest external runtime
+    # coverage. Extract the flag+value pairs up front so the path value isn't
+    # later mistaken for a positional <dir>.
+    def _take_opt(flag, av):
+        if flag in av:
+            i = av.index(flag)
+            if i + 1 >= len(av):
+                # A value-taking flag with no value must not silently
+                # degrade to the default summary view — the operator
+                # asked for an import/format/tool and would get no
+                # diagnostic that the request was discarded.
+                print(f"ERROR: {flag} requires a value", file=sys.stderr)
+                sys.exit(1)
+            return av[i + 1], av[:i] + av[i + 2:]
+        return None, av
+    import_path, argv = _take_opt("--import", argv)
+    import_fmt, argv = _take_opt("--format", argv)
+    import_tool, argv = _take_opt("--tool", argv)
+    project_scan_path, argv = _take_opt("--project-scan", argv)
+
+    detailed = "--detailed" in argv
+    show_gaps = "--gaps" in argv
+    # Map-grade marks (see _cmd_mark): examination evidence from a
+    # mapping/context phase, recorded at scanned depth so it never
+    # satisfies review coverage. Stripped here so the positional-arg
+    # extraction below never mistakes it for a <dir>.
+    map_grade = "--map-grade" in argv
+    if map_grade:
+        argv = [a for a in argv if a != "--map-grade"]
+    # `--store` is the default behaviour now; accepted (and stripped as a
+    # flag) for back-compat, no separate branch.
+
+    # Extract --mark, --mark-file, --unmark targets
+    mark_targets = []
+    mark_statuses = {}
+    unmark_targets = []
+    if "--mark-file" in argv:
+        idx = argv.index("--mark-file")
+        if idx + 1 >= len(argv):
+            # Same contract as _take_opt: a dangling value-taking flag
+            # errors instead of silently running the default summary.
+            print("ERROR: --mark-file requires a value", file=sys.stderr)
+            sys.exit(1)
+        mark_file = Path(argv[idx + 1])
+        if not mark_file.exists():
+            print(f"ERROR: file not found: {mark_file}", file=sys.stderr)
+            sys.exit(1)
+        from core.json import load_json
+        entries = load_json(mark_file, max_bytes=_MAX_ARTIFACT_BYTES)
+        if not isinstance(entries, list):
+            print("ERROR: mark file must be a JSON array of {file, item} objects",
+                  file=sys.stderr)
+            sys.exit(1)
+        for e in entries:
+            f = e.get("file", "")
+            name = e.get("item") or e.get("function") or e.get("global") or e.get("macro", "")
+            if f and name:
+                # Keep the structured pair — flattening to 'file:item'
+                # and re-splitting on the last colon mangles item names
+                # containing ':' (C++ 'ns::fn') and orphans their
+                # per-entry status.
+                mark_targets.append((f, name))
+                # Optional per-entry verdict for the journaled mark
+                # (clean when absent). Journal verdict enum only.
+                st = e.get("status")
+                if st in ("clean", "suspicious", "finding", "dormant"):
+                    mark_statuses[(f, name)] = st
+        argv = argv[:idx] + argv[idx + 2:]
+    # Process --mark / --unmark in a SINGLE pass so flag order
+    # doesn't matter. Pre-fix the if-else sequence below
+    # processed `--mark` first then truncated `argv` to
+    # `argv[:idx_of_mark]`; if the operator passed
+    # `--mark a b --unmark c`, the truncation at step 1
+    # discarded everything from `--mark` onward — including
+    # the `--unmark c` that came AFTER. Subsequent
+    # `if "--unmark" in argv:` then saw a truncated argv
+    # WITHOUT --unmark and silently no-op'd. The operator's
+    # explicit unmark request was dropped.
+    #
+    # Two-pass: collect all --mark/--unmark slices first,
+    # then do a single truncation at the smallest index so
+    # downstream positional-arg extraction sees the same
+    # cleaned-up argv it expected.
+    def _slurp_after(flag: str) -> list:
+        if flag not in argv:
+            return []
+        i = argv.index(flag)
+        out = []
+        for a in argv[i + 1:]:
+            if a.startswith("--"):
+                break
+            out.append(a)
+        if not out:
+            # A --mark/--unmark with no targets must not fall through
+            # to the default summary as if nothing was requested.
+            print(f"ERROR: {flag} requires at least one file:item argument",
+                  file=sys.stderr)
+            sys.exit(1)
+        return out
+    mark_extra = _slurp_after("--mark")
+    unmark_extra = _slurp_after("--unmark")
+    mark_targets.extend(mark_extra)
+    unmark_targets.extend(unmark_extra)
+    # Now truncate argv at the FIRST appearance of either flag
+    # so positional-arg extraction below isn't confused by the
+    # mark/unmark tokens.
+    cut_indices = [
+        argv.index(f) for f in ("--mark", "--unmark") if f in argv
+    ]
+    if cut_indices:
+        argv = argv[: min(cut_indices)]
+
+    # Remaining positional args (after removing flags)
+    args = [a for a in argv if not a.startswith("--")]
+
+    if mark_targets or unmark_targets:
+        run_dir = None
+        project = None
+        if args:
+            project, run_dir = _resolve_dir(args[0])
+            if not run_dir:
+                d = Path(args[0])
+                if d.exists() and _is_run_dir(d):
+                    run_dir = d
+        if not run_dir:
+            p = project or _resolve_active_project()
+            if p:
+                try:
+                    dirs = p.get_run_dirs(sweep=False)
+                    if dirs:
+                        run_dir = dirs[0]
+                except Exception as exc:
+                    logger.debug("get_run_dirs failed: %s", exc)
+        if mark_targets:
+            if map_grade and mark_statuses:
+                # A map pass renders no verdicts; a status riding a
+                # map-grade mark is a category error — drop it loudly
+                # rather than minting an unjournaled pseudo-verdict.
+                print("WARNING: per-entry statuses ignored for "
+                      "--map-grade marks (map passes render no verdicts)",
+                      file=sys.stderr)
+                mark_statuses = {}
+            _cmd_mark(mark_targets, run_dir, statuses=mark_statuses,
+                      map_grade=map_grade)
+        if unmark_targets:
+            _cmd_unmark(unmark_targets, run_dir, map_grade=map_grade)
+        return
+
+    if import_path:
+        _cmd_import(import_path, import_fmt, import_tool, args)
+        return
+
+    if project_scan_path:
+        _cmd_project_scan(project_scan_path)
+        return
+
+    # All report views go through the unified store-backed renderer. `--store`
+    # is now the default behaviour; the flag is accepted for back-compat.
+    from core.coverage.store_summary import coverage_view, render_coverage
+
+    checklist, run_dirs, store_path, annotations_base = _store_inputs(args)
+
+    # External-scanner overlay views (parsed here, past the mark/unmark
+    # dispatch — both are report views over the same store inputs).
+    if "--scanners" in argv:
+        from core.coverage.store_summary import (
+            format_scanner_overlay,
+            scanner_overlay_view,
+        )
+        _tprint(format_scanner_overlay(scanner_overlay_view(
+            run_dirs, checklist, store_path, annotations_base),
+            max_list=200 if detailed else 15))
+        return
+
+    if "--residual" in argv:
+        from core.coverage.store_summary import (
+            format_no_lane_residual,
+            no_lane_residual,
+        )
+        view = coverage_view(run_dirs, checklist, store_path,
+                             annotations_base)
+        if not view:
+            print("No coverage data (missing checklist.json).")
+            return
+        _tprint(format_no_lane_residual(no_lane_residual(view)))
+        return
+
+    if show_gaps:
+        _cmd_gaps(coverage_view(run_dirs, checklist, store_path, annotations_base))
+        return
+
+    report = render_coverage(
+        run_dirs, checklist, store_path, annotations_base, detailed=detailed)
+    if not report:
+        print("No coverage data (missing checklist.json or coverage records).", file=sys.stderr)
+        return
+    _tprint(report)
+
+
+if __name__ == "__main__":
+    main()

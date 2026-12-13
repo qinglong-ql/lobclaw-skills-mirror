@@ -1,0 +1,11 @@
+info:
+  name: ComfyUI-Custom-Scripts
+  cve: ComfyUI-Custom-Scripts local file read
+  summary: ""
+  details: |+
+    Found by Tencent Zhuque Lab: ComfyUI-Custom-Scripts has a local file read vulnerability. The vulnerability is currently an internal 0day.
+  cvss:
+  severity: HIGH
+rule: ""
+references:
+  - ""

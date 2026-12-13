@@ -1,0 +1,252 @@
+#!/usr/bin/env python3
+# ruff: noqa: RUF100, I001
+# (preamble protection; see .github/tests/test_libexec_marker_coverage.py)
+"""raptor-r2-sandboxed — spawn radare2 under the host-fingerprint
+sandbox, transparently to r2pipe.
+
+The caller creates a private launcher directory containing a `radare2`
+symlink to this script, then passes it explicitly as r2pipe.open's
+radare2home parameter. The launcher directory is outside the parser's
+writable OUTPUT_DIR. R2PIPE_R2 alone is not sufficient: supported r2pipe
+versions ignore that environment variable.
+
+r2pipe execs this script in place of the `radare2` binary. r2pipe expects argv shape:
+    [<r2>, "-2", "-q0", <binary>]
+We accept only that shape (plus an optional `-N` we prepend ourselves)
+and refuse anything else — closes the shell-escape vector where
+attacker-influenced argv could carry malicious r2 flags through.
+
+Why a wrapper rather than wrapping core.sandbox.run() directly: r2pipe
+spawns r2 as a long-lived child and talks NULL-byte-delimited messages
+over its stdin/stdout pipes. The pipes flow:
+
+    r2pipe.parent_w  -->  wrapper.fd0  -->  r2.fd0
+    r2.fd1           -->  wrapper.fd1  -->  r2pipe.parent_r
+
+The wrapper's Python process sits in core.sandbox.run() waiting for r2
+to exit; pipe traffic flows DIRECTLY between r2pipe and r2 through the
+inherited stdin/stdout fds. capture_output=False is essential — any
+buffering by the wrapper would break r2pipe's async protocol.
+
+Sandbox posture: the shared untrusted floor and binary-inspection policy,
+private cwd/TMP, read-only input/runtime paths, block_network=True,
+restrict_reads=True, fake_home=
+True (so r2 sees an empty $HOME, can't read ~/.r2/* or ~/.config/
+radare2/*), sanitise_host_fingerprint=True (canonical persona — anti-
+analysis-aware binaries that decide whether to detonate based on
+host identity see "boring Debian 12 cloud VM" not "researcher's
+workstation").
+
+`-N` is unconditionally prepended to r2's argv — skips ~/.radare2rc
+parsing and disables plugin auto-load. Closes the "attacker-planted
+rc file silently runs RAPTOR-uid code at every r2 invocation" vector.
+fake_home would have masked the operator's real ~/.radare2rc, but
+-N belt-and-braces in case a future plugin path escapes the home
+masking.
+
+Env:
+- R2PIPE_R2: legacy compatibility hint; explicit radare2home selection
+  enforces wrapper dispatch.
+- OUTPUT_DIR (required): writable dir bind-mounted at its original
+  absolute path inside the sandbox. r2 uses it for any scratch files
+  (in practice r2 doesn't write much; the binding is mostly to
+  satisfy the sandbox's "must have either target or output" gate
+  that triggers fingerprint sanitisation).
+- R2_TARGET_DIR (optional): must match the resolved input directory.
+  Bind-mounted read-only at its original absolute path so r2 can
+  resolve the binary path as-passed.
+
+Exit codes:
+- r2's returncode on successful invocation
+- 100 on argv allowlist refusal
+- 101 on sandbox-setup failure
+- 102 on missing trust marker
+- 103 on missing/invalid env
+- 104 on missing analysed binary
+(wrapper codes live at 100+ so they can never be mistaken for r2's
+own exit codes; see the constants below)
+"""
+
+from __future__ import annotations
+
+import subprocess
+import sys
+from pathlib import Path
+
+# Wrapper-side exit codes — distinguishable from r2's own exit codes
+# (which typically range 0-127 for normal exits). Using 100+ for
+# wrapper-side failures so callers can tell "r2 exited 2 because
+# its input was malformed" from "the wrapper refused to start"
+# without parsing stderr.
+_RC_WRAPPER_ARGV_REFUSED   = 100
+_RC_WRAPPER_SANDBOX_FAILED = 101
+_RC_WRAPPER_TRUST_MISSING  = 102
+_RC_WRAPPER_ENV_INVALID    = 103
+_RC_WRAPPER_BINARY_MISSING = 104
+
+# ─── trust-marker check (libexec convention) ───────────────
+# fmt: off
+import os  # noqa: E402
+
+# Inline before any RAPTOR import (matches raptor-run-sandboxed,
+# raptor-binary) so a malicious PYTHONPATH can't hijack
+# core.* imports before the check fires. This script is invoked
+# indirectly by r2pipe (via R2PIPE_R2 env), not by humans directly;
+# unguarded invocation typically means a caller misconfiguration.
+if not (os.environ.get("CLAUDECODE")
+        or os.environ.get("_RAPTOR_TRUSTED")):
+    sys.stderr.write(
+        f"{sys.argv[0]}: internal dispatch script.\n"
+        "  Set R2PIPE_R2 to this script's path and r2pipe will invoke "
+        "it transparently (radare2_understand.analyse does this).\n"
+        "  Tests / power users: set _RAPTOR_TRUSTED=1 to bypass.\n"
+    )
+    sys.exit(_RC_WRAPPER_TRUST_MISSING)
+# fmt: on
+# ─── end trust-marker check ────────────────────────────────
+
+# Resolve RAPTOR root via this script's path — libexec/<script>, so
+# parents[1] is the RAPTOR install dir. core/sandbox lives there.
+_RAPTOR_DIR = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(_RAPTOR_DIR))
+import core.startup.process_init  # noqa: E402,F401
+from core.security.log_sanitisation import escape_nonprintable  # noqa: E402
+
+
+def _die(msg: str, code: int = _RC_WRAPPER_SANDBOX_FAILED) -> None:
+    sys.stderr.write(f"[r2-sandbox] {escape_nonprintable(msg)}\n")
+    sys.exit(code)
+
+
+# === argv validation ===
+# r2pipe's spawn shape: [<r2>, "-2", "-q0", <binary>]. The "-2" is
+# whatever flags= the caller passed to r2pipe.open(); "-q0" is added
+# unconditionally by r2pipe for its async pipe protocol; last arg is
+# the binary path. We accept this exactly plus an optional pre-
+# existing "-N" (in case the caller already set it; we'd add it
+# anyway in the prepend below).
+#
+# COUPLING NOTE: this allowlist is intentionally narrow — it matches
+# what packages/binary_analysis/radare2_understand.py passes today
+# (`flags=["-2"]`) plus r2pipe's own spawn-time additions. If a future
+# r2pipe version adds a NEW default flag we don't know about, the
+# wrapper will refuse with `_die("refused argv (flag not in
+# allowlist...)")` and the operator will see a clear diagnostic. Add
+# the new flag here AFTER confirming it doesn't enable a shell escape
+# or change r2's analysis posture. Likewise for any new flag that
+# radare2_understand wants to pass — must be reviewed for safety and
+# explicitly allowlisted here.
+_ALLOWED_FLAGS = frozenset({"-2", "-q0", "-N"})
+
+
+def _parse_and_validate_argv(argv: list[str]) -> tuple[list[str], str]:
+    """Return (flags, binary_path). Raises SystemExit on refusal.
+
+    argv shape from r2pipe is [-2, -q0, <binary>]. The binary path is
+    the LAST element; everything before must be a flag in
+    _ALLOWED_FLAGS. We prepend `-N` if absent — closes the
+    ~/.radare2rc auto-exec vector independent of $HOME masking.
+    """
+    if len(argv) < 2:
+        _die(f"refused argv (too short): {argv!r}", code=_RC_WRAPPER_ARGV_REFUSED)
+
+    # Last arg = binary path. Everything else = flag.
+    binary = argv[-1]
+    flags = argv[:-1]
+
+    # binary must be an absolute path; reject relative-path shell
+    # tricks (".", "../etc/passwd", "-some-flag-disguised-as-path").
+    # r2pipe's open() always passes an absolute path; relative paths
+    # here would indicate a caller bug or attempted injection.
+    if not binary.startswith("/"):
+        _die(f"refused argv (binary must be absolute path): {binary!r}",
+             code=_RC_WRAPPER_ARGV_REFUSED)
+
+    # Canonicalise via realpath — closes the symlink residual where a
+    # binary at /tmp/X/target → /etc/passwd would otherwise have
+    # R2_TARGET_DIR bound at /tmp/X (containing only a symlink) while
+    # r2 reads the symlink target /etc/passwd. After realpath, the
+    # binary path's parent dir IS the dir containing the actual file
+    # r2 will read, so mount_ns binds the right tree. Realpath also
+    # collapses "/tmp/X/../etc/passwd"-style traversal in the input.
+    binary = os.path.realpath(binary)
+
+    # Fast-fail on missing / non-file. The sandbox bootstrap costs
+    # ~100-500ms (mount-ns, Landlock, seccomp); checking the file
+    # exists here saves that cost when the caller has the wrong path.
+    # Also gives a clearer error than r2's own "Cannot open binary"
+    # which surfaces inside the sandbox and gets buried.
+    if not os.path.isfile(binary):
+        _die(f"refused: binary not found or not a regular file: {binary!r}",
+             code=_RC_WRAPPER_BINARY_MISSING)
+
+    # Validate every flag is in the allowlist.
+    for f in flags:
+        if f not in _ALLOWED_FLAGS:
+            _die(
+                f"refused argv (flag not in allowlist "
+                f"{sorted(_ALLOWED_FLAGS)}): {f!r}",
+                code=_RC_WRAPPER_ARGV_REFUSED,
+            )
+
+    # Prepend -N if not already present — disables ~/.radare2rc
+    # auto-load + plugin auto-load. Belt-and-braces with fake_home;
+    # if a future plugin discovery path escapes the home masking we
+    # still don't auto-run code.
+    if "-N" not in flags:
+        flags = ["-N"] + flags
+
+    return flags, binary
+
+
+# === main ===
+
+argv = sys.argv[1:]
+flags, binary = _parse_and_validate_argv(argv)
+
+output_dir = os.environ.get("OUTPUT_DIR")
+if not output_dir:
+    _die("OUTPUT_DIR env var required (writable scratch dir)",
+         code=_RC_WRAPPER_ENV_INVALID)
+
+# This compatibility hint must describe the actual input directory; it is
+# not authority to admit an arbitrary host tree to a compromised parser.
+target_dir = os.environ.get("R2_TARGET_DIR")
+if target_dir and os.path.realpath(target_dir) != os.path.dirname(binary):
+    _die("R2_TARGET_DIR must match the resolved binary's parent directory",
+         code=_RC_WRAPPER_ENV_INVALID)
+
+from core.sandbox import run, SandboxSetupError  # noqa: E402
+from core.binary._inspection_policy import inspection_command, inspection_options  # noqa: E402
+import shutil  # noqa: E402
+
+try:
+    # Resolve against the operator's PATH before safe-env removes HOME-rooted
+    # entries. Declare that runtime explicitly rather than silently selecting
+    # another radare2 inside the sandbox (or falling back to a weaker tier).
+    executable = shutil.which("r2") or shutil.which("radare2")
+    if executable is None:
+        raise FileNotFoundError("radare2 is not installed")
+    executable = os.path.abspath(executable)
+    output_dir = os.path.realpath(output_dir)
+    policy = inspection_options(Path(binary), executable, output_dir)
+    policy.update(sanitise_host_fingerprint=True,
+                  caller_label=f"r2-sandboxed-{os.getpid()}")
+    # stdout and stdin remain r2pipe's NULL-delimited protocol, with no
+    # capture or intermediate decoding. Pin HOME/TMP/cwd to admitted scratch
+    # after sanitisation; no ambient shared /tmp write grant is needed.
+    result = run(
+        inspection_command([executable, *flags, binary], output_dir),
+        **policy, capture_output=False, stdin=0, timeout=1800,
+    )
+except (SandboxSetupError, OSError, RuntimeError, ValueError,
+        subprocess.TimeoutExpired) as e:
+    # SandboxSetupError subclasses BaseException by design (it must
+    # escape broad `except Exception` layers), so it has to be NAMED
+    # here — otherwise an engage failure tracebacks and exits 1,
+    # inside r2's own 0-127 range that the ≥100 wrapper codes exist
+    # to disambiguate.
+    _die(f"sandbox invocation failed: {e.__class__.__name__}: {e}",
+         code=_RC_WRAPPER_SANDBOX_FAILED)
+
+sys.exit(result.returncode)

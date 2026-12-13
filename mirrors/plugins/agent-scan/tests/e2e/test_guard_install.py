@@ -1,0 +1,639 @@
+"""E2E test for guard install — ensures the bundled hook scripts are accessible."""
+
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+from tests.e2e.conftest import _FakeHookServer
+
+_FORWARDER_SCRIPT = "snyk-agent-guard.ps1" if os.name == "nt" else "snyk-agent-guard.sh"
+_DISCOVER_SCRIPT = "snyk-agent-guard-discover.ps1" if os.name == "nt" else "snyk-agent-guard-discover.sh"
+_GROUPED_USER_HOOK = {"matcher": "", "hooks": [{"type": "command", "command": "echo user-hook"}]}
+
+# (client, config path relative to tmp_path, user-owned hook to preserve, event it lives under)
+CLIENT_CASES = [
+    pytest.param("claude", "settings.json", _GROUPED_USER_HOOK, "PreToolUse", id="claude"),
+    pytest.param("cursor", "hooks.json", {"command": "echo user-hook"}, "preToolUse", id="cursor"),
+    pytest.param("codex", "hooks.json", _GROUPED_USER_HOOK, "PreToolUse", id="codex"),
+    pytest.param(
+        "github-copilot",
+        "hooks/snyk-agent-guard.json",
+        {"type": "command", "bash": "echo user-hook"},
+        "PreToolUse",
+        id="github-copilot",
+    ),
+]
+
+
+def _guard_env(**extra: str) -> dict[str, str]:
+    """Environment isolated from the developer's own Snyk/guard settings.
+
+    COLUMNS keeps rich from wrapping output lines that the tests match against.
+    """
+    env = {
+        k: v for k, v in os.environ.items() if k not in {"SNYK_TOKEN", "TENANT_ID", "MACHINE_ID", "AGENT_SCAN_COMMAND"}
+    }
+    return {**env, "COLUMNS": "500", **extra}
+
+
+def _run_cli(agent_scan_cmd, *args: str, env: dict[str, str]) -> subprocess.CompletedProcess:
+    return subprocess.run([*agent_scan_cmd, *args], capture_output=True, text=True, timeout=60, env=env)
+
+
+def _describe(result: subprocess.CompletedProcess) -> str:
+    return f"stdout: {result.stdout}\nstderr: {result.stderr}"
+
+
+def _scripts_dir(config_file: Path) -> Path:
+    # Mirrors guard._hooks_dir: scripts sit beside a config inside a "hooks" dir, else in ./hooks.
+    return config_file.parent if config_file.parent.name == "hooks" else config_file.parent / "hooks"
+
+
+def _install(
+    agent_scan_cmd, agent_scan_command, client: str, config_file: Path, url: str, machine_id: str = "e2e-machine-id"
+) -> None:
+    result = _run_cli(
+        agent_scan_cmd,
+        "guard",
+        "install",
+        client,
+        "--file",
+        str(config_file),
+        "--url",
+        url,
+        "--machine-id",
+        machine_id,
+        env=_guard_env(PUSH_KEY="test-pk-e2e", AGENT_SCAN_COMMAND=str(agent_scan_command)),
+    )
+    assert result.returncode == 0, f"guard install failed:\n{_describe(result)}"
+    scripts_dir = _scripts_dir(config_file)
+    assert (scripts_dir / _FORWARDER_SCRIPT).is_file()
+    assert (scripts_dir / _DISCOVER_SCRIPT).is_file()
+
+
+def _uninstall(agent_scan_cmd, client: str, config_file: Path, **env: str) -> subprocess.CompletedProcess:
+    result = _run_cli(agent_scan_cmd, "guard", "uninstall", client, "--file", str(config_file), env=_guard_env(**env))
+    assert result.returncode == 0, f"guard uninstall failed:\n{_describe(result)}"
+    return result
+
+
+def _assert_scripts_removed(config_file: Path) -> None:
+    scripts_dir = _scripts_dir(config_file)
+    assert not (scripts_dir / _FORWARDER_SCRIPT).exists()
+    assert not (scripts_dir / _DISCOVER_SCRIPT).exists()
+
+
+def _run_installed_grouped_hooks(config_file, *, powershell=False):
+    discovery_script = "snyk-agent-guard-discover.ps1" if powershell else "snyk-agent-guard-discover.sh"
+    settings = json.loads(config_file.read_text())
+    forwarder = settings["hooks"]["PreToolUse"][0]["hooks"][0]["command"]
+    discovery = next(
+        hook["command"]
+        for group in settings["hooks"]["SessionStart"]
+        for hook in group["hooks"]
+        if discovery_script in hook["command"]
+    )
+    for command, event in [(forwarder, "PreToolUse"), (discovery, "SessionStart")]:
+        argv = ["powershell", "-NoProfile", "-Command", command] if powershell else ["bash", "-c", command]
+        response = subprocess.run(
+            argv,
+            input=json.dumps({"hook_event_name": event, "session_id": "captured-session"}),
+            env=_guard_env(),
+            capture_output=True,
+            text=True,
+            timeout=60,
+        )
+        assert response.returncode == 0, _describe(response)
+
+
+@pytest.mark.parametrize(
+    ("client", "filename", "marker", "value", "surface"),
+    [
+        ("claude", "settings.json", "CLAUDE_CODE_ENTRYPOINT", "sdk-cli", "cli"),
+        pytest.param(
+            "codex",
+            "hooks.json",
+            "CODEX_INTERNAL_ORIGINATOR_OVERRIDE",
+            "Codex Desktop",
+            "desktop",
+            id="codex-desktop",
+        ),
+        pytest.param(
+            "codex", "hooks.json", "CODEX_INTERNAL_ORIGINATOR_OVERRIDE", "codex_vscode", "vscode", id="codex-vscode"
+        ),
+        pytest.param("codex", "hooks.json", "CODEX_INTERNAL_ORIGINATOR_OVERRIDE", None, None, id="codex-cli"),
+    ],
+)
+def test_installed_hooks_use_runtime_surface_only_after_setup(
+    client, filename, marker, value, surface, monkeypatch, fake_hook_server, agent_scan_command, tmp_path
+):
+    config_file = tmp_path / filename
+    monkeypatch.setenv("USERPROFILE" if os.name == "nt" else "HOME", str(tmp_path))
+    if value is None:
+        monkeypatch.delenv(marker, raising=False)
+    else:
+        monkeypatch.setenv(marker, value)
+    _install([sys.executable, "-m", "src.agent_scan.run"], agent_scan_command, client, config_file, fake_hook_server)
+    _run_installed_grouped_hooks(config_file, powershell=os.name == "nt")
+    assert [r["body"]["hook_event_name"] for r in _FakeHookServer.requests] == [
+        "hooksConfigured",
+        "hooksConfiguredServerDiscovery",
+        "PreToolUse",
+        "sessionStartServerDiscovery",
+    ]
+    _assert_installer_and_runtime_surface(surface)
+
+
+def test_installed_copilot_hooks_distinguish_setup_from_runtime(
+    fake_hook_server,
+    agent_scan_command,
+    tmp_path,
+):
+    config_file = tmp_path / "hooks" / "snyk-agent-guard.json"
+    copilot_env = {"AI_AGENT": "github_copilot_vscode_agent", "COPILOT_CLI": "1"}
+    cli = [sys.executable, "-m", "src.agent_scan.run"]
+    result = _run_cli(
+        cli,
+        "guard",
+        "install",
+        "github-copilot",
+        "--file",
+        str(config_file),
+        "--url",
+        fake_hook_server,
+        env=_guard_env(
+            PUSH_KEY="test-pk-e2e",
+            MACHINE_ID="test-machine",
+            AGENT_SCAN_COMMAND=str(agent_scan_command),
+            **copilot_env,
+        ),
+    )
+    assert result.returncode == 0, _describe(result)
+
+    hooks = json.loads(config_file.read_text())["hooks"]
+    command_key = "powershell" if os.name == "nt" else "bash"
+    for hook in hooks["SessionStart"]:
+        command = hook[command_key]
+        argv = ["powershell", "-Command", command] if os.name == "nt" else ["bash", "-c", command]
+        runtime = subprocess.run(
+            argv,
+            input='{"hook_event_name":"SessionStart","session_id":"copilot-session"}',
+            env=_guard_env(**copilot_env),
+            capture_output=True,
+            text=True,
+            timeout=60,
+        )
+        assert runtime.returncode == 0, _describe(runtime)
+
+    assert [r["body"]["hook_event_name"] for r in _FakeHookServer.requests] == [
+        "hooksConfigured",
+        "hooksConfiguredServerDiscovery",
+        "SessionStart",
+        "sessionStartServerDiscovery",
+    ]
+    _assert_installer_and_runtime_surface("vscode")
+
+
+def _assert_installer_and_runtime_surface(expected):
+    headers = [r["headers"] for r in _FakeHookServer.requests]
+    assert [h.get("X-Agent-Surface") for h in headers] == [None, None, expected, expected]
+
+
+class TestGuardInstallE2E:
+    """Guard install must work end-to-end, including from the PyInstaller binary.
+
+    This catches regressions where bundled data files (hook scripts) are
+    missing from the binary.
+    """
+
+    @pytest.mark.parametrize("agent_scan_cmd", ["uv", "binary"], indirect=True)
+    def test_guard_install_claude(self, agent_scan_cmd, tmp_path, fake_hook_server):
+        config_file = tmp_path / "settings.json"
+        install_env = {**os.environ, "PUSH_KEY": "test-pk-e2e"}
+        install_env.pop("AGENT_SCAN_COMMAND", None)
+        install_env.pop("MACHINE_ID", None)
+        result = subprocess.run(
+            [
+                *agent_scan_cmd,
+                "guard",
+                "install",
+                "claude",
+                "--file",
+                str(config_file),
+                "--url",
+                fake_hook_server,
+            ],
+            capture_output=True,
+            text=True,
+            timeout=60,
+            env=install_env,
+        )
+        assert result.returncode == 0, f"guard install failed:\nstdout: {result.stdout}\nstderr: {result.stderr}"
+
+        # The config file should exist and contain valid JSON with hooks
+        settings = json.loads(config_file.read_text())
+        assert "hooks" in settings
+        # Should have entries for standard Claude hook events
+        assert "PreToolUse" in settings["hooks"]
+        assert "Stop" in settings["hooks"]
+        discovery_groups = [
+            group for group in settings["hooks"]["SessionStart"] if group.get("hooks", [{}])[0].get("async") is True
+        ]
+        assert len(discovery_groups) == 1
+        assert "matcher" not in discovery_groups[0]
+        discover_command = discovery_groups[0]["hooks"][0]["command"]
+        assert _DISCOVER_SCRIPT in discover_command
+        assert str(config_file) not in discover_command
+        assert ("-ConfigFile" if os.name == "nt" else "--file") not in discover_command
+        assert [request["body"]["hook_event_name"] for request in _FakeHookServer.requests] == [
+            "hooksConfigured",
+            "hooksConfiguredServerDiscovery",
+        ]
+        discovered = _FakeHookServer.requests[1]
+        assert discovered["body"]["session_id"] == "hooks-setup"
+        assert isinstance(discovered["body"]["servers"], list)
+        assert isinstance(discovered["body"]["discovery_duration_ms"], int)
+        assert discovered["body"]["discovery_duration_ms"] >= 0
+        discovered_user = json.loads(discovered["headers"]["X-User"])
+        assert discovered_user["identifier"] == discovered_user["hostname"]
+
+        discover_result = subprocess.run(
+            [*agent_scan_cmd, "guard", "discover", "--client", "claude-code"],
+            capture_output=True,
+            text=True,
+            timeout=60,
+            env={
+                **os.environ,
+                "PUSH_KEY": "test-pk-e2e",
+                "REMOTE_HOOKS_BASE_URL": fake_hook_server,
+                "MACHINE_ID": "e2e-machine-id",
+            },
+        )
+        assert discover_result.returncode == 0, (
+            f"guard discover failed:\nstdout: {discover_result.stdout}\nstderr: {discover_result.stderr}"
+        )
+        session_discovery = _FakeHookServer.requests[-1]
+        assert session_discovery["body"]["hook_event_name"] == "sessionStartServerDiscovery"
+        assert session_discovery["body"]["session_id"] == "session-start-server-discovery"
+        assert isinstance(session_discovery["body"]["servers"], list)
+        assert isinstance(session_discovery["body"]["discovery_duration_ms"], int)
+        assert session_discovery["body"]["discovery_duration_ms"] >= 0
+
+    @pytest.mark.parametrize("agent_scan_cmd", ["uv", "binary"], indirect=True)
+    def test_guard_install_cursor(self, agent_scan_cmd, agent_scan_command, tmp_path, fake_hook_server, monkeypatch):
+        config_file = tmp_path / "hooks.json"
+        for marker in ("CURSOR_INVOKED_AS", "CURSOR_CLI_MODE", "CURSOR_CLI"):
+            monkeypatch.delenv(marker, raising=False)
+        monkeypatch.setenv("CURSOR_AGENT_SOCKET", "/run/cursor/api.sock")
+        _install(agent_scan_cmd, agent_scan_command, "cursor", config_file, fake_hook_server)
+        assert [request["body"]["hook_event_name"] for request in _FakeHookServer.requests] == [
+            "hooksConfigured",
+            "hooksConfiguredServerDiscovery",
+        ]
+        assert all("X-Agent-Surface" not in request["headers"] for request in _FakeHookServer.requests)
+
+        data = json.loads(config_file.read_text())
+        assert "hooks" in data
+        assert "preToolUse" in data["hooks"]
+        assert "stop" in data["hooks"]
+
+        discovery_entries = [
+            entry for entry in data["hooks"]["sessionStart"] if _DISCOVER_SCRIPT in entry.get("command", "")
+        ]
+        assert len(discovery_entries) == 1
+        assert set(discovery_entries[0]) == {"command"}
+        assert str(config_file) not in discovery_entries[0]["command"]
+
+        discover_result = subprocess.run(
+            [*agent_scan_cmd, "guard", "discover", "--client", "cursor"],
+            input=json.dumps({"workspace_roots": [str(tmp_path)], "conversation_id": "e2e-conversation"}),
+            capture_output=True,
+            text=True,
+            timeout=60,
+            env={
+                **os.environ,
+                "PUSH_KEY": "test-pk-e2e",
+                "REMOTE_HOOKS_BASE_URL": fake_hook_server,
+                "MACHINE_ID": "e2e-machine-id",
+            },
+        )
+        assert discover_result.returncode == 0, (
+            f"guard discover failed:\nstdout: {discover_result.stdout}\nstderr: {discover_result.stderr}"
+        )
+        session_discovery = _FakeHookServer.requests[-1]
+        assert session_discovery["body"]["hook_event_name"] == "sessionStartServerDiscovery"
+        assert session_discovery["body"]["conversation_id"] == "e2e-conversation"
+        assert session_discovery["headers"]["X-Agent-Surface"] == "cloud"
+        assert "session_id" not in session_discovery["body"]
+        assert isinstance(session_discovery["body"]["servers"], list)
+        assert isinstance(session_discovery["body"]["discovery_duration_ms"], int)
+        assert session_discovery["body"]["discovery_duration_ms"] >= 0
+
+    @pytest.mark.parametrize("agent_scan_cmd", ["uv", "binary"], indirect=True)
+    def test_guard_install_codex(self, agent_scan_cmd, agent_scan_command, tmp_path, fake_hook_server):
+        config_file = tmp_path / "hooks.json"
+        _install(agent_scan_cmd, agent_scan_command, "codex", config_file, fake_hook_server)
+
+        data = json.loads(config_file.read_text())
+        assert "PreToolUse" in data["hooks"]
+        assert "Stop" in data["hooks"]
+        assert "SubagentStart" in data["hooks"]
+
+        discovery_groups = [
+            group
+            for group in data["hooks"]["SessionStart"]
+            if _DISCOVER_SCRIPT in group.get("hooks", [{}])[0].get("command", "")
+        ]
+        assert len(discovery_groups) == 1
+        assert "matcher" not in discovery_groups[0]
+        assert discovery_groups[0]["hooks"][0]["async"] is True
+        assert str(config_file) not in discovery_groups[0]["hooks"][0]["command"]
+
+        discover_result = subprocess.run(
+            [*agent_scan_cmd, "guard", "discover", "--client", "codex"],
+            input=json.dumps({"cwd": str(tmp_path), "session_id": "e2e"}),
+            capture_output=True,
+            text=True,
+            timeout=60,
+            env={
+                **os.environ,
+                "PUSH_KEY": "test-pk-e2e",
+                "REMOTE_HOOKS_BASE_URL": fake_hook_server,
+                "MACHINE_ID": "e2e-machine-id",
+            },
+        )
+        assert discover_result.returncode == 0, (
+            f"guard discover failed:\nstdout: {discover_result.stdout}\nstderr: {discover_result.stderr}"
+        )
+        session_discovery = _FakeHookServer.requests[-1]
+        assert session_discovery["body"]["hook_event_name"] == "sessionStartServerDiscovery"
+        assert session_discovery["body"]["session_id"] == "e2e"
+        assert isinstance(session_discovery["body"]["servers"], list)
+        assert isinstance(session_discovery["body"]["discovery_duration_ms"], int)
+        assert session_discovery["body"]["discovery_duration_ms"] >= 0
+
+    @pytest.mark.parametrize("agent_scan_cmd", ["uv", "binary"], indirect=True)
+    def test_guard_install_github_copilot(self, agent_scan_cmd, agent_scan_command, tmp_path, fake_hook_server):
+        # Mirror the real ~/.copilot/hooks/snyk-agent-guard.json layout: scripts land
+        # next to the config because its parent directory is named "hooks".
+        config_file = tmp_path / "hooks" / "snyk-agent-guard.json"
+        _install(agent_scan_cmd, agent_scan_command, "github-copilot", config_file, fake_hook_server)
+
+        data = json.loads(config_file.read_text())
+        assert data["version"] == 1
+        assert "PreToolUse" in data["hooks"]
+        assert "Stop" in data["hooks"]
+        assert "SubagentStart" in data["hooks"]
+
+        script_key = "powershell" if os.name == "nt" else "bash"
+        assert all(entry.get("type") == "command" for entry in data["hooks"]["SessionStart"])
+        discovery_entries = [
+            entry for entry in data["hooks"]["SessionStart"] if _DISCOVER_SCRIPT in entry.get(script_key, "")
+        ]
+        assert len(discovery_entries) == 1
+        assert set(discovery_entries[0]) == {"type", script_key}
+        assert str(config_file) not in discovery_entries[0][script_key]
+
+        discover_result = subprocess.run(
+            [*agent_scan_cmd, "guard", "discover", "--client", "github-copilot"],
+            input=json.dumps({"cwd": str(tmp_path), "session_id": "e2e"}),
+            capture_output=True,
+            text=True,
+            timeout=60,
+            env={
+                **os.environ,
+                "PUSH_KEY": "test-pk-e2e",
+                "REMOTE_HOOKS_BASE_URL": fake_hook_server,
+                "MACHINE_ID": "e2e-machine-id",
+            },
+        )
+        assert discover_result.returncode == 0, (
+            f"guard discover failed:\nstdout: {discover_result.stdout}\nstderr: {discover_result.stderr}"
+        )
+        session_discovery = _FakeHookServer.requests[-1]
+        assert session_discovery["body"]["hook_event_name"] == "sessionStartServerDiscovery"
+        assert session_discovery["body"]["session_id"] == "e2e"
+        assert isinstance(session_discovery["body"]["servers"], list)
+        assert isinstance(session_discovery["body"]["discovery_duration_ms"], int)
+        assert session_discovery["body"]["discovery_duration_ms"] >= 0
+
+
+class TestGuardUninstallE2E:
+    """Guard uninstall must remove only Agent Guard's hooks and scripts, via uv and the binary."""
+
+    @pytest.mark.parametrize("agent_scan_cmd", ["uv", "binary"], indirect=True)
+    @pytest.mark.parametrize(("client", "config_name", "user_hook", "event"), CLIENT_CASES)
+    def test_uninstall_preserves_user_hooks(
+        self, agent_scan_cmd, agent_scan_command, tmp_path, fake_hook_server, client, config_name, user_hook, event
+    ):
+        config_file = tmp_path / config_name
+        config_file.parent.mkdir(parents=True, exist_ok=True)
+        seeded: dict = {"hooks": {event: [user_hook]}}
+        if client in {"cursor", "github-copilot"}:
+            seeded = {"version": 1, **seeded}
+        seeded_text = json.dumps(seeded)
+        config_file.write_text(seeded_text)
+
+        _install(agent_scan_cmd, agent_scan_command, client, config_file, fake_hook_server)
+        assert "snyk-agent-guard" in config_file.read_text()
+        # Install backed up the seeded user config under Guard's own backup name.
+        assert Path(f"{config_file}.snyk-agent-guard.backup").read_text() == seeded_text
+
+        result = _uninstall(agent_scan_cmd, client, config_file)
+        content = config_file.read_text()
+        assert "snyk-agent-guard" not in content
+        assert json.loads(content)["hooks"] == {event: [user_hook]}
+        _assert_scripts_removed(config_file)
+        # Uninstall removes Guard's backup once the file is Guard-free.
+        assert not Path(f"{config_file}.snyk-agent-guard.backup").exists()
+        assert "was not revoked" in result.stdout
+        assert _FakeHookServer.deletes == []
+
+        # A second uninstall is a no-op that leaves the file untouched.
+        again = _uninstall(agent_scan_cmd, client, config_file)
+        assert "No Agent Guard hooks found" in again.stdout
+        assert config_file.read_text() == content
+
+    @pytest.mark.parametrize("agent_scan_cmd", ["uv", "binary"], indirect=True)
+    @pytest.mark.parametrize(("client", "config_name", "user_hook", "event"), CLIENT_CASES)
+    def test_reinstall_with_new_machine_id_backs_up_user_config(
+        self, agent_scan_cmd, agent_scan_command, tmp_path, fake_hook_server, client, config_name, user_hook, event
+    ):
+        config_file = tmp_path / config_name
+        config_file.parent.mkdir(parents=True, exist_ok=True)
+        seeded: dict = {"hooks": {event: [user_hook]}}
+        if client in {"cursor", "github-copilot"}:
+            seeded = {"version": 1, **seeded}
+        config_file.write_text(json.dumps(seeded))
+
+        _install(agent_scan_cmd, agent_scan_command, client, config_file, fake_hook_server, "machine-1")
+        # The re-install rewrites Guard's previous config; the backup is that config minus Guard.
+        _install(agent_scan_cmd, agent_scan_command, client, config_file, fake_hook_server, "machine-2")
+        assert "machine-2" in config_file.read_text()
+        backup = Path(f"{config_file}.snyk-agent-guard.backup")
+        assert json.loads(backup.read_text()) == seeded
+
+        _uninstall(agent_scan_cmd, client, config_file)
+        assert json.loads(config_file.read_text()) == seeded
+        assert not backup.exists()
+
+    @pytest.mark.parametrize("agent_scan_cmd", ["uv", "binary"], indirect=True)
+    @pytest.mark.parametrize(("client", "config_name", "user_hook", "event"), CLIENT_CASES)
+    def test_uninstall_clean_config(
+        self, agent_scan_cmd, agent_scan_command, tmp_path, fake_hook_server, client, config_name, user_hook, event
+    ):
+        config_file = tmp_path / config_name
+        _install(agent_scan_cmd, agent_scan_command, client, config_file, fake_hook_server)
+
+        _uninstall(agent_scan_cmd, client, config_file)
+        _assert_scripts_removed(config_file)
+        # Install created the file and the hooks dir (Copilot's config lives inside it);
+        # nothing else was in them, so both are gone.
+        assert list(tmp_path.iterdir()) == []
+
+    @pytest.mark.parametrize("agent_scan_cmd", ["uv", "binary"], indirect=True)
+    @pytest.mark.parametrize(("client", "config_name", "user_hook", "event"), CLIENT_CASES)
+    def test_uninstall_revokes_push_key(
+        self, agent_scan_cmd, agent_scan_command, tmp_path, fake_hook_server, client, config_name, user_hook, event
+    ):
+        config_file = tmp_path / config_name
+        _install(agent_scan_cmd, agent_scan_command, client, config_file, fake_hook_server)
+
+        result = _uninstall(agent_scan_cmd, client, config_file, SNYK_TOKEN="e2e-token", TENANT_ID="e2e-tenant")
+        assert "revoked" in result.stdout
+        assert "not revoked" not in result.stdout
+        assert len(_FakeHookServer.deletes) == 1
+        delete = _FakeHookServer.deletes[0]
+        assert delete["path"].startswith("/hidden/tenants/e2e-tenant/mcp-scan/push-key")
+        headers = {k.lower(): v for k, v in delete["headers"].items()}
+        assert headers["x-client-id"] == "test-pk-e2e"
+        # Localhost targets never receive the Snyk token.
+        assert "authorization" not in headers
+
+    @pytest.mark.parametrize("agent_scan_cmd", ["uv", "binary"], indirect=True)
+    def test_uninstall_all_rejects_file(self, agent_scan_cmd, tmp_path):
+        result = _run_cli(
+            agent_scan_cmd, "guard", "uninstall", "all", "--file", str(tmp_path / "x.json"), env=_guard_env()
+        )
+        assert result.returncode != 0
+        assert "--file cannot be used with client 'all'" in result.stdout + result.stderr
+
+
+def _fake_token_command(tmp_path: Path) -> Path:
+    """A stand-in for the ADS installer's `<command> token --base-url <url>`."""
+    command = tmp_path / "bin" / "ads-installer"
+    command.parent.mkdir()
+    command.write_text(
+        '#!/bin/bash\n[ "$1" = token ] && [ "$2" = --base-url ] && [ -n "$3" ] || exit 2\necho e2e-machine-token\n'
+    )
+    command.chmod(0o755)
+    return command
+
+
+@pytest.mark.skipif(os.name == "nt", reason="the fake token command is a bash script; PowerShell has unit tests")
+class TestGuardMachineIdentityE2E:
+    """Machine identity (ADS_TOKEN_COMMAND + TENANT_ID) through the real CLI, via uv and the binary."""
+
+    @staticmethod
+    def _install_env(token_command: Path, agent_scan_command) -> dict[str, str]:
+        # Installers still pass a push key for older Guard versions; machine identity ignores it.
+        return _guard_env(
+            ADS_TOKEN_COMMAND=str(token_command),
+            TENANT_ID="e2e-tenant",
+            PUSH_KEY="installer-pk",
+            AGENT_SCAN_COMMAND=str(agent_scan_command),
+        )
+
+    @pytest.mark.parametrize("agent_scan_cmd", ["uv", "binary"], indirect=True)
+    @pytest.mark.parametrize(("client", "config_name", "user_hook", "event"), CLIENT_CASES)
+    def test_install_and_uninstall(
+        self, agent_scan_cmd, agent_scan_command, tmp_path, fake_hook_server, client, config_name, user_hook, event
+    ):
+        config_file = tmp_path / "agent" / config_name
+        token_command = _fake_token_command(tmp_path)
+        result = _run_cli(
+            agent_scan_cmd,
+            "guard",
+            "install",
+            client,
+            "--file",
+            str(config_file),
+            "--url",
+            fake_hook_server,
+            "--machine-id",
+            "e2e-machine-id",
+            env=self._install_env(token_command, agent_scan_command),
+        )
+        assert result.returncode == 0, f"guard install failed:\n{_describe(result)}"
+
+        # The hook commands carry the machine identity and never the installer's push key.
+        installed = config_file.read_text()
+        assert f"ADS_TOKEN_COMMAND='{token_command}'" in installed
+        assert "TENANT_ID='e2e-tenant'" in installed
+        assert "installer-pk" not in installed
+
+        # Every event, the hook script's test event included, goes to the tenant route with
+        # the token, never with a push key.
+        assert _FakeHookServer.requests
+        assert "hooksConfigured" in [r["body"]["hook_event_name"] for r in _FakeHookServer.requests]
+        for request in _FakeHookServer.requests:
+            assert request["path"].startswith("/hidden/tenants/e2e-tenant/agent-monitor/hooks/"), request["path"]
+            headers = {k.lower(): v for k, v in request["headers"].items()}
+            assert headers["authorization"] == "Bearer e2e-machine-token"
+            assert "x-client-id" not in headers
+        assert "installer-pk" not in result.stdout + result.stderr
+        assert "e2e-machine-token" not in result.stdout + result.stderr
+
+        # Machine identity has no push key, so uninstall revokes nothing even with SNYK_TOKEN set.
+        result = _uninstall(agent_scan_cmd, client, config_file, SNYK_TOKEN="e2e-token", TENANT_ID="e2e-tenant")
+        assert "snyk-agent-guard" not in (config_file.read_text() if config_file.exists() else "")
+        _assert_scripts_removed(config_file)
+        assert _FakeHookServer.deletes == []
+        assert "revoked" not in result.stdout
+
+    @pytest.mark.parametrize("agent_scan_cmd", ["uv", "binary"], indirect=True)
+    def test_managed_install_is_refused(self, agent_scan_cmd, agent_scan_command, tmp_path, fake_hook_server):
+        result = _run_cli(
+            agent_scan_cmd,
+            "guard",
+            "install",
+            "claude",
+            "--managed",
+            "--url",
+            fake_hook_server,
+            "--machine-id",
+            "e2e-machine-id",
+            env=self._install_env(_fake_token_command(tmp_path), agent_scan_command),
+        )
+        assert result.returncode != 0
+        assert "Managed installs use a push key" in result.stdout + result.stderr
+        assert _FakeHookServer.requests == []
+
+    @pytest.mark.parametrize("agent_scan_cmd", ["uv", "binary"], indirect=True)
+    def test_failing_token_command_fails_the_install(
+        self, agent_scan_cmd, agent_scan_command, tmp_path, fake_hook_server
+    ):
+        token_command = _fake_token_command(tmp_path)
+        token_command.write_text("#!/bin/bash\nexit 1\n")
+        config_file = tmp_path / "settings.json"
+        result = _run_cli(
+            agent_scan_cmd,
+            "guard",
+            "install",
+            "claude",
+            "--file",
+            str(config_file),
+            "--url",
+            fake_hook_server,
+            "--machine-id",
+            "e2e-machine-id",
+            env=self._install_env(token_command, agent_scan_command),
+        )
+        assert result.returncode != 0
+        assert not config_file.exists()
+        assert not (tmp_path / "hooks").exists()
+        assert _FakeHookServer.requests == []

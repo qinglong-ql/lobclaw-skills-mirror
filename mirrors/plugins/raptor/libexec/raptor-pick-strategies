@@ -1,0 +1,343 @@
+#!/usr/bin/env python3
+# ruff: noqa: RUF100, I001
+# (preamble protection; see .github/tests/test_libexec_marker_coverage.py)
+"""Print CWE-strategy guidance for a function under review.
+
+Usage:
+  raptor-pick-strategies [--file PATH] [--function NAME] [--cwe CWE-XX]
+                         [--calls call1,call2,...] [--includes h1,h2,...]
+                         [--max-strategies N]
+                         [--no-general]
+                         [--target TARGET_ROOT] [--profile NAME]
+  raptor-pick-strategies --finding-id ID --findings-json PATH
+                         [--target TARGET_ROOT] [...]
+  raptor-pick-strategies --params-file PATH [--target TARGET_ROOT] [...]
+
+File-mediated inputs (for agents): the file/function/CWE values of a
+finding are scanned-repo-derived text and must never be retyped onto a
+shell command line (the shell would expand $(...) or backticks an
+attacker-chosen name carries). Instead pass the run's findings.json
+plus the finding id (`--finding-id FIND-3 --findings-json
+<out>/findings.json` — both values are run-controlled tokens), or
+write the parameters as a JSON object (keys: cwe, file, function,
+calls, includes) with the Write tool and pass `--params-file`. The
+file channels are mutually exclusive with the inline value flags.
+
+Outputs the matching strategies as a markdown block ready to inject
+into reasoning. Used by /validate stage skills, /audit's driver, and
+operators who want bug-class context for a function.
+
+Each input is optional — the picker fires on whatever signal is
+supplied. Bare invocation (no args) returns the ``general`` strategy,
+which always matches. Higher-leverage signals (in descending order):
+
+  * ``--cwe CWE-XX``  — direct evidence; heavy 100-pt match per
+                         strategy that lists the CWE.
+  * ``--calls c1,c2`` — function callees from inventory call graph;
+                         strong mechanical signal.
+  * ``--includes h1,h2`` — header includes; strong for C/C++.
+  * ``--file PATH``   — substring path matching.
+  * ``--function NAME`` — token match against function-name
+                          components.
+
+Exit codes:
+  0  — strategies rendered
+  1  — invalid arguments
+  2  — substrate not installed (older deployments)
+"""
+import sys
+from pathlib import Path
+
+# ─── trust-marker check (do not import; inline by design) ───
+# fmt: off
+import os  # noqa: E402
+if not (os.environ.get("CLAUDECODE")
+        or os.environ.get("_RAPTOR_TRUSTED")):
+    sys.stderr.write(
+        f"{sys.argv[0]}: internal dispatch script.\n"
+        "  Run via 'bin/raptor' instead.\n"
+        "  Tests / power users: set _RAPTOR_TRUSTED=1 to bypass.\n"
+    )
+    sys.exit(2)
+# fmt: on
+# ─── end trust-marker check ─────────────────────────────────
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import core.startup.process_init  # noqa: E402,F401
+
+import argparse  # noqa: E402
+
+
+def _split_csv(value):
+    """Comma-separated → list, dropping empty members."""
+    if not value:
+        return []
+    return [v.strip() for v in value.split(",") if v.strip()]
+
+
+def _str_field(obj: dict, *names: str) -> str:
+    """First string-typed value among *names* in *obj*, else ''."""
+    for name in names:
+        value = obj.get(name)
+        if isinstance(value, str):
+            return value
+    return ""
+
+
+def _load_finding(findings_json: str, finding_id: str) -> dict:
+    """Look up *finding_id* in a findings.json document.
+
+    Accepts the pipeline container shape (``{"findings": [...]}``)
+    and a bare list. Raises ValueError with a precise reason when the
+    document or the id does not resolve to a finding object.
+    """
+    import json
+    raw = Path(findings_json).read_text(encoding="utf-8")
+    try:
+        data = json.loads(raw)
+    except json.JSONDecodeError as e:
+        raise ValueError(f"{findings_json}: not valid JSON: {e}") from e
+    findings = data.get("findings") if isinstance(data, dict) else data
+    if not isinstance(findings, list):
+        raise ValueError(
+            f"{findings_json}: expected a findings list "
+            f"(bare or under a 'findings' key)"
+        )
+    for finding in findings:
+        if isinstance(finding, dict) and finding.get("id") == finding_id:
+            return finding
+    raise ValueError(
+        f"{findings_json}: no finding with id {finding_id!r}"
+    )
+
+
+# Keys a --params-file object may carry — exactly the inline value
+# flags the file channel replaces. Unknown keys are refused so a typo
+# ('functon') degrades loudly instead of silently weakening the match.
+_PARAMS_FILE_KEYS = frozenset(
+    {"cwe", "file", "function", "calls", "includes"})
+
+
+def _load_params(params_file: str) -> dict:
+    """Load a --params-file JSON object, validating key set and types.
+
+    ``calls``/``includes`` may be a list of strings or a
+    comma-separated string; other values must be strings.
+    """
+    import json
+    raw = Path(params_file).read_text(encoding="utf-8")
+    try:
+        data = json.loads(raw)
+    except json.JSONDecodeError as e:
+        raise ValueError(f"{params_file}: not valid JSON: {e}") from e
+    if not isinstance(data, dict):
+        raise ValueError(
+            f"{params_file}: expected a JSON object with keys "
+            f"{sorted(_PARAMS_FILE_KEYS)}"
+        )
+    unknown = sorted(set(data) - _PARAMS_FILE_KEYS)
+    if unknown:
+        raise ValueError(
+            f"{params_file}: unknown keys {unknown}; allowed keys are "
+            f"{sorted(_PARAMS_FILE_KEYS)}"
+        )
+    params: dict = {}
+    for key, value in data.items():
+        if key in ("calls", "includes"):
+            if isinstance(value, list):
+                if not all(isinstance(v, str) for v in value):
+                    raise ValueError(
+                        f"{params_file}: {key!r} list members must be "
+                        f"strings")
+                params[key] = [v.strip() for v in value if v.strip()]
+            elif isinstance(value, str):
+                params[key] = _split_csv(value)
+            else:
+                raise ValueError(
+                    f"{params_file}: {key!r} must be a list of strings "
+                    f"or a comma-separated string")
+        elif isinstance(value, str):
+            params[key] = value
+        else:
+            raise ValueError(
+                f"{params_file}: {key!r} must be a string")
+    return params
+
+
+def main():
+    p = argparse.ArgumentParser(
+        prog="raptor-pick-strategies",
+        description=(
+            "Print CWE-strategy guidance for a function under review."
+        ),
+    )
+    p.add_argument("--file", default="",
+                   help="repo-relative source file path")
+    p.add_argument("--function", default="",
+                   help="function name (used for keyword matching)")
+    p.add_argument("--cwe", default="",
+                   help="CWE id (e.g., CWE-78). Heaviest signal.")
+    p.add_argument(
+        "--calls", default="",
+        help="comma-separated callee names from the inventory call "
+             "graph",
+    )
+    p.add_argument(
+        "--includes", default="",
+        help="comma-separated header includes (mostly for C/C++)",
+    )
+    p.add_argument("--max-strategies", type=int, default=3,
+                   help="cap on strategies to render (default 3)")
+    p.add_argument(
+        "--no-general", action="store_true",
+        help="don't pin the always-on general strategy",
+    )
+    p.add_argument(
+        "--target", default="",
+        help="target root under analysis — a detected Linux kernel "
+             "tree/module merges the linux_kernel signal profile "
+             "(the kernel API signal bulk) into the strategies; also "
+             "loads the owning project's threat model and merges CWE "
+             "ids named by its in-scope vuln classes as a CWE prior",
+    )
+    p.add_argument(
+        "--profile", default="",
+        help="explicit signal-profile name (e.g. linux_kernel) — "
+             "merged regardless of target detection",
+    )
+    p.add_argument(
+        "--findings-json", default="",
+        help="path to the run's findings.json; with --finding-id, the "
+             "finding's cwe_id/file/function are read from the file so "
+             "scanned-repo values never ride a shell line",
+    )
+    p.add_argument(
+        "--finding-id", default="",
+        help="finding id (e.g. FIND-3) to look up in --findings-json",
+    )
+    p.add_argument(
+        "--params-file", default="",
+        help="JSON object file carrying the match parameters (keys: "
+             "cwe, file, function, calls, includes); the file-safe "
+             "alternative to the inline value flags",
+    )
+    args = p.parse_args()
+
+    # The file channels exist so untrusted-derived values never appear
+    # on the command line — mixing them with inline value flags would
+    # make precedence ambiguous and re-open the inline lane. Refuse.
+    inline_used = [name for name, value in (
+        ("--file", args.file), ("--function", args.function),
+        ("--cwe", args.cwe), ("--calls", args.calls),
+        ("--includes", args.includes)) if value]
+    file_channels = [name for name, value in (
+        ("--finding-id", args.finding_id),
+        ("--params-file", args.params_file)) if value]
+    if len(file_channels) > 1:
+        sys.stderr.write(
+            "raptor-pick-strategies: --finding-id and --params-file "
+            "are mutually exclusive\n")
+        return 1
+    if file_channels and inline_used:
+        sys.stderr.write(
+            f"raptor-pick-strategies: {file_channels[0]} is mutually "
+            f"exclusive with inline value flags "
+            f"({', '.join(inline_used)})\n")
+        return 1
+    if bool(args.finding_id) != bool(args.findings_json):
+        sys.stderr.write(
+            "raptor-pick-strategies: --finding-id and --findings-json "
+            "must be supplied together\n")
+        return 1
+
+    if args.finding_id:
+        try:
+            finding = _load_finding(args.findings_json, args.finding_id)
+        except (OSError, ValueError) as e:
+            sys.stderr.write(f"raptor-pick-strategies: {e}\n")
+            return 1
+        args.cwe = _str_field(finding, "cwe_id", "cwe")
+        args.file = _str_field(finding, "file")
+        args.function = _str_field(finding, "function")
+    elif args.params_file:
+        try:
+            params = _load_params(args.params_file)
+        except (OSError, ValueError) as e:
+            sys.stderr.write(f"raptor-pick-strategies: {e}\n")
+            return 1
+        args.cwe = params.get("cwe", "")
+        args.file = params.get("file", "")
+        args.function = params.get("function", "")
+        args.calls = ",".join(params.get("calls", []))
+        args.includes = ",".join(params.get("includes", []))
+
+    try:
+        from core.llm.cwe_strategies import (
+            pick_strategies,
+            render_strategies,
+        )
+    except ImportError as e:
+        sys.stderr.write(
+            f"raptor-pick-strategies: cwe_strategies substrate "
+            f"unavailable: {e}\n"
+        )
+        return 2
+
+    candidate_cwes = [args.cwe] if args.cwe else []
+    # Threat-model CWE prior: the project's in-scope vuln classes name
+    # CWE ids in operator prose; merge them as candidate CWEs so the
+    # operator's scoping document steers which lenses fire, not just
+    # what the prompt says. Fail-soft — no model, no change.
+    if args.target:
+        try:
+            from core.threat_model import cwe_focus_ids, load_for_target
+            tm = load_for_target(Path(args.target))
+            if tm is not None:
+                for cwe in cwe_focus_ids(tm.in_scope_vuln_classes):
+                    if cwe not in candidate_cwes:
+                        candidate_cwes.append(cwe)
+        except Exception as e:  # noqa: BLE001 — prior is advisory
+            sys.stderr.write(
+                f"raptor-pick-strategies: threat-model CWE prior "
+                f"skipped: {e}\n"
+            )
+
+    try:
+        picked = pick_strategies(
+            file_path=args.file,
+            function_name=args.function,
+            file_includes=_split_csv(args.includes),
+            function_calls_made=_split_csv(args.calls),
+            candidate_cwes=candidate_cwes,
+            max_strategies=args.max_strategies,
+            always_include_general=not args.no_general,
+            target_path=args.target or None,
+            profile=args.profile or None,
+        )
+    except Exception as e:  # noqa: BLE001 — report and exit nonzero
+        sys.stderr.write(f"raptor-pick-strategies: picker error: {e}\n")
+        return 1
+
+    # Honour --no-general strictly: the picker falls through to
+    # general when nothing else matched, but the operator asked for
+    # specialised lenses only.
+    if args.no_general:
+        picked = [s for s in picked if s.name != "general"]
+
+    if not picked:
+        # Edge: no strategies fired AND general was excluded. Emit
+        # an explicit no-match marker so the caller sees the result
+        # rather than thinking the helper crashed.
+        print("# Bug-class lenses")
+        print()
+        print("(no matching strategies for this context)")
+        return 0
+
+    print("# Bug-class lenses for this function/finding")
+    print()
+    print(render_strategies(picked))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

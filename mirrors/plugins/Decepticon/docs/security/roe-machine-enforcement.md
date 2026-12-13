@@ -1,0 +1,120 @@
+# RoE machine enforcement
+
+The operator/client owns reviewed `plan/roe.json`. Soundwave can prepare a
+separate candidate; it cannot rewrite that protected scope. See
+[provisioning](../roe-provisioning.md) and the
+[extension contract](../design/extension-contract.md).
+
+The `machine_enforcement` block is enforced by exactly two components:
+
+| Control | Enforced by |
+| --- | --- |
+| Network scope (`in_scope`, `out_of_scope`, `forbidden_destinations`, `allow_cloud_metadata`, `allow_sensitive_tlds`) | The engagement sandbox's OpenShell policy, compiled by [`policy_compiler`](../../packages/decepticon/decepticon/middleware/policy_compiler.py) |
+| Execution time (`authorized_windows`, `blackout_windows`) | [`TimeWindowMiddleware`](../../packages/decepticon/decepticon/middleware/time_window.py) |
+
+There is no application-layer target or command check. The former RoE guardrail
+middleware (target extraction, `forbidden_command_patterns`, request pacing,
+concurrency limits, the `.abort` marker and the `audit/roe-decisions.jsonl`
+decision ledger) was removed; `decepticon.middleware.roe` remains importable for
+one release as an inert, deprecated shim.
+
+## Supported fields
+
+| Field | Default | Runtime use |
+| --- | --- | --- |
+| `in_scope` | empty list | Compiled into allowed OpenShell endpoints; an empty list is a compile error |
+| `out_of_scope` | empty list | Must not intersect `in_scope` (compile error) |
+| `forbidden_destinations` | empty list | Must not be covered by `in_scope` (compile error) |
+| `allow_cloud_metadata` | false | Controls the built-in IMDS denials checked at compile time |
+| `allow_sensitive_tlds` | false | Controls the `.gov`, `.mil`, `.edu`, `.int` compile-time check |
+| `authorized_windows` | empty list | When nonempty, runs execute only inside a listed interval |
+| `blackout_windows` | empty list | Runs never execute inside a listed interval |
+| `forbidden_command_patterns`, `max_concurrent_connections`, `min_inter_request_delay_ms` | unset | **Not enforced.** Compiling an RoE that sets them logs a warning and returns it in `CompiledRoePolicy.warnings`; remove them |
+
+`MachineEnforcement` has no `mode` field; a legacy `mode` key is ignored.
+
+Scope lists accept strings or `{ "target": "...", "type": "..." }` objects. `*`
+matches one DNS label, not the apex or deeper descendants. Endpoint ports are
+pinned by `DECEPTICON_OPENSHELL_ROE_PORTS`; binaries by
+`DECEPTICON_OPENSHELL_ROE_BINARIES` (default: any binary).
+
+Window entries accept `{ "start": "<ISO datetime>", "end": "<ISO datetime>" }`
+or a two-element pair; intervals include the start and exclude the end.
+Invalid or nonpositive intervals are skipped by the parser.
+
+## Network scope
+
+OpenShell is the only network-boundary authority. The trusted admission
+resolver compiles the machine block into an OpenShell `SandboxPolicy` and
+attaches it at sandbox creation, so the sandbox is born confined. The policy
+applies to every connection any process in the sandbox opens, including
+redirects, subresources and traffic started by tools the agent runs. Admission
+verifies that the effective policy matches the compiled RoE and is rechecked
+before every execution; a changed RoE revokes the binding.
+
+## Execution time windows
+
+`TimeWindowMiddleware` runs right after the engagement context in the
+orchestrator and every target-acting specialist (the `time-window` slot). It
+checks the current time at the very start of a run (`before_agent`) and before
+every model call (`before_model`).
+
+Outside the window the run **pauses** with a LangGraph `interrupt` whose payload
+is `{"kind": "decepticon.time_window", "phase", "code", "detail", "resume_at"}`.
+`resume_at` is the next instant the window allows work: the start of the next
+authorized window or the end of the current blackout. A tool call that is
+already executing finishes first, and no model call happens while paused.
+
+`decepticon-cli time-window-resume` resumes paused threads once `resume_at` has
+passed (`--watch` keeps it running; `--list` shows paused runs). Compose runs it
+as the `time-window-resumer` service. A resumed run re-enters the same hook: if
+the window is open it continues exactly where it stopped, otherwise it pauses
+again. Without a checkpointer, or when no future window exists, the run ends
+instead and its final `AIMessage` carries `decepticon_time_window_stop`. Codes
+are `OUTSIDE_TESTING_WINDOW` and `BLACKOUT_WINDOW`.
+
+Planning, reporting and source-analysis roles (soundwave, finding_reporter,
+detector, vulnresearch, blue_cell) do not carry the slot, so an engagement can
+be planned and reported outside its testing window.
+
+## Scheduled engagements
+
+`decepticon-cli schedule` starts engagement runs on the LangGraph server's
+cron (the server owns the scheduler). Two modes:
+
+- `--mode reassess` (default): each tick starts a fresh thread — periodic
+  re-assessment / continuous monitoring. Pair it with a baseline diff
+  downstream to report only what changed.
+- `--mode campaign`: each tick continues one thread — a long engagement that
+  progresses across scheduled slots. With `TimeWindowMiddleware` and
+  `time-window-resume`, the campaign only works inside its RoE time window and
+  resumes across pauses.
+
+```sh
+decepticon-cli schedule create --assistant recon --schedule "0 2 * * 1" \
+  --engagement acme --workspace /workspace/acme --prompt "weekly external recon"
+decepticon-cli schedule list
+decepticon-cli schedule delete <cron_id>
+```
+
+`--multitask reject` (default) skips a tick while the previous run is still
+active. Align the cron expression with the RoE `authorized_windows` so a run
+does not start only to pause immediately. Scheduling and triggers never widen
+scope: a scheduled run is still bound to the engagement's RoE and OpenShell
+policy.
+
+## Example machine block
+
+```json
+{
+  "machine_enforcement": {
+    "in_scope": ["*.example.test", "192.0.2.0/24"],
+    "out_of_scope": ["billing.example.test"],
+    "authorized_windows": [
+      {"start": "2026-11-12T00:00:00Z", "end": "2026-11-12T09:00:00Z"}
+    ]
+  }
+}
+```
+
+The real target authorization comes from the operator, not these example values.

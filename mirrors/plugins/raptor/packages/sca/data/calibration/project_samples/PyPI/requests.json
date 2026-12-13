@@ -1,0 +1,1339 @@
+{
+  "_source": {
+    "fetched_at": "2026-12-02T01:30:20Z",
+    "git_ref": "v2.31.0",
+    "license": "MIT (RAPTOR-generated fields only; upstream advisory data retains its own terms)",
+    "name": "RAPTOR SCA scan of requests",
+    "project_license": "Apache-2.0",
+    "provenance": "Scan output produced by RAPTOR's SCA pipeline against https://github.com/psf/requests.git@v2.31.0. Project source not redistributed.",
+    "url": "https://github.com/psf/requests.git"
+  },
+  "findings": [
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-114134"
+        ],
+        "id": "GHSA-cg8m-r9f2-5wm2"
+      },
+      "cvss_score": 8.7,
+      "dep_name": "black",
+      "dep_version": "22.3.0",
+      "direct": true,
+      "ecosystem": "PyPI",
+      "epss": 0.00404,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:PyPI:black:22.3.0:GHSA-cg8m-r9f2-5wm2",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:pypi/black@22.3.0",
+      "raptor_risk_estimate": 9.560637614930346,
+      "reachability": {
+        "confidence": {
+          "level": "low",
+          "numeric": 0.3
+        },
+        "verdict": "not_evaluated"
+      },
+      "risk_components": {
+        "final": 9.560637614930346
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2024-21503",
+          "PYSEC-2024-48"
+        ],
+        "id": "GHSA-fj7x-q9j7-g6q6"
+      },
+      "cvss_score": 5.3,
+      "dep_name": "black",
+      "dep_version": "22.3.0",
+      "direct": true,
+      "ecosystem": "PyPI",
+      "epss": 0.00979,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:PyPI:black:22.3.0:GHSA-fj7x-q9j7-g6q6",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:pypi/black@22.3.0",
+      "raptor_risk_estimate": 16.919987324642804,
+      "reachability": {
+        "confidence": {
+          "level": "low",
+          "numeric": 0.3
+        },
+        "verdict": "not_evaluated"
+      },
+      "risk_components": {
+        "final": 16.919987324642804
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-31900",
+          "GHSA-v53h-f6m7-xcgm"
+        ],
+        "id": "PYSEC-2026-2120"
+      },
+      "cvss_score": 9.8,
+      "dep_name": "black",
+      "dep_version": "22.3.0",
+      "direct": true,
+      "ecosystem": "PyPI",
+      "epss": 0.00522,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:PyPI:black:22.3.0:PYSEC-2026-2120",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:pypi/black@22.3.0",
+      "raptor_risk_estimate": 10.782687489969417,
+      "reachability": {
+        "confidence": {
+          "level": "low",
+          "numeric": 0.3
+        },
+        "verdict": "not_evaluated"
+      },
+      "risk_components": {
+        "final": 10.782687489969417
+      },
+      "severity": "critical",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-32274",
+          "GHSA-3936-cmfr-pm3m"
+        ],
+        "id": "PYSEC-2026-2121"
+      },
+      "cvss_score": 7.5,
+      "dep_name": "black",
+      "dep_version": "22.3.0",
+      "direct": true,
+      "ecosystem": "PyPI",
+      "epss": 0.00691,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:PyPI:black:22.3.0:PYSEC-2026-2121",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:pypi/black@22.3.0",
+      "raptor_risk_estimate": 8.266561784981478,
+      "reachability": {
+        "confidence": {
+          "level": "low",
+          "numeric": 0.3
+        },
+        "verdict": "not_evaluated"
+      },
+      "risk_components": {
+        "final": 8.266561784981478
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [],
+        "id": "GHSA-39hc-v87j-747x"
+      },
+      "cvss_score": null,
+      "dep_name": "cryptography",
+      "dep_version": null,
+      "direct": true,
+      "ecosystem": "PyPI",
+      "epss": null,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:PyPI:cryptography:*:GHSA-39hc-v87j-747x",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "medium",
+        "numeric": 0.7
+      },
+      "purl": "pkg:pypi/cryptography",
+      "raptor_risk_estimate": 5.899256999999999,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 5.899256999999999
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "medium",
+        "numeric": 0.7
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2023-50782",
+          "PYSEC-2026-1283"
+        ],
+        "id": "GHSA-3ww4-gg4f-jr7f"
+      },
+      "cvss_score": 8.7,
+      "dep_name": "cryptography",
+      "dep_version": null,
+      "direct": true,
+      "ecosystem": "PyPI",
+      "epss": 0.01118,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:PyPI:cryptography:*:GHSA-3ww4-gg4f-jr7f",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "medium",
+        "numeric": 0.7
+      },
+      "purl": "pkg:pypi/cryptography",
+      "raptor_risk_estimate": 12.273563572172383,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 12.273563572172383
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "medium",
+        "numeric": 0.7
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [],
+        "id": "GHSA-537c-gmf6-5ccf"
+      },
+      "cvss_score": 7.5,
+      "dep_name": "cryptography",
+      "dep_version": null,
+      "direct": true,
+      "ecosystem": "PyPI",
+      "epss": null,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:PyPI:cryptography:*:GHSA-537c-gmf6-5ccf",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "medium",
+        "numeric": 0.7
+      },
+      "purl": "pkg:pypi/cryptography",
+      "raptor_risk_estimate": 11.061106874999998,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 11.061106874999998
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "medium",
+        "numeric": 0.7
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [],
+        "id": "GHSA-5cpq-8wj7-hf2v"
+      },
+      "cvss_score": null,
+      "dep_name": "cryptography",
+      "dep_version": null,
+      "direct": true,
+      "ecosystem": "PyPI",
+      "epss": null,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:PyPI:cryptography:*:GHSA-5cpq-8wj7-hf2v",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "medium",
+        "numeric": 0.7
+      },
+      "purl": "pkg:pypi/cryptography",
+      "raptor_risk_estimate": 5.899256999999999,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 5.899256999999999
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "medium",
+        "numeric": 0.7
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2024-26130",
+          "PYSEC-2024-225"
+        ],
+        "id": "GHSA-6vqw-3v5j-54x4"
+      },
+      "cvss_score": 7.5,
+      "dep_name": "cryptography",
+      "dep_version": null,
+      "direct": true,
+      "ecosystem": "PyPI",
+      "epss": 0.00831,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:PyPI:cryptography:*:GHSA-6vqw-3v5j-54x4",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "medium",
+        "numeric": 0.7
+      },
+      "purl": "pkg:pypi/cryptography",
+      "raptor_risk_estimate": 7.3263900488625,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 7.3263900488625
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "medium",
+        "numeric": 0.7
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2024-0727",
+          "PYSEC-2026-1285"
+        ],
+        "id": "GHSA-9v9h-cgj8-h64p"
+      },
+      "cvss_score": 5.5,
+      "dep_name": "cryptography",
+      "dep_version": null,
+      "direct": true,
+      "ecosystem": "PyPI",
+      "epss": 0.03187,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:PyPI:cryptography:*:GHSA-9v9h-cgj8-h64p",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "medium",
+        "numeric": 0.7
+      },
+      "purl": "pkg:pypi/cryptography",
+      "raptor_risk_estimate": 5.5039190231025,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 5.5039190231025
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "medium",
+        "numeric": 0.7
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2023-38325",
+          "PYSEC-2023-112"
+        ],
+        "id": "GHSA-cf7p-gm2m-833m"
+      },
+      "cvss_score": 8.7,
+      "dep_name": "cryptography",
+      "dep_version": null,
+      "direct": true,
+      "ecosystem": "PyPI",
+      "epss": 0.00726,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:PyPI:cryptography:*:GHSA-cf7p-gm2m-833m",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "medium",
+        "numeric": 0.7
+      },
+      "purl": "pkg:pypi/cryptography",
+      "raptor_risk_estimate": 16.269918791370955,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 16.269918791370955
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "medium",
+        "numeric": 0.7
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2018-10903",
+          "PYSEC-2018-52"
+        ],
+        "id": "GHSA-fcf9-3qw3-gxmj"
+      },
+      "cvss_score": 8.7,
+      "dep_name": "cryptography",
+      "dep_version": null,
+      "direct": true,
+      "ecosystem": "PyPI",
+      "epss": 0.03196,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:PyPI:cryptography:*:GHSA-fcf9-3qw3-gxmj",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "medium",
+        "numeric": 0.7
+      },
+      "purl": "pkg:pypi/cryptography",
+      "raptor_risk_estimate": 8.706992170337996,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 8.706992170337996
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "medium",
+        "numeric": 0.7
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [],
+        "id": "GHSA-h4gh-qq45-vh27"
+      },
+      "cvss_score": null,
+      "dep_name": "cryptography",
+      "dep_version": null,
+      "direct": true,
+      "ecosystem": "PyPI",
+      "epss": null,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:PyPI:cryptography:*:GHSA-h4gh-qq45-vh27",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "medium",
+        "numeric": 0.7
+      },
+      "purl": "pkg:pypi/cryptography",
+      "raptor_risk_estimate": 5.899256999999999,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 5.899256999999999
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "medium",
+        "numeric": 0.7
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2020-25659",
+          "PYSEC-2021-62"
+        ],
+        "id": "GHSA-hggm-jpg3-v476"
+      },
+      "cvss_score": 8.2,
+      "dep_name": "cryptography",
+      "dep_version": null,
+      "direct": true,
+      "ecosystem": "PyPI",
+      "epss": 0.02463,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:PyPI:cryptography:*:GHSA-hggm-jpg3-v476",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "medium",
+        "numeric": 0.7
+      },
+      "purl": "pkg:pypi/cryptography",
+      "raptor_risk_estimate": 8.145717579279,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 8.145717579279
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "medium",
+        "numeric": 0.7
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [],
+        "id": "GHSA-jm77-qphf-c4w8"
+      },
+      "cvss_score": null,
+      "dep_name": "cryptography",
+      "dep_version": null,
+      "direct": true,
+      "ecosystem": "PyPI",
+      "epss": null,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:PyPI:cryptography:*:GHSA-jm77-qphf-c4w8",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "medium",
+        "numeric": 0.7
+      },
+      "purl": "pkg:pypi/cryptography",
+      "raptor_risk_estimate": 5.899256999999999,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 5.899256999999999
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "medium",
+        "numeric": 0.7
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-34073",
+          "PYSEC-2026-35"
+        ],
+        "id": "GHSA-m959-cc7f-wv43"
+      },
+      "cvss_score": 5.3,
+      "dep_name": "cryptography",
+      "dep_version": null,
+      "direct": true,
+      "ecosystem": "PyPI",
+      "epss": 0.00215,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:PyPI:cryptography:*:GHSA-m959-cc7f-wv43",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "medium",
+        "numeric": 0.7
+      },
+      "purl": "pkg:pypi/cryptography",
+      "raptor_risk_estimate": 5.144251160317499,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 5.144251160317499
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "medium",
+        "numeric": 0.7
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2016-9243",
+          "PYSEC-2017-8"
+        ],
+        "id": "GHSA-q3cj-2r34-2cwc"
+      },
+      "cvss_score": 8.7,
+      "dep_name": "cryptography",
+      "dep_version": null,
+      "direct": true,
+      "ecosystem": "PyPI",
+      "epss": 0.03464,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:PyPI:cryptography:*:GHSA-q3cj-2r34-2cwc",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "medium",
+        "numeric": 0.7
+      },
+      "purl": "pkg:pypi/cryptography",
+      "raptor_risk_estimate": 8.730605600891998,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 8.730605600891998
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "medium",
+        "numeric": 0.7
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-26007",
+          "PYSEC-2026-2141"
+        ],
+        "id": "GHSA-r6ph-v2qm-q3c2"
+      },
+      "cvss_score": 8.2,
+      "dep_name": "cryptography",
+      "dep_version": null,
+      "direct": true,
+      "ecosystem": "PyPI",
+      "epss": 0.0037,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:PyPI:cryptography:*:GHSA-r6ph-v2qm-q3c2",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "medium",
+        "numeric": 0.7
+      },
+      "purl": "pkg:pypi/cryptography",
+      "raptor_risk_estimate": 7.971902232209999,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 7.971902232209999
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "medium",
+        "numeric": 0.7
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2020-36242",
+          "PYSEC-2021-63"
+        ],
+        "id": "GHSA-rhm9-p9w5-fwm7"
+      },
+      "cvss_score": 9.1,
+      "dep_name": "cryptography",
+      "dep_version": null,
+      "direct": true,
+      "ecosystem": "PyPI",
+      "epss": 0.06799,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:PyPI:cryptography:*:GHSA-rhm9-p9w5-fwm7",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "medium",
+        "numeric": 0.7
+      },
+      "purl": "pkg:pypi/cryptography",
+      "raptor_risk_estimate": 9.4393691613585,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 9.4393691613585
+      },
+      "severity": "critical",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "medium",
+        "numeric": 0.7
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [],
+        "id": "GHSA-v8gr-m533-ghj9"
+      },
+      "cvss_score": null,
+      "dep_name": "cryptography",
+      "dep_version": null,
+      "direct": true,
+      "ecosystem": "PyPI",
+      "epss": null,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:PyPI:cryptography:*:GHSA-v8gr-m533-ghj9",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "medium",
+        "numeric": 0.7
+      },
+      "purl": "pkg:pypi/cryptography",
+      "raptor_risk_estimate": 5.899256999999999,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 5.899256999999999
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "medium",
+        "numeric": 0.7
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2023-23931",
+          "PYSEC-2023-11"
+        ],
+        "id": "GHSA-w7pp-m8wf-vj6r"
+      },
+      "cvss_score": 6.9,
+      "dep_name": "cryptography",
+      "dep_version": null,
+      "direct": true,
+      "ecosystem": "PyPI",
+      "epss": 0.01315,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:PyPI:cryptography:*:GHSA-w7pp-m8wf-vj6r",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "medium",
+        "numeric": 0.7
+      },
+      "purl": "pkg:pypi/cryptography",
+      "raptor_risk_estimate": 11.28922699256969,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 11.28922699256969
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "medium",
+        "numeric": 0.7
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2023-0286",
+          "PYSEC-2026-800",
+          "RUSTSEC-2023-0006"
+        ],
+        "id": "GHSA-x4qr-2fvf-3mr5"
+      },
+      "cvss_score": 7.4,
+      "dep_name": "cryptography",
+      "dep_version": null,
+      "direct": true,
+      "ecosystem": "PyPI",
+      "epss": 0.61757,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:PyPI:cryptography:*:GHSA-x4qr-2fvf-3mr5",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "medium",
+        "numeric": 0.7
+      },
+      "purl": "pkg:pypi/cryptography",
+      "raptor_risk_estimate": 11.794741834617,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 11.794741834617
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "medium",
+        "numeric": 0.7
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2023-49083",
+          "GHSA-jfhm-5ghh-2f97"
+        ],
+        "id": "PYSEC-2023-254"
+      },
+      "cvss_score": 7.5,
+      "dep_name": "cryptography",
+      "dep_version": null,
+      "direct": true,
+      "ecosystem": "PyPI",
+      "epss": 0.01183,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:PyPI:cryptography:*:PYSEC-2023-254",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "medium",
+        "numeric": 0.7
+      },
+      "purl": "pkg:pypi/cryptography",
+      "raptor_risk_estimate": 11.273854630393151,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 11.273854630393151
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "medium",
+        "numeric": 0.7
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-69249",
+          "GHSA-jwv3-5hgf-82ww"
+        ],
+        "id": "PYSEC-2026-3553"
+      },
+      "cvss_score": 8.7,
+      "dep_name": "cryptography",
+      "dep_version": null,
+      "direct": true,
+      "ecosystem": "PyPI",
+      "epss": 0.00262,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:PyPI:cryptography:*:PYSEC-2026-3553",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "medium",
+        "numeric": 0.7
+      },
+      "purl": "pkg:pypi/cryptography",
+      "raptor_risk_estimate": 16.191566327186308,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 16.191566327186308
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "medium",
+        "numeric": 0.7
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-69248",
+          "GHSA-m2h6-j472-rp4c"
+        ],
+        "id": "PYSEC-2026-3554"
+      },
+      "cvss_score": 6.9,
+      "dep_name": "cryptography",
+      "dep_version": null,
+      "direct": true,
+      "ecosystem": "PyPI",
+      "epss": 0.00244,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:PyPI:cryptography:*:PYSEC-2026-3554",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "medium",
+        "numeric": 0.7
+      },
+      "purl": "pkg:pypi/cryptography",
+      "raptor_risk_estimate": 11.164501235819147,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 11.164501235819147
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "medium",
+        "numeric": 0.7
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2023-30861",
+          "PYSEC-2023-62"
+        ],
+        "id": "GHSA-m2qf-hxjv-5gpq"
+      },
+      "cvss_score": 8.7,
+      "dep_name": "flask",
+      "dep_version": null,
+      "direct": true,
+      "ecosystem": "PyPI",
+      "epss": 0.0125,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:PyPI:flask:*:GHSA-m2qf-hxjv-5gpq",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "medium",
+        "numeric": 0.7
+      },
+      "purl": "pkg:pypi/flask",
+      "raptor_risk_estimate": 6.0655186621472605,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "not_reachable"
+      },
+      "risk_components": {
+        "final": 6.0655186621472605
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "medium",
+        "numeric": 0.7
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-27205",
+          "GHSA-68rp-wp8r-4726"
+        ],
+        "id": "PYSEC-2026-2151"
+      },
+      "cvss_score": 4.3,
+      "dep_name": "flask",
+      "dep_version": null,
+      "direct": true,
+      "ecosystem": "PyPI",
+      "epss": 0.00405,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:PyPI:flask:*:PYSEC-2026-2151",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "medium",
+        "numeric": 0.7
+      },
+      "purl": "pkg:pypi/flask",
+      "raptor_risk_estimate": 2.9717502730694823,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "not_reachable"
+      },
+      "risk_components": {
+        "final": 2.9717502730694823
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "medium",
+        "numeric": 0.7
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2025-71176",
+          "PYSEC-2026-1845"
+        ],
+        "id": "GHSA-6w46-j5rx-g56g"
+      },
+      "cvss_score": 6.8,
+      "dep_name": "pytest",
+      "dep_version": null,
+      "direct": true,
+      "ecosystem": "PyPI",
+      "epss": 0.00154,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:PyPI:pytest:*:GHSA-6w46-j5rx-g56g",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "medium",
+        "numeric": 0.7
+      },
+      "purl": "pkg:pypi/pytest",
+      "raptor_risk_estimate": 6.595970386067999,
+      "reachability": {
+        "confidence": {
+          "level": "high",
+          "numeric": 0.95
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 6.595970386067999
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "medium",
+        "numeric": 0.7
+      }
+    }
+  ]
+}

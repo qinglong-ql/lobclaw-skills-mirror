@@ -1,0 +1,2929 @@
+{
+  "_source": {
+    "fetched_at": "2026-12-02T01:37:10Z",
+    "git_ref": "v4.2.0",
+    "license": "MIT (RAPTOR-generated fields only; upstream advisory data retains its own terms)",
+    "name": "RAPTOR SCA scan of micronaut-core-4.2",
+    "project_license": "Apache-2.0",
+    "provenance": "Scan output produced by RAPTOR's SCA pipeline against https://github.com/micronaut-projects/micronaut-core.git@v4.2.0. Project source not redistributed.",
+    "url": "https://github.com/micronaut-projects/micronaut-core.git"
+  },
+  "findings": [
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2023-6378"
+        ],
+        "id": "GHSA-vmq6-5m68-f53m"
+      },
+      "cvss_score": 7.1,
+      "dep_name": "ch.qos.logback:logback-classic",
+      "dep_version": "1.4.11",
+      "direct": true,
+      "ecosystem": "Maven",
+      "epss": 0.01014,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Maven:ch.qos.logback:logback-classic:1.4.11:GHSA-vmq6-5m68-f53m",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:maven/ch.qos.logback/logback-classic@1.4.11",
+      "raptor_risk_estimate": 12.798569821007247,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 12.798569821007247
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-18401"
+        ],
+        "id": "GHSA-72hv-8253-57qq"
+      },
+      "cvss_score": 6.9,
+      "dep_name": "com.fasterxml.jackson.core:jackson-core",
+      "dep_version": "2.15.3",
+      "direct": true,
+      "ecosystem": "Maven",
+      "epss": 0.00408,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Maven:com.fasterxml.jackson.core:jackson-core:2.15.3:GHSA-72hv-8253-57qq",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-core@2.15.3",
+      "raptor_risk_estimate": 27.416424789356295,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 27.416424789356295
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-89425"
+        ],
+        "id": "GHSA-7hhh-6rmp-j9qf"
+      },
+      "cvss_score": 7.5,
+      "dep_name": "com.fasterxml.jackson.core:jackson-core",
+      "dep_version": "2.15.3",
+      "direct": true,
+      "ecosystem": "Maven",
+      "epss": 0.00615,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Maven:com.fasterxml.jackson.core:jackson-core:2.15.3:GHSA-7hhh-6rmp-j9qf",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-core@2.15.3",
+      "raptor_risk_estimate": 27.475521894591115,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 27.475521894591115
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-68494"
+        ],
+        "id": "GHSA-r7wm-3cxj-wff9"
+      },
+      "cvss_score": 8.7,
+      "dep_name": "com.fasterxml.jackson.core:jackson-core",
+      "dep_version": "2.15.3",
+      "direct": true,
+      "ecosystem": "Maven",
+      "epss": 0.00463,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Maven:com.fasterxml.jackson.core:jackson-core:2.15.3:GHSA-r7wm-3cxj-wff9",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-core@2.15.3",
+      "raptor_risk_estimate": 29.88473631270581,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 29.88473631270581
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-59888"
+        ],
+        "id": "GHSA-3pjw-73gf-8qr5"
+      },
+      "cvss_score": 6.5,
+      "dep_name": "com.fasterxml.jackson.core:jackson-databind",
+      "dep_version": "2.15.3",
+      "direct": true,
+      "ecosystem": "Maven",
+      "epss": 0.00309,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Maven:com.fasterxml.jackson.core:jackson-databind:2.15.3:GHSA-3pjw-73gf-8qr5",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.15.3",
+      "raptor_risk_estimate": 11.631521695730624,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 11.631521695730624
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-59889"
+        ],
+        "id": "GHSA-5gvw-p9qm-jgwh"
+      },
+      "cvss_score": 6.5,
+      "dep_name": "com.fasterxml.jackson.core:jackson-databind",
+      "dep_version": "2.15.3",
+      "direct": true,
+      "ecosystem": "Maven",
+      "epss": 0.00346,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Maven:com.fasterxml.jackson.core:jackson-databind:2.15.3:GHSA-5gvw-p9qm-jgwh",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.15.3",
+      "raptor_risk_estimate": 11.63600781949125,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 11.63600781949125
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-54515"
+        ],
+        "id": "GHSA-5jmj-h7xm-6q6v"
+      },
+      "cvss_score": 5.3,
+      "dep_name": "com.fasterxml.jackson.core:jackson-databind",
+      "dep_version": "2.15.3",
+      "direct": true,
+      "ecosystem": "Maven",
+      "epss": 0.00381,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Maven:com.fasterxml.jackson.core:jackson-databind:2.15.3:GHSA-5jmj-h7xm-6q6v",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.15.3",
+      "raptor_risk_estimate": 9.491281951600124,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 9.491281951600124
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-91777"
+        ],
+        "id": "GHSA-cxp5-3px4-pw24"
+      },
+      "cvss_score": 7.5,
+      "dep_name": "com.fasterxml.jackson.core:jackson-databind",
+      "dep_version": "2.15.3",
+      "direct": true,
+      "ecosystem": "Maven",
+      "epss": 0.00563,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Maven:com.fasterxml.jackson.core:jackson-databind:2.15.3:GHSA-cxp5-3px4-pw24",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.15.3",
+      "raptor_risk_estimate": 27.46067624496691,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 27.46067624496691
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-83557"
+        ],
+        "id": "GHSA-gx83-3vf8-gh7j"
+      },
+      "cvss_score": 5.6,
+      "dep_name": "com.fasterxml.jackson.core:jackson-databind",
+      "dep_version": "2.15.3",
+      "direct": true,
+      "ecosystem": "Maven",
+      "epss": 0.00717,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Maven:com.fasterxml.jackson.core:jackson-databind:2.15.3:GHSA-gx83-3vf8-gh7j",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.15.3",
+      "raptor_risk_estimate": 20.664644783858392,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 20.664644783858392
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-54514"
+        ],
+        "id": "GHSA-hgj6-7826-r7m5"
+      },
+      "cvss_score": 5.3,
+      "dep_name": "com.fasterxml.jackson.core:jackson-databind",
+      "dep_version": "2.15.3",
+      "direct": true,
+      "ecosystem": "Maven",
+      "epss": 0.00288,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Maven:com.fasterxml.jackson.core:jackson-databind:2.15.3:GHSA-hgj6-7826-r7m5",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.15.3",
+      "raptor_risk_estimate": 9.482087729555998,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 9.482087729555998
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-54512"
+        ],
+        "id": "GHSA-j3rv-43j4-c7qm"
+      },
+      "cvss_score": 8.1,
+      "dep_name": "com.fasterxml.jackson.core:jackson-databind",
+      "dep_version": "2.15.3",
+      "direct": true,
+      "ecosystem": "Maven",
+      "epss": 0.01066,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Maven:com.fasterxml.jackson.core:jackson-databind:2.15.3:GHSA-j3rv-43j4-c7qm",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.15.3",
+      "raptor_risk_estimate": 21.03555967323119,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 21.03555967323119
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-68497"
+        ],
+        "id": "GHSA-q4xh-88c3-wmh7"
+      },
+      "cvss_score": 7.5,
+      "dep_name": "com.fasterxml.jackson.core:jackson-databind",
+      "dep_version": "2.15.3",
+      "direct": true,
+      "ecosystem": "Maven",
+      "epss": 0.00641,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Maven:com.fasterxml.jackson.core:jackson-databind:2.15.3:GHSA-q4xh-88c3-wmh7",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.15.3",
+      "raptor_risk_estimate": 27.482944719403218,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 27.482944719403218
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-54513"
+        ],
+        "id": "GHSA-rmj7-2vxq-3g9f"
+      },
+      "cvss_score": 8.1,
+      "dep_name": "com.fasterxml.jackson.core:jackson-databind",
+      "dep_version": "2.15.3",
+      "direct": true,
+      "ecosystem": "Maven",
+      "epss": 0.01118,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Maven:com.fasterxml.jackson.core:jackson-databind:2.15.3:GHSA-rmj7-2vxq-3g9f",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.15.3",
+      "raptor_risk_estimate": 14.616898846575747,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 14.616898846575747
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-77310"
+        ],
+        "id": "GHSA-vvgp-rfg2-7rr6"
+      },
+      "cvss_score": 5.3,
+      "dep_name": "com.fasterxml.jackson.core:jackson-databind",
+      "dep_version": "2.15.3",
+      "direct": true,
+      "ecosystem": "Maven",
+      "epss": 0.00271,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Maven:com.fasterxml.jackson.core:jackson-databind:2.15.3:GHSA-vvgp-rfg2-7rr6",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.15.3",
+      "raptor_risk_estimate": 9.480407065311374,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 9.480407065311374
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-19032"
+        ],
+        "id": "GHSA-wjgm-6hv5-3cvf"
+      },
+      "cvss_score": 5.3,
+      "dep_name": "com.fasterxml.jackson.core:jackson-databind",
+      "dep_version": "2.15.3",
+      "direct": true,
+      "ecosystem": "Maven",
+      "epss": 0.00583,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Maven:com.fasterxml.jackson.core:jackson-databind:2.15.3:GHSA-wjgm-6hv5-3cvf",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.15.3",
+      "raptor_risk_estimate": 27.46638611020699,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 27.46638611020699
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-91776"
+        ],
+        "id": "GHSA-wv8q-qhhj-9h54"
+      },
+      "cvss_score": 7.5,
+      "dep_name": "com.fasterxml.jackson.core:jackson-databind",
+      "dep_version": "2.15.3",
+      "direct": true,
+      "ecosystem": "Maven",
+      "epss": 0.00563,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Maven:com.fasterxml.jackson.core:jackson-databind:2.15.3:GHSA-wv8q-qhhj-9h54",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.15.3",
+      "raptor_risk_estimate": 27.46067624496691,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 27.46067624496691
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "BIT-wiremock-2023-41329",
+          "CVE-2023-41329",
+          "PYSEC-2026-2050"
+        ],
+        "id": "GHSA-pmxq-pj47-j8j4"
+      },
+      "cvss_score": 3.9,
+      "dep_name": "com.github.tomakehurst:wiremock-jre8",
+      "dep_version": "2.33.2",
+      "direct": true,
+      "ecosystem": "Maven",
+      "epss": 0.00629,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Maven:com.github.tomakehurst:wiremock-jre8:2.33.2:GHSA-pmxq-pj47-j8j4",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:maven/com.github.tomakehurst/wiremock-jre8@2.33.2",
+      "raptor_risk_estimate": 4.295845014306863,
+      "reachability": {
+        "confidence": {
+          "level": "low",
+          "numeric": 0.3
+        },
+        "verdict": "not_evaluated"
+      },
+      "risk_components": {
+        "final": 4.295845014306863
+      },
+      "severity": "low",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2022-45868"
+        ],
+        "id": "GHSA-22wj-vf5f-wrvj"
+      },
+      "cvss_score": 7.8,
+      "dep_name": "com.h2database:h2",
+      "dep_version": "2.1.214",
+      "direct": true,
+      "ecosystem": "Maven",
+      "epss": 0.00331,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Maven:com.h2database:h2:2.1.214:GHSA-22wj-vf5f-wrvj",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:maven/com.h2database/h2@2.1.214",
+      "raptor_risk_estimate": 12.626964725258942,
+      "reachability": {
+        "confidence": {
+          "level": "low",
+          "numeric": 0.3
+        },
+        "verdict": "not_evaluated"
+      },
+      "risk_components": {
+        "final": 12.626964725258942
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-50560"
+        ],
+        "id": "GHSA-563q-j3cm-6jxm"
+      },
+      "cvss_score": 6.9,
+      "dep_name": "io.netty:netty-codec-http2",
+      "dep_version": "4.1.101.Final",
+      "direct": true,
+      "ecosystem": "Maven",
+      "epss": 0.00397,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Maven:io.netty:netty-codec-http2:4.1.101.Final:GHSA-563q-j3cm-6jxm",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:maven/io.netty/netty-codec-http2@4.1.101.Final",
+      "raptor_risk_estimate": 12.358633942900122,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 12.358633942900122
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-47244"
+        ],
+        "id": "GHSA-5x3r-wrvg-rp6q"
+      },
+      "cvss_score": 5.3,
+      "dep_name": "io.netty:netty-codec-http2",
+      "dep_version": "4.1.101.Final",
+      "direct": true,
+      "ecosystem": "Maven",
+      "epss": 0.00384,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Maven:io.netty:netty-codec-http2:4.1.101.Final:GHSA-5x3r-wrvg-rp6q",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:maven/io.netty/netty-codec-http2@4.1.101.Final",
+      "raptor_risk_estimate": 9.491578539408,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 9.491578539408
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-56819"
+        ],
+        "id": "GHSA-93wv-jw9v-4972"
+      },
+      "cvss_score": 7.5,
+      "dep_name": "io.netty:netty-codec-http2",
+      "dep_version": "4.1.101.Final",
+      "direct": true,
+      "ecosystem": "Maven",
+      "epss": 0.00517,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Maven:io.netty:netty-codec-http2:4.1.101.Final:GHSA-93wv-jw9v-4972",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:maven/io.netty/netty-codec-http2@4.1.101.Final",
+      "raptor_risk_estimate": 27.447543554914724,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 27.447543554914724
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-48043"
+        ],
+        "id": "GHSA-c2gf-v879-257j"
+      },
+      "cvss_score": 5.3,
+      "dep_name": "io.netty:netty-codec-http2",
+      "dep_version": "4.1.101.Final",
+      "direct": true,
+      "ecosystem": "Maven",
+      "epss": 0.00753,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Maven:io.netty:netty-codec-http2:4.1.101.Final:GHSA-c2gf-v879-257j",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:maven/io.netty/netty-codec-http2@4.1.101.Final",
+      "raptor_risk_estimate": 9.528058839776625,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 9.528058839776625
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-59900"
+        ],
+        "id": "GHSA-c69g-56f8-xwqj"
+      },
+      "cvss_score": 6.9,
+      "dep_name": "io.netty:netty-codec-http2",
+      "dep_version": "4.1.101.Final",
+      "direct": true,
+      "ecosystem": "Maven",
+      "epss": 0.00291,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Maven:io.netty:netty-codec-http2:4.1.101.Final:GHSA-c69g-56f8-xwqj",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:maven/io.netty/netty-codec-http2@4.1.101.Final",
+      "raptor_risk_estimate": 12.344990903737875,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 12.344990903737875
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-42587"
+        ],
+        "id": "GHSA-f6hv-jmp6-3vwv"
+      },
+      "cvss_score": 7.5,
+      "dep_name": "io.netty:netty-codec-http2",
+      "dep_version": "4.1.101.Final",
+      "direct": true,
+      "ecosystem": "Maven",
+      "epss": 0.01071,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Maven:io.netty:netty-codec-http2:4.1.101.Final:GHSA-f6hv-jmp6-3vwv",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:maven/io.netty/netty-codec-http2@4.1.101.Final",
+      "raptor_risk_estimate": 27.605706822064924,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 27.605706822064924
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2025-55163"
+        ],
+        "id": "GHSA-prj3-ccx8-p6x4"
+      },
+      "cvss_score": 8.2,
+      "dep_name": "io.netty:netty-codec-http2",
+      "dep_version": "4.1.101.Final",
+      "direct": true,
+      "ecosystem": "Maven",
+      "epss": 0.01177,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Maven:io.netty:netty-codec-http2:4.1.101.Final:GHSA-prj3-ccx8-p6x4",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:maven/io.netty/netty-codec-http2@4.1.101.Final",
+      "raptor_risk_estimate": 14.806378864712247,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 14.806378864712247
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-33871"
+        ],
+        "id": "GHSA-w9fj-cfpg-grvv"
+      },
+      "cvss_score": 8.7,
+      "dep_name": "io.netty:netty-codec-http2",
+      "dep_version": "4.1.101.Final",
+      "direct": true,
+      "ecosystem": "Maven",
+      "epss": 0.01451,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Maven:io.netty:netty-codec-http2:4.1.101.Final:GHSA-w9fj-cfpg-grvv",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:maven/io.netty/netty-codec-http2@4.1.101.Final",
+      "raptor_risk_estimate": 15.753672631463624,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 15.753672631463624
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-42585"
+        ],
+        "id": "GHSA-38f8-5428-x5cv"
+      },
+      "cvss_score": 6.5,
+      "dep_name": "io.netty:netty-codec-http",
+      "dep_version": "4.1.101.Final",
+      "direct": true,
+      "ecosystem": "Maven",
+      "epss": 0.00267,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Maven:io.netty:netty-codec-http:4.1.101.Final:GHSA-38f8-5428-x5cv",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:maven/io.netty/netty-codec-http@4.1.101.Final",
+      "raptor_risk_estimate": 27.37617023941374,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 27.37617023941374
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-59898"
+        ],
+        "id": "GHSA-4mp9-239f-g9hg"
+      },
+      "cvss_score": 6.3,
+      "dep_name": "io.netty:netty-codec-http",
+      "dep_version": "4.1.101.Final",
+      "direct": true,
+      "ecosystem": "Maven",
+      "epss": 0.00249,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Maven:io.netty:netty-codec-http:4.1.101.Final:GHSA-4mp9-239f-g9hg",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:maven/io.netty/netty-codec-http@4.1.101.Final",
+      "raptor_risk_estimate": 11.266577765044875,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 11.266577765044875
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-42584"
+        ],
+        "id": "GHSA-57rv-r2g8-2cj3"
+      },
+      "cvss_score": 7.3,
+      "dep_name": "io.netty:netty-codec-http",
+      "dep_version": "4.1.101.Final",
+      "direct": true,
+      "ecosystem": "Maven",
+      "epss": 0.00838,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Maven:io.netty:netty-codec-http:4.1.101.Final:GHSA-57rv-r2g8-2cj3",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:maven/io.netty/netty-codec-http@4.1.101.Final",
+      "raptor_risk_estimate": 27.539186892018005,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 27.539186892018005
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2024-29025"
+        ],
+        "id": "GHSA-5jpm-x58v-624v"
+      },
+      "cvss_score": 5.3,
+      "dep_name": "io.netty:netty-codec-http",
+      "dep_version": "4.1.101.Final",
+      "direct": true,
+      "ecosystem": "Maven",
+      "epss": 0.0138,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Maven:io.netty:netty-codec-http:4.1.101.Final:GHSA-5jpm-x58v-624v",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:maven/io.netty/netty-codec-http@4.1.101.Final",
+      "raptor_risk_estimate": 27.69392424002415,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 27.69392424002415
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-56746"
+        ],
+        "id": "GHSA-6cqp-g7gg-8hr5"
+      },
+      "cvss_score": 6.5,
+      "dep_name": "io.netty:netty-codec-http",
+      "dep_version": "4.1.101.Final",
+      "direct": true,
+      "ecosystem": "Maven",
+      "epss": 0.00379,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Maven:io.netty:netty-codec-http:4.1.101.Final:GHSA-6cqp-g7gg-8hr5",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:maven/io.netty/netty-codec-http@4.1.101.Final",
+      "raptor_risk_estimate": 11.640008956899374,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 11.640008956899374
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-55831"
+        ],
+        "id": "GHSA-6jqx-86gh-f27w"
+      },
+      "cvss_score": 7.5,
+      "dep_name": "io.netty:netty-codec-http",
+      "dep_version": "4.1.101.Final",
+      "direct": true,
+      "ecosystem": "Maven",
+      "epss": 0.00472,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Maven:io.netty:netty-codec-http:4.1.101.Final:GHSA-6jqx-86gh-f27w",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:maven/io.netty/netty-codec-http@4.1.101.Final",
+      "raptor_risk_estimate": 27.43469635812455,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 27.43469635812455
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2025-67735"
+        ],
+        "id": "GHSA-84h7-rjj3-6jx4"
+      },
+      "cvss_score": 6.5,
+      "dep_name": "io.netty:netty-codec-http",
+      "dep_version": "4.1.101.Final",
+      "direct": true,
+      "ecosystem": "Maven",
+      "epss": 0.00343,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Maven:io.netty:netty-codec-http:4.1.101.Final:GHSA-84h7-rjj3-6jx4",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:maven/io.netty/netty-codec-http@4.1.101.Final",
+      "raptor_risk_estimate": 27.397867727326037,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 27.397867727326037
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-59903"
+        ],
+        "id": "GHSA-8c42-7qj2-3j46"
+      },
+      "cvss_score": 6.5,
+      "dep_name": "io.netty:netty-codec-http",
+      "dep_version": "4.1.101.Final",
+      "direct": true,
+      "ecosystem": "Maven",
+      "epss": 0.00324,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Maven:io.netty:netty-codec-http:4.1.101.Final:GHSA-8c42-7qj2-3j46",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:maven/io.netty/netty-codec-http@4.1.101.Final",
+      "raptor_risk_estimate": 11.633340394552496,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 11.633340394552496
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-42587"
+        ],
+        "id": "GHSA-f6hv-jmp6-3vwv"
+      },
+      "cvss_score": 7.5,
+      "dep_name": "io.netty:netty-codec-http",
+      "dep_version": "4.1.101.Final",
+      "direct": true,
+      "ecosystem": "Maven",
+      "epss": 0.01071,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Maven:io.netty:netty-codec-http:4.1.101.Final:GHSA-f6hv-jmp6-3vwv",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:maven/io.netty/netty-codec-http@4.1.101.Final",
+      "raptor_risk_estimate": 27.605706822064924,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 27.605706822064924
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2025-58056"
+        ],
+        "id": "GHSA-fghv-69vj-qj49"
+      },
+      "cvss_score": null,
+      "dep_name": "io.netty:netty-codec-http",
+      "dep_version": "4.1.101.Final",
+      "direct": true,
+      "ecosystem": "Maven",
+      "epss": 0.00767,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Maven:io.netty:netty-codec-http:4.1.101.Final:GHSA-fghv-69vj-qj49",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:maven/io.netty/netty-codec-http@4.1.101.Final",
+      "raptor_risk_estimate": 7.192032389595,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 7.192032389595
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-59921"
+        ],
+        "id": "GHSA-gcjf-9mgh-3p7g"
+      },
+      "cvss_score": 5.7,
+      "dep_name": "io.netty:netty-codec-http",
+      "dep_version": "4.1.101.Final",
+      "direct": true,
+      "ecosystem": "Maven",
+      "epss": 0.00247,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Maven:io.netty:netty-codec-http:4.1.101.Final:GHSA-gcjf-9mgh-3p7g",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:maven/io.netty/netty-codec-http@4.1.101.Final",
+      "raptor_risk_estimate": 20.563831986606804,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 20.563831986606804
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-50020"
+        ],
+        "id": "GHSA-hvcg-qmg6-jm4c"
+      },
+      "cvss_score": 5.3,
+      "dep_name": "io.netty:netty-codec-http",
+      "dep_version": "4.1.101.Final",
+      "direct": true,
+      "ecosystem": "Maven",
+      "epss": 0.00232,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Maven:io.netty:netty-codec-http:4.1.101.Final:GHSA-hvcg-qmg6-jm4c",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:maven/io.netty/netty-codec-http@4.1.101.Final",
+      "raptor_risk_estimate": 27.3661779752436,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 27.3661779752436
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-56745"
+        ],
+        "id": "GHSA-jppx-w49h-x2qq"
+      },
+      "cvss_score": 8.7,
+      "dep_name": "io.netty:netty-codec-http",
+      "dep_version": "4.1.101.Final",
+      "direct": true,
+      "ecosystem": "Maven",
+      "epss": 0.00612,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Maven:io.netty:netty-codec-http:4.1.101.Final:GHSA-jppx-w49h-x2qq",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:maven/io.netty/netty-codec-http@4.1.101.Final",
+      "raptor_risk_estimate": 15.617516443663497,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 15.617516443663497
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-42580"
+        ],
+        "id": "GHSA-m4cv-j2px-7723"
+      },
+      "cvss_score": 6.5,
+      "dep_name": "io.netty:netty-codec-http",
+      "dep_version": "4.1.101.Final",
+      "direct": true,
+      "ecosystem": "Maven",
+      "epss": 0.00378,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Maven:io.netty:netty-codec-http:4.1.101.Final:GHSA-m4cv-j2px-7723",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:maven/io.netty/netty-codec-http@4.1.101.Final",
+      "raptor_risk_estimate": 27.407859991496178,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 27.407859991496178
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-55833"
+        ],
+        "id": "GHSA-mvh2-crg5-v77c"
+      },
+      "cvss_score": 7.5,
+      "dep_name": "io.netty:netty-codec-http",
+      "dep_version": "4.1.101.Final",
+      "direct": true,
+      "ecosystem": "Maven",
+      "epss": 0.00439,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Maven:io.netty:netty-codec-http:4.1.101.Final:GHSA-mvh2-crg5-v77c",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:maven/io.netty/netty-codec-http@4.1.101.Final",
+      "raptor_risk_estimate": 13.439173560215622,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 13.439173560215622
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-33870"
+        ],
+        "id": "GHSA-pwqr-wmgm-9rr8"
+      },
+      "cvss_score": 7.5,
+      "dep_name": "io.netty:netty-codec-http",
+      "dep_version": "4.1.101.Final",
+      "direct": true,
+      "ecosystem": "Maven",
+      "epss": 0.00766,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Maven:io.netty:netty-codec-http:4.1.101.Final:GHSA-pwqr-wmgm-9rr8",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:maven/io.netty/netty-codec-http@4.1.101.Final",
+      "raptor_risk_estimate": 27.518631377153714,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 27.518631377153714
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-59899"
+        ],
+        "id": "GHSA-q4f6-jm68-57ww"
+      },
+      "cvss_score": 6.9,
+      "dep_name": "io.netty:netty-codec-http",
+      "dep_version": "4.1.101.Final",
+      "direct": true,
+      "ecosystem": "Maven",
+      "epss": 0.00335,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Maven:io.netty:netty-codec-http:4.1.101.Final:GHSA-q4f6-jm68-57ww",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:maven/io.netty/netty-codec-http@4.1.101.Final",
+      "raptor_risk_estimate": 12.350654052069373,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 12.350654052069373
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-41417"
+        ],
+        "id": "GHSA-v8h7-rr48-vmmv"
+      },
+      "cvss_score": 5.3,
+      "dep_name": "io.netty:netty-codec-http",
+      "dep_version": "4.1.101.Final",
+      "direct": true,
+      "ecosystem": "Maven",
+      "epss": 0.00344,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Maven:io.netty:netty-codec-http:4.1.101.Final:GHSA-v8h7-rr48-vmmv",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:maven/io.netty/netty-codec-http@4.1.101.Final",
+      "raptor_risk_estimate": 27.398153220588043,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 27.398153220588043
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-42581"
+        ],
+        "id": "GHSA-xxqh-mfjm-7mv9"
+      },
+      "cvss_score": 5.8,
+      "dep_name": "io.netty:netty-codec-http",
+      "dep_version": "4.1.101.Final",
+      "direct": true,
+      "ecosystem": "Maven",
+      "epss": 0.0063,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Maven:io.netty:netty-codec-http:4.1.101.Final:GHSA-xxqh-mfjm-7mv9",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:maven/io.netty/netty-codec-http@4.1.101.Final",
+      "raptor_risk_estimate": 27.479804293521177,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 27.479804293521177
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-42578"
+        ],
+        "id": "GHSA-45q3-82m4-75jr"
+      },
+      "cvss_score": 2.9,
+      "dep_name": "io.netty:netty-handler-proxy",
+      "dep_version": "4.1.101.Final",
+      "direct": true,
+      "ecosystem": "Maven",
+      "epss": 0.01065,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Maven:io.netty:netty-handler-proxy:4.1.101.Final:GHSA-45q3-82m4-75jr",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:maven/io.netty/netty-handler-proxy@4.1.101.Final",
+      "raptor_risk_estimate": 20.739289152887228,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 20.739289152887228
+      },
+      "severity": "low",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-44249"
+        ],
+        "id": "GHSA-3qp7-7mw8-wx86"
+      },
+      "cvss_score": 8.1,
+      "dep_name": "io.netty:netty-handler",
+      "dep_version": "4.1.101.Final",
+      "direct": true,
+      "ecosystem": "Maven",
+      "epss": 0.00987,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Maven:io.netty:netty-handler:4.1.101.Final:GHSA-3qp7-7mw8-wx86",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:maven/io.netty/netty-handler@4.1.101.Final",
+      "raptor_risk_estimate": 14.597105807397373,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 14.597105807397373
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2025-24970"
+        ],
+        "id": "GHSA-4g8c-wm8x-jfhw"
+      },
+      "cvss_score": 7.5,
+      "dep_name": "io.netty:netty-handler",
+      "dep_version": "4.1.101.Final",
+      "direct": true,
+      "ecosystem": "Maven",
+      "epss": 0.02177,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Maven:io.netty:netty-handler:4.1.101.Final:GHSA-4g8c-wm8x-jfhw",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:maven/io.netty/netty-handler@4.1.101.Final",
+      "raptor_risk_estimate": 27.92146236984131,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 27.92146236984131
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-75595"
+        ],
+        "id": "GHSA-c4c3-7fpv-j4q5"
+      },
+      "cvss_score": 9.1,
+      "dep_name": "io.netty:netty-handler",
+      "dep_version": "4.1.101.Final",
+      "direct": true,
+      "ecosystem": "Maven",
+      "epss": 0.00424,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Maven:io.netty:netty-handler:4.1.101.Final:GHSA-c4c3-7fpv-j4q5",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:maven/io.netty/netty-handler@4.1.101.Final",
+      "raptor_risk_estimate": 16.303651074711,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 16.303651074711
+      },
+      "severity": "critical",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-50010"
+        ],
+        "id": "GHSA-c653-97m9-rcg9"
+      },
+      "cvss_score": 7.5,
+      "dep_name": "io.netty:netty-handler",
+      "dep_version": "4.1.101.Final",
+      "direct": true,
+      "ecosystem": "Maven",
+      "epss": 0.00491,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Maven:io.netty:netty-handler:4.1.101.Final:GHSA-c653-97m9-rcg9",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:maven/io.netty/netty-handler@4.1.101.Final",
+      "raptor_risk_estimate": 13.446448355503122,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 13.446448355503122
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-75596"
+        ],
+        "id": "GHSA-fccg-mwvh-qqg4"
+      },
+      "cvss_score": 6.9,
+      "dep_name": "io.netty:netty-handler",
+      "dep_version": "4.1.101.Final",
+      "direct": true,
+      "ecosystem": "Maven",
+      "epss": 0.00374,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Maven:io.netty:netty-handler:4.1.101.Final:GHSA-fccg-mwvh-qqg4",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:maven/io.netty/netty-handler@4.1.101.Final",
+      "raptor_risk_estimate": 12.355673660817748,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 12.355673660817748
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-45416"
+        ],
+        "id": "GHSA-x4gw-5cx5-pgmh"
+      },
+      "cvss_score": 7.5,
+      "dep_name": "io.netty:netty-handler",
+      "dep_version": "4.1.101.Final",
+      "direct": true,
+      "ecosystem": "Maven",
+      "epss": 0.00921,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Maven:io.netty:netty-handler:4.1.101.Final:GHSA-x4gw-5cx5-pgmh",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:maven/io.netty/netty-handler@4.1.101.Final",
+      "raptor_risk_estimate": 13.506605316534374,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 13.506605316534374
+      },
+      "severity": "high",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-45536"
+        ],
+        "id": "GHSA-w573-9ffj-6ff9"
+      },
+      "cvss_score": 4.0,
+      "dep_name": "io.netty:netty-transport-native-epoll",
+      "dep_version": "4.1.101.Final",
+      "direct": true,
+      "ecosystem": "Maven",
+      "epss": 0.00136,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Maven:io.netty:netty-transport-native-epoll:4.1.101.Final:GHSA-w573-9ffj-6ff9",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:maven/io.netty/netty-transport-native-epoll@4.1.101.Final",
+      "raptor_risk_estimate": 7.14495140676,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 7.14495140676
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-45536"
+        ],
+        "id": "GHSA-w573-9ffj-6ff9"
+      },
+      "cvss_score": 4.0,
+      "dep_name": "io.netty:netty-transport-native-kqueue",
+      "dep_version": "4.1.101.Final",
+      "direct": true,
+      "ecosystem": "Maven",
+      "epss": 0.00136,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Maven:io.netty:netty-transport-native-kqueue:4.1.101.Final:GHSA-w573-9ffj-6ff9",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:maven/io.netty/netty-transport-native-kqueue@4.1.101.Final",
+      "raptor_risk_estimate": 7.14495140676,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 7.14495140676
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-1002"
+        ],
+        "id": "GHSA-cphf-4846-3xx9"
+      },
+      "cvss_score": 6.9,
+      "dep_name": "io.vertx:vertx-core",
+      "dep_version": "3.9.13",
+      "direct": true,
+      "ecosystem": "Maven",
+      "epss": 0.00415,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Maven:io.vertx:vertx-core:3.9.13:GHSA-cphf-4846-3xx9",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:maven/io.vertx/vertx-core@3.9.13",
+      "raptor_risk_estimate": 27.418423242190325,
+      "reachability": {
+        "confidence": {
+          "level": "low",
+          "numeric": 0.3
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 27.418423242190325
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-34480"
+        ],
+        "id": "GHSA-3pxv-7cmr-fjr4"
+      },
+      "cvss_score": 6.9,
+      "dep_name": "org.apache.logging.log4j:log4j-core",
+      "dep_version": "2.20.0",
+      "direct": true,
+      "ecosystem": "Maven",
+      "epss": 0.01064,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Maven:org.apache.logging.log4j:log4j-core:2.20.0:GHSA-3pxv-7cmr-fjr4",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:maven/org.apache.logging.log4j/log4j-core@2.20.0",
+      "raptor_risk_estimate": 12.444482123288997,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 12.444482123288997
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-34477"
+        ],
+        "id": "GHSA-6hg6-v5c8-fphq"
+      },
+      "cvss_score": 6.3,
+      "dep_name": "org.apache.logging.log4j:log4j-core",
+      "dep_version": "2.20.0",
+      "direct": true,
+      "ecosystem": "Maven",
+      "epss": 0.00569,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Maven:org.apache.logging.log4j:log4j-core:2.20.0:GHSA-6hg6-v5c8-fphq",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:maven/org.apache.logging.log4j/log4j-core@2.20.0",
+      "raptor_risk_estimate": 11.304182860684874,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 11.304182860684874
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-34479"
+        ],
+        "id": "GHSA-h383-gmxw-35v2"
+      },
+      "cvss_score": 6.9,
+      "dep_name": "org.apache.logging.log4j:log4j-core",
+      "dep_version": "2.20.0",
+      "direct": true,
+      "ecosystem": "Maven",
+      "epss": 0.00516,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Maven:org.apache.logging.log4j:log4j-core:2.20.0:GHSA-h383-gmxw-35v2",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:maven/org.apache.logging.log4j/log4j-core@2.20.0",
+      "raptor_risk_estimate": 12.373950184978497,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 12.373950184978497
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2025-68161"
+        ],
+        "id": "GHSA-vc5p-v9hr-52mj"
+      },
+      "cvss_score": 6.3,
+      "dep_name": "org.apache.logging.log4j:log4j-core",
+      "dep_version": "2.20.0",
+      "direct": true,
+      "ecosystem": "Maven",
+      "epss": 0.00796,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Maven:org.apache.logging.log4j:log4j-core:2.20.0:GHSA-vc5p-v9hr-52mj",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:maven/org.apache.logging.log4j/log4j-core@2.20.0",
+      "raptor_risk_estimate": 11.330858975404496,
+      "reachability": {
+        "confidence": {
+          "level": "medium",
+          "numeric": 0.7
+        },
+        "verdict": "imported"
+      },
+      "risk_components": {
+        "final": 11.330858975404496
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2025-8916"
+        ],
+        "id": "GHSA-4cx2-fc23-5wg6"
+      },
+      "cvss_score": 6.3,
+      "dep_name": "org.bouncycastle:bcpkix-jdk15on",
+      "dep_version": "1.70",
+      "direct": true,
+      "ecosystem": "Maven",
+      "epss": 0.00561,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Maven:org.bouncycastle:bcpkix-jdk15on:1.70:GHSA-4cx2-fc23-5wg6",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:maven/org.bouncycastle/bcpkix-jdk15on@1.70",
+      "raptor_risk_estimate": 6.934539416875792,
+      "reachability": {
+        "confidence": {
+          "level": "low",
+          "numeric": 0.3
+        },
+        "verdict": "not_evaluated"
+      },
+      "risk_components": {
+        "final": 6.934539416875792
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-5588"
+        ],
+        "id": "GHSA-wg6q-6289-32hp"
+      },
+      "cvss_score": 6.3,
+      "dep_name": "org.bouncycastle:bcpkix-jdk15on",
+      "dep_version": "1.70",
+      "direct": true,
+      "ecosystem": "Maven",
+      "epss": 0.00807,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Maven:org.bouncycastle:bcpkix-jdk15on:1.70:GHSA-wg6q-6289-32hp",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      },
+      "purl": "pkg:maven/org.bouncycastle/bcpkix-jdk15on@1.70",
+      "raptor_risk_estimate": 6.952275037622931,
+      "reachability": {
+        "confidence": {
+          "level": "low",
+          "numeric": 0.3
+        },
+        "verdict": "not_evaluated"
+      },
+      "risk_components": {
+        "final": 6.952275037622931
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "high",
+        "numeric": 0.95
+      }
+    },
+    {
+      "advisory": {
+        "aliases": [
+          "CVE-2026-53914"
+        ],
+        "id": "GHSA-r937-wjx7-w2jp"
+      },
+      "cvss_score": 6.7,
+      "dep_name": "org.jetbrains.kotlin:kotlin-gradle-plugin",
+      "dep_version": "${libs.versions.managed.kotlin.asProvider().get()}",
+      "direct": true,
+      "ecosystem": "Maven",
+      "epss": 0.00206,
+      "exploit_evidence": {
+        "edb_ids": [],
+        "github_poc_urls": [],
+        "kev_listed": false,
+        "msf_modules": []
+      },
+      "exposure_factor": 0.0,
+      "finding_id": "sca:vuln:Maven:org.jetbrains.kotlin:kotlin-gradle-plugin:${libs.versions.managed.kotlin.asProvider().get()}:GHSA-r937-wjx7-w2jp",
+      "in_kev": false,
+      "parser_confidence": {
+        "level": "medium",
+        "numeric": 0.7
+      },
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-gradle-plugin@${libs.versions.managed.kotlin.asProvider().get()}",
+      "raptor_risk_estimate": 3.9892832992081746,
+      "reachability": {
+        "confidence": {
+          "level": "low",
+          "numeric": 0.3
+        },
+        "verdict": "not_evaluated"
+      },
+      "risk_components": {
+        "final": 3.9892832992081746
+      },
+      "severity": "medium",
+      "ssvc_automatable": null,
+      "ssvc_exploitation": null,
+      "transitive_depth": 0,
+      "version_match_confidence": {
+        "level": "medium",
+        "numeric": 0.7
+      }
+    }
+  ]
+}
