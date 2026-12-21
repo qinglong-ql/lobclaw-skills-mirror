@@ -1,0 +1,3 @@
+Source: https://github.com/lemomo-ai/lemo-opuscar
+Commit: f3c590dffab39419e2f3018416706e046986fe11
+Scope: dataviz, iso-infographic, dark-keynote, living-screencast, swiss-motion, pictogram-motion, blueprint, whiteboard, crayon-book; original shared core, dependency files, guides, asset fetcher, license and credits.

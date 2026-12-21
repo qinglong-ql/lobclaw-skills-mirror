@@ -1,0 +1,3 @@
+interface:
+  display_name: "Claude Opus 5.5 Style"
+  short_description: "按用户需求选择九种原始风格，阅读完整样片源码并制作新的视频演示"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "bella-vibe-video（4K 风格化视频素材生成）"
+  short_description: "根据口播文案与画幅全自动匹配风格并渲染 4K 全屏或透明底视频素材，支持同步 Lemo-Opuscar"
+  default_prompt: "使用 $bella-vibe-video 根据我的口播文案和画幅要求全自动匹配风格并生成 4K 视频素材。"

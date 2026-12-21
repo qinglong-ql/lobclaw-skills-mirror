@@ -1,0 +1,10 @@
+{
+  "upstream_repo": "https://github.com/lemomo-ai/lemo-opuscar.git",
+  "branch": "main",
+  "commit": "8ca0dd805e214bcc1d30714cd5b9d21cc02a454b",
+  "upstream_commit_date": "2026-11-23T15:50:36+11:00",
+  "synced_at": "2026-11-25T08:08:19.376079+00:00",
+  "catalog_styles": 99,
+  "style_directories": 99,
+  "sanitized_items_count": 5
+}
