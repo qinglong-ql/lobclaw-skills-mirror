@@ -1,0 +1,15 @@
+# PyRIT Ship Python Dependencies
+
+# Core PyRIT functionality
+pyrit
+
+# Web framework (REST API)
+flask
+
+# MCP server
+mcp
+
+# Environment variable management
+python-dotenv
+
+requests
